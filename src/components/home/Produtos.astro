@@ -1,0 +1,62 @@
+---
+import Eyebrow from '../Eyebrow.astro';
+import { produtosVoce, produtosEmpresas } from '../../data/site';
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+<section class="products section" id="produtos" aria-labelledby="produtos-t">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-head__text">
+        <Eyebrow>Seguros</Eyebrow>
+        <h2 class="h2" id="produtos-t" data-reveal><strong>O seguro certo</strong> depende da fase da vida e do negócio.</h2>
+        <p class="lead" data-reveal>Escolha um seguro para começar.</p>
+      </div>
+      <div class="sec-head__side" data-reveal>
+        <div class="tabs" role="tablist" aria-label="Público">
+          <button class="tabs__btn is-active" role="tab" aria-selected="true" aria-controls="track-voce" id="tab-voce" data-tab="voce">Para você</button>
+          <button class="tabs__btn" role="tab" aria-selected="false" aria-controls="track-empresas" id="tab-empresas" data-tab="empresas">Para empresas</button>
+          <span class="tabs__pill" aria-hidden="true"></span>
+        </div>
+        <div class="arrows-nav">
+          <button class="round-btn" data-prev="products" aria-label="Anterior"><svg><use href="#i-left" /></svg></button>
+          <button class="round-btn" data-next="products" aria-label="Próximo"><svg><use href="#i-right" /></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="carousel" data-carousel="products">
+    <ul class="carousel__track products__track is-active" id="track-voce" role="tabpanel" aria-labelledby="tab-voce" data-track>
+      {produtosVoce.map((p, i) => (
+        <li class="pcard" data-reveal style={i ? `--d:${(i * 0.06).toFixed(2)}s` : undefined}>
+          <span class="pcard__num">{num(i)}</span>
+          <svg class="pcard__icon"><use href={`#${p.icon}`} /></svg>
+          <div class="pcard__body">
+            <h3 class="pcard__title">{p.title}</h3>
+            <p class="pcard__q">{p.q}</p>
+            <a class="pcard__link" href="#">Cotar <svg><use href="#i-right" /></svg></a>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <ul class="carousel__track products__track" id="track-empresas" role="tabpanel" aria-labelledby="tab-empresas" data-track hidden>
+      {produtosEmpresas.map((p, i) => (
+        <li class="pcard pcard--biz">
+          <span class="pcard__num">{num(i)}</span>
+          <svg class="pcard__icon"><use href={`#${p.icon}`} /></svg>
+          <div class="pcard__body">
+            <h3 class="pcard__title">{p.title}</h3>
+            <p class="pcard__q">{p.q}</p>
+            <a class="pcard__link" href="#">Cotar <svg><use href="#i-right" /></svg></a>
+          </div>
+        </li>
+      ))}
+      <li class="pcard pcard--more">
+        <p class="pcard__more-t">Outros seguros para empresas</p>
+        <p class="pcard__q">Vida, odontológico, cyber, garantia, D&amp;O e mais.</p>
+        <a class="pcard__link" href="#" data-open-drop="drop-empresas">Ver todos <svg><use href="#i-right" /></svg></a>
+      </li>
+    </ul>
+  </div>
+</section>

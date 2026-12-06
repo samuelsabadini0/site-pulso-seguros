@@ -1,0 +1,63 @@
+---
+import Btn from './Btn.astro';
+import LinkList from './LinkList.astro';
+import { segurosVoce, segurosEmpresas, contato, redes, legal } from '../data/site';
+---
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <a class="footer__logo" href="/" aria-label="Pulso Seguros">
+        <svg viewBox="0 0 300 139" aria-hidden="true"><use href="#logo" /></svg>
+      </a>
+      <div class="btn-row">
+        <Btn href="#quiz" label="Cotar seguro" />
+        <Btn class="btn--outline-light" href={contato.whatsapp} label="Fale com o nosso time" whats />
+      </div>
+    </div>
+
+    <div class="footer__cols">
+      <div class="footer__col">
+        <p class="footer__h">Para você</p>
+        <ul><LinkList items={segurosVoce} /></ul>
+      </div>
+      <div class="footer__col footer__col--2">
+        <p class="footer__h">Para empresas</p>
+        <ul><LinkList items={segurosEmpresas} /></ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__h">A Pulso</p>
+        <ul>
+          <li><a href="#">Sobre a Pulso</a></li>
+          <li><a href="#blog">Blog</a></li>
+        </ul>
+        <p class="footer__h footer__h--gap">Redes sociais</p>
+        <ul class="footer__social"><LinkList items={redes} /></ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__h">Canais e horários</p>
+        <p class="footer__txt">Telefone e WhatsApp<br /><a class="footer__phone" href={contato.telefoneHref}>{contato.telefone}</a></p>
+        <p class="footer__txt">{contato.horario[0]}<br />{contato.horario[1]}</p>
+        <p class="footer__txt footer__txt--muted">E-mail a confirmar</p>
+        <!-- Selos (Avaliação de corretoras · Site seguro): fora do lançamento, espaço previsto -->
+        <div class="footer__seals" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__legal">{legal}</p>
+      <ul class="footer__links">
+        <li><a href="#">Termos de uso</a></li>
+        <li><a href="#">Política de privacidade</a></li>
+        <li><a href="#">Preferências de cookies</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__mark" aria-hidden="true">
+    <svg viewBox="0 0 300 112"><use href="#logo" width="300" height="139" /></svg>
+  </div>
+</footer>
+
+<!-- Celular: Cotar seguro fixo no rodapé da tela -->
+<div class="sticky-cta" id="sticky-cta">
+  <Btn class="btn--block" href="#quiz" label="Cotar seguro" />
+</div>

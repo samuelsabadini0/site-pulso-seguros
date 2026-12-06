@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import Btn from '../Btn.astro';
+import Eyebrow from '../Eyebrow.astro';
+import { posts } from '../../data/site';
+---
+<section class="blog section" id="blog" aria-labelledby="blog-t">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-head__text">
+        <Eyebrow>Do blog</Eyebrow>
+        <h2 class="h2" id="blog-t" data-reveal><strong>Informação sobre seguro não falta.</strong> Critério, sim.</h2>
+        <p class="lead" data-reveal>O que olhar antes de contratar, quando vale rever o seguro e o que fazer na hora de usar.</p>
+      </div>
+      <div class="sec-head__side" data-reveal>
+        <Btn class="btn--outline-dark" href="#" label="Ir para o blog" />
+      </div>
+    </div>
+
+    <ul class="posts">
+      {posts.map((p, i) => (
+        <li class="post" data-reveal style={i ? `--d:${(i * 0.1).toFixed(1)}s` : undefined}>
+          <a href={p.href}>
+            <figure class="post__img"><Image src={p.img} alt="" widths={[480, 800]} sizes="(max-width: 991px) 100vw, 33vw" /></figure>
+            <span class="tag">{p.tag}</span>
+            <h3 class="post__title">{p.title}</h3>
+            <span class="post__more">Ler artigo <svg><use href="#i-right" /></svg></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

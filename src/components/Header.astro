@@ -1,0 +1,59 @@
+---
+import Btn from './Btn.astro';
+import LinkList from './LinkList.astro';
+import { segurosVoce, segurosEmpresas } from '../data/site';
+---
+<header class="header" id="header">
+  <div class="header__inner container">
+    <a class="header__logo" href="/" aria-label="Pulso Seguros, página inicial">
+      <svg viewBox="0 0 300 139" aria-hidden="true"><use href="#logo" /></svg>
+    </a>
+
+    <nav class="header__nav" aria-label="Principal">
+      <a class="header__nav-logo" href="/" aria-label="Pulso Seguros" tabindex="-1">
+        <svg viewBox="0 0 300 139" aria-hidden="true"><use href="#logo" /></svg>
+      </a>
+      <ul class="header__menu">
+        <li class="has-drop">
+          <button class="header__item" aria-expanded="false" aria-controls="drop-voce">Para você <svg class="chev"><use href="#i-chev" /></svg></button>
+          <div class="drop" id="drop-voce">
+            <p class="drop__label">Seguros para você</p>
+            <ul class="drop__list"><LinkList items={segurosVoce} /></ul>
+          </div>
+        </li>
+        <li class="has-drop">
+          <button class="header__item" aria-expanded="false" aria-controls="drop-empresas">Para empresas <svg class="chev"><use href="#i-chev" /></svg></button>
+          <div class="drop drop--wide" id="drop-empresas">
+            <p class="drop__label">Seguros para empresas</p>
+            <ul class="drop__list"><LinkList items={segurosEmpresas} /></ul>
+          </div>
+        </li>
+        <li><a class="header__item" href="#">Sobre a Pulso</a></li>
+        <li><a class="header__item" href="#blog">Blog</a></li>
+      </ul>
+      <a class="header__nav-cta" href="#quiz" tabindex="-1">Cotar seguro</a>
+    </nav>
+
+    <Btn class="header__cta" href="#quiz" label="Cotar seguro" />
+
+    <button class="header__burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="mmenu" id="mobile-menu" hidden>
+    <div class="mmenu__inner">
+      <details class="mmenu__group">
+        <summary>Para você <svg class="chev"><use href="#i-chev" /></svg></summary>
+        <ul><LinkList items={segurosVoce} /></ul>
+      </details>
+      <details class="mmenu__group">
+        <summary>Para empresas <svg class="chev"><use href="#i-chev" /></svg></summary>
+        <ul><LinkList items={segurosEmpresas} /></ul>
+      </details>
+      <a class="mmenu__link" href="#">Sobre a Pulso</a>
+      <a class="mmenu__link" href="#blog">Blog</a>
+      <Btn class="btn--block" href="#quiz" label="Cotar seguro" />
+    </div>
+  </div>
+</header>

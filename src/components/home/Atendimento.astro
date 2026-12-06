@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import Eyebrow from '../Eyebrow.astro';
+import { atendimento } from '../../data/site';
+import foto from '../../assets/img/atendimento.jpg';
+---
+<section class="care" aria-labelledby="care-t">
+  <div class="care__media" aria-hidden="true"><Image src={foto} alt="" widths={[800, 1400, 2000]} sizes="100vw" /></div>
+  <div class="care__shade" aria-hidden="true"></div>
+  <div class="container care__inner">
+    <div class="care__head">
+      <Eyebrow light>Atendimento</Eyebrow>
+      <h2 class="h2" id="care-t" data-reveal>Por trás de cada recomendação, <strong>um time que conhece seguro e conhece você.</strong></h2>
+      <p class="lead" data-reveal>O papel da Pulso em cada momento, da cotação à renovação.</p>
+    </div>
+    <ul class="care__list">
+      {atendimento.map((a, i) => (
+        <li class="care__item" data-reveal style={i ? `--d:${(i * 0.1).toFixed(1)}s` : undefined}>
+          <svg class="care__icon"><use href={`#${a.icon}`} /></svg>
+          <p><strong>{a.title}</strong> {a.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

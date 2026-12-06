@@ -1,0 +1,25 @@
+---
+import Eyebrow from '../Eyebrow.astro';
+import { diferenciais } from '../../data/site';
+---
+<section class="diff section section--dark" aria-labelledby="diff-t">
+  <div class="container diff__grid">
+    <div class="diff__head">
+      <Eyebrow light>Por que a Pulso</Eyebrow>
+      <h2 class="h2" id="diff-t" data-reveal>A seguradora faz o seguro. <strong>A corretora faz a escolha ser bem feita.</strong></h2>
+      <p class="lead" data-reveal>É isso que a Pulso faz antes, durante e depois da sua escolha.</p>
+      <div class="burst diff__burst" data-burst="green" aria-hidden="true"></div>
+    </div>
+    <ol class="diff__list">
+      {diferenciais.map((d, i) => (
+        <li class="diff__item" data-reveal>
+          <span class="diff__num">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="diff__title">{d.title}</h3>
+            <p class="diff__text">{d.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

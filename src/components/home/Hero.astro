@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import Btn from '../Btn.astro';
+import hero from '../../assets/img/hero.jpg';
+---
+<section class="hero" aria-labelledby="hero-h1">
+  <div class="hero__media" aria-hidden="true">
+    <Image src={hero} alt="" loading="eager" fetchpriority="high" widths={[800, 1400, 2000]} sizes="100vw" />
+  </div>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="burst hero__burst" data-burst="hero" aria-hidden="true"></div>
+
+  <div class="container hero__content">
+    <h1 class="sr-only" id="hero-h1">Pulso, corretora de seguros</h1>
+    <p class="hero__title">
+      <span class="line"><span><strong>Seguro faz mais parte</strong></span></span>
+      <span class="line"><span>da sua vida do que</span></span>
+      <span class="line"><span>você imagina.</span></span>
+    </p>
+    <p class="hero__sub">A Pulso é uma corretora de seguros para você e para a sua empresa: todos os tipos de seguro e o critério para escolher cada um.</p>
+    <div class="hero__actions">
+      <Btn class="btn--lg" href="#quiz" label="Cotar seguro" />
+    </div>
+  </div>
+
+  <a class="hero__scroll" href="#numeros" aria-label="Rolar para o conteúdo"><span></span></a>
+</section>

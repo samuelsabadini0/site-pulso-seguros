@@ -1,0 +1,18 @@
+---
+// Botão "Cotar seguro" com as setas animadas, ou botão do WhatsApp (whats)
+interface Props {
+  href: string;
+  label: string;
+  class?: string;
+  whats?: boolean;
+}
+const { href, label, class: cls = '', whats = false } = Astro.props;
+const ext = /^https?:/.test(href);
+---
+<a class:list={['btn', cls]} href={href} {...(ext ? { target: '_blank', rel: 'noopener' } : {})}>
+  {whats && <svg class="btn__icon"><use href="#i-whats" /></svg>}
+  <span>{label}</span>
+  {!whats && (
+    <span class="btn__arrows" aria-hidden="true"><svg><use href="#i-arrow" /></svg><svg><use href="#i-arrow" /></svg></span>
+  )}
+</a>

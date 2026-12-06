@@ -1,0 +1,33 @@
+---
+import Eyebrow from '../Eyebrow.astro';
+import { depoimentos } from '../../data/site';
+---
+<section class="testi section" aria-labelledby="testi-t">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-head__text">
+        <Eyebrow>Depoimentos</Eyebrow>
+        <h2 class="h2" id="testi-t" data-reveal><strong>Quem já decidiu</strong> com a gente</h2>
+      </div>
+      <div class="sec-head__side" data-reveal>
+        <div class="arrows-nav">
+          <button class="round-btn" data-prev="testi" aria-label="Anterior"><svg><use href="#i-left" /></svg></button>
+          <button class="round-btn" data-next="testi" aria-label="Próximo"><svg><use href="#i-right" /></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="carousel" data-carousel="testi">
+    <ul class="carousel__track" data-track>
+      {depoimentos.map((d, i) => (
+        <li class:list={['tcard', { 'tcard--biz': d.biz }]} data-reveal style={i ? `--d:${(i * 0.08).toFixed(2)}s` : undefined}>
+          <p class="tcard__quote">{d.quote}</p>
+          <div class="tcard__who">
+            <span class="avatar">{d.initials}</span>
+            <div><p class="tcard__name">{d.name}</p><p class="tcard__meta">{d.meta}</p></div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

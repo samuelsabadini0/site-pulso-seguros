@@ -1,0 +1,17 @@
+---
+import Eyebrow from '../Eyebrow.astro';
+---
+<!-- Oculta no lançamento; ver com ?imprensa=1 -->
+<section class="press section" id="imprensa" aria-labelledby="press-t" hidden>
+  <div class="container">
+    <div class="press__head">
+      <Eyebrow>Imprensa</Eyebrow>
+      <h2 class="h2" id="press-t" data-reveal><strong>O que falam</strong> da Pulso</h2>
+    </div>
+  </div>
+  <div class="marquee marquee--press" data-marquee>
+    <ul class="marquee__track">
+      {Array.from({ length: 5 }, () => <li><a class="press__logo" href="#">logo</a></li>)}
+    </ul>
+  </div>
+</section>

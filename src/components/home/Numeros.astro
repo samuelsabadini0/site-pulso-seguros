@@ -1,0 +1,40 @@
+---
+import { numeros } from '../../data/site';
+---
+<section class="rtb section" id="numeros" aria-label="A Pulso em números">
+  <div class="container">
+    <div class="rtb__grid">
+      <article class="rtb__hero" data-reveal>
+        <div class="burst rtb__burst" data-burst="card" aria-hidden="true"></div>
+        <p class="rtb__big"><span data-count="10">10</span> anos</p>
+        <p class="rtb__hero-text">vendo o que dá certo e o que não dá em seguros</p>
+      </article>
+
+      {numeros.map((n, i) => (
+        <div class="rtb__stat" data-reveal style={`--d:${((i + 1) * 0.08).toFixed(2)}s`}>
+          <p class="rtb__num">{n.prefix && <em>{n.prefix}</em>}<span data-count={n.count}>{n.count}</span>{n.suffix && <em>{n.suffix}</em>}</p>
+          <p class="rtb__label">{n.label}</p>
+        </div>
+      ))}
+      <div class="rtb__stat rtb__stat--pair" data-reveal style="--d:.32s">
+        <div>
+          <p class="rtb__num"><em>+</em><span data-count="28">28</span> mil</p>
+          <p class="rtb__label">pessoas decidiram com a gente</p>
+        </div>
+        <div>
+          <p class="rtb__num"><em>+</em><span data-count="540">540</span></p>
+          <p class="rtb__label">empresas decidiram com a gente</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="partners" data-reveal>
+      <p class="partners__label">Seguradoras com quem a gente trabalha</p>
+      <div class="marquee" data-marquee>
+        <ul class="marquee__track">
+          {Array.from({ length: 8 }, () => <li class="logo-ph">logo seguradora</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
