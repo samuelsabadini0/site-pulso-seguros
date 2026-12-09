@@ -310,7 +310,13 @@ strong, b { font-weight: 600; }
     linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 18%);
 }
 .hero__content { position: relative; z-index: 3; padding-top: 24px; }
-.hero__title { font-size: clamp(38px, 4.45vw, 64px); line-height: 1.14; letter-spacing: -0.03em; margin-bottom: 20px; }
+.hero__title { font-size: clamp(38px, 4.45vw, 64px); line-height: 1.14; letter-spacing: -0.03em; margin-bottom: 20px; opacity: 0; animation: heroTitleIn .6s ease .2s forwards; }
+/* entrada do título (referência BTW): vem grande e desfocado, assenta no tamanho real */
+@keyframes heroTitleIn {
+  0% { filter: blur(8px); transform: scale(3); opacity: 0; }
+  25% { opacity: 1; }
+  100% { filter: blur(0); transform: scale(1); opacity: 1; }
+}
 .hero__title .line { white-space: nowrap; }
 /* no celular o título acompanha a largura útil do bloco, sem quebrar nem cortar as linhas */
 @media (max-width: 760px) { .hero__content { container-type: inline-size; } .hero__title { font-size: min(9.6cqi, 38px); } }
@@ -325,7 +331,7 @@ strong, b { font-weight: 600; }
   z-index: 2; width: 1260px;
   right: -540px; bottom: -700px; mix-blend-mode: screen; opacity: .9;
 }
-@media (prefers-reduced-motion: reduce) { .hero__orbits { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hero__orbits { animation: none; } .hero__title { animation: none; opacity: 1; } }
 
 @media (max-width: 760px) {
   .hero__media { background: #111; }
