@@ -1,22 +1,20 @@
 ---
-import Eyebrow from '../Eyebrow.astro';
 import { passos } from '../../data/site';
 ---
 <section class="how section" aria-labelledby="how-t">
   <div class="container">
-    <div class="sec-head sec-head--split">
-      <div class="sec-head__text">
-        <Eyebrow>Como funciona</Eyebrow>
-        <h2 class="h2" id="how-t" data-reveal>Da cotação à escolha, <strong>em três passos.</strong></h2>
-      </div>
-      <p class="lead sec-head__aside" data-reveal>Comparar as opções e mostrar o que muda entre elas fica com a gente.</p>
+    <div class="how__head">
+      <h2 class="h2" id="how-t">Da cotação à escolha, <strong>em três passos.</strong></h2>
+      <p class="lead">Comparar as opções e mostrar o que muda entre elas fica com a gente.</p>
     </div>
 
-    <ol class="steps" data-steps>
-      {passos.map((texto, i) => (
-        <li class="step" data-reveal style={i ? `--d:${(i * 0.12).toFixed(2)}s` : undefined}>
-          <span class="step__dot"><span>{i + 1}</span></span>
-          <p class="step__text">{texto}</p>
+    <ol class="steps">
+      {passos.map((p, i) => (
+        <li class="step">
+          {i > 0 && <span class="step__chev" aria-hidden="true"><svg><use href="#i-right" /></svg></span>}
+          <span class="step__num">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="step__title">{p.title}</h3>
+          <p class="step__text">{p.text}</p>
         </li>
       ))}
     </ol>

@@ -6,13 +6,13 @@ import { segurosVoce, segurosEmpresas, contato, redes, legal } from '../data/sit
 <footer class="footer">
   <div class="container">
     <div class="footer__top">
-      <a class="footer__logo" href="/" aria-label="Pulso Seguros">
+      <a class="footer__logo" href={import.meta.env.BASE_URL} aria-label="Pulso Seguros">
         <svg viewBox="0 0 300 139" aria-hidden="true"><use href="#logo" /></svg>
       </a>
-      <div class="btn-row">
-        <Btn href="#quiz" label="Cotar seguro" />
-        <Btn class="btn--outline-light" href={contato.whatsapp} label="Fale com o nosso time" whats />
-      </div>
+      <a class="footer__totop" href="#">
+        Voltar ao topo
+        <span class="footer__totop-btn" aria-hidden="true"><svg><use href="#i-up" /></svg></span>
+      </a>
     </div>
 
     <div class="footer__cols">
@@ -30,14 +30,21 @@ import { segurosVoce, segurosEmpresas, contato, redes, legal } from '../data/sit
           <li><a href="#">Sobre a Pulso</a></li>
           <li><a href="#blog">Blog</a></li>
         </ul>
-        <p class="footer__h footer__h--gap">Redes sociais</p>
-        <ul class="footer__social"><LinkList items={redes} /></ul>
+        <p class="footer__h footer__h--gap">Acompanhe a Pulso</p>
+        <ul class="footer__social">
+          {redes.map((r) => (
+            <li><a href={r.href} aria-label={r.name}><svg aria-hidden="true"><use href={`#${r.icon}`} /></svg></a></li>
+          ))}
+        </ul>
       </div>
       <div class="footer__col">
         <p class="footer__h">Canais e horários</p>
-        <p class="footer__txt">Telefone e WhatsApp<br /><a class="footer__phone" href={contato.telefoneHref}>{contato.telefone}</a></p>
+        <p class="footer__sub">Telefone e WhatsApp</p>
+        <p class="footer__txt"><a class="footer__phone" href={contato.telefoneHref}>{contato.telefone}</a></p>
+        <p class="footer__sub">Atendimento</p>
         <p class="footer__txt">{contato.horario[0]}<br />{contato.horario[1]}</p>
-        <p class="footer__txt footer__txt--muted">E-mail a confirmar</p>
+        <p class="footer__sub">E-mail</p>
+        <p class="footer__txt footer__txt--muted">A confirmar</p>
         <!-- Selos (Avaliação de corretoras · Site seguro): fora do lançamento, espaço previsto -->
         <div class="footer__seals" aria-hidden="true"></div>
       </div>
@@ -51,9 +58,6 @@ import { segurosVoce, segurosEmpresas, contato, redes, legal } from '../data/sit
         <li><a href="#">Preferências de cookies</a></li>
       </ul>
     </div>
-  </div>
-  <div class="footer__mark" aria-hidden="true">
-    <svg viewBox="0 0 300 112"><use href="#logo" width="300" height="139" /></svg>
   </div>
 </footer>
 

@@ -1,0 +1,20 @@
+---
+// Elemento da marca: duas elipses em gradiente (Group 1).
+// id deixa os gradientes únicos quando há mais de um na página.
+interface Props { id: string; class?: string; color?: string; color2?: string; }
+const { id, class: cls, color = '#FF4D2E', color2 = color } = Astro.props;
+---
+<svg class:list={['orbits', cls]} viewBox="0 0 1870 1842" fill="none" aria-hidden="true">
+  <defs>
+    <radialGradient id={`${id}-a`} cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(934.688 920.915) scale(750 563.91)">
+      <stop offset="0.84" stop-color={color} stop-opacity="0" />
+      <stop offset="1" stop-color={color} />
+    </radialGradient>
+    <radialGradient id={`${id}-b`} cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(934.688 920.914) scale(420.087 315.855)">
+      <stop offset="0.8" stop-color={color2} stop-opacity="0" />
+      <stop offset="1" stop-color={color2} />
+    </radialGradient>
+  </defs>
+  <g class="orbits__a"><ellipse cx="934.688" cy="920.915" rx="750" ry="563.91" transform="rotate(-42 934.688 920.915)" fill={`url(#${id}-a)`} /></g>
+  <g class="orbits__b"><ellipse cx="934.688" cy="920.914" rx="420.087" ry="315.855" transform="rotate(-138 934.688 920.914)" fill={`url(#${id}-b)`} /></g>
+</svg>

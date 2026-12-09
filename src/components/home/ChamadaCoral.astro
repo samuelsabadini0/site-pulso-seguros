@@ -1,14 +1,15 @@
 ---
 import Btn from '../Btn.astro';
+import Orbits from '../Orbits.astro';
 import { contato } from '../../data/site';
 ---
 <section class="cta-coral" aria-labelledby="cta1-t">
-  <div class="burst cta-coral__burst" data-burst="coral" aria-hidden="true"></div>
+  <Orbits id="orb-coral" class="cta-coral__orbits" color="#FFFFFF" />
   <div class="container cta-coral__inner">
-    <h2 class="display" id="cta1-t" data-reveal>A vida mudou? <strong>Vale olhar os seguros de novo.</strong></h2>
+    <h2 class="display" id="cta1-t">A vida mudou? <strong>Vale olhar os seguros de novo.</strong></h2>
     <div class="cta-coral__row">
-      <p class="cta-coral__sub" data-reveal>Cote um seguro novo ou fale com o nosso time para revisar os que você ou a sua empresa já têm.</p>
-      <div class="btn-row" data-reveal>
+      <p class="cta-coral__sub">Cote um seguro novo ou fale com o nosso time para revisar os que você ou a sua empresa já têm.</p>
+      <div class="btn-row">
         <Btn class="btn--dark btn--lg" href="#quiz" label="Cotar seguro" />
         <Btn class="btn--outline-dark btn--lg" href={contato.whatsapp} label="Fale com o nosso time" whats />
       </div>

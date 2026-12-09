@@ -1,0 +1,20 @@
+---
+// Botão flutuante do WhatsApp, fixo no canto inferior direito
+import { contato } from '../data/site';
+const msg = encodeURIComponent('Olá! Quero cotar um seguro.');
+const href = `${contato.whatsapp}?text=${msg}`;
+---
+<div class="wa" data-wa>
+  <div class="wa__bubble" data-wa-bubble hidden>
+    <a class="wa__bubble-text" href={href} target="_blank" rel="noopener">Cote seu seguro agora mesmo.</a>
+    <button class="wa__close" data-wa-close aria-label="Fechar mensagem">
+      <svg viewBox="0 0 240 240" aria-hidden="true"><path d="M58 58L182 182M182 58L58 182" fill="none" stroke="currentColor" stroke-width="26" /></svg>
+    </button>
+  </div>
+  <a class="wa__btn" href={href} target="_blank" rel="noopener" aria-label="Fale com a Pulso pelo WhatsApp">
+    <span class="wa__ring" aria-hidden="true"></span>
+    <span class="wa__ring wa__ring--2" aria-hidden="true"></span>
+    <svg class="wa__icon" aria-hidden="true"><use href="#i-whats" /></svg>
+    <span class="wa__badge" data-wa-badge aria-hidden="true">1</span>
+  </a>
+</div>

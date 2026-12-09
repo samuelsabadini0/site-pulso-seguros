@@ -1,14 +1,17 @@
 ---
-import { Image } from 'astro:assets';
 import Btn from '../Btn.astro';
-import hero from '../../assets/img/hero.jpg';
+import Orbits from '../Orbits.astro';
 ---
 <section class="hero" aria-labelledby="hero-h1">
   <div class="hero__media" aria-hidden="true">
-    <Image src={hero} alt="" loading="eager" fetchpriority="high" widths={[800, 1400, 2000]} sizes="100vw" />
+    {/* arquivo original, sem recompressão */}
+    <picture>
+      <source media="(max-width: 760px)" srcset={`${import.meta.env.BASE_URL}/img/hero-pulso-mobile-v2.webp`} width="750" height="1392" />
+      <img src={`${import.meta.env.BASE_URL}/img/hero-pulso-v6.webp`} alt="" width="2000" height="1050" fetchpriority="high" decoding="async" />
+    </picture>
   </div>
   <div class="hero__shade" aria-hidden="true"></div>
-  <div class="burst hero__burst" data-burst="hero" aria-hidden="true"></div>
+  <Orbits id="orb-hero" class="hero__orbits orbits--pulse" />
 
   <div class="container hero__content">
     <h1 class="sr-only" id="hero-h1">Pulso, corretora de seguros</h1>
@@ -21,7 +24,6 @@ import hero from '../../assets/img/hero.jpg';
     <div class="hero__actions">
       <Btn class="btn--lg" href="#quiz" label="Cotar seguro" />
     </div>
-  </div>
 
-  <a class="hero__scroll" href="#numeros" aria-label="Rolar para o conteúdo"><span></span></a>
+  </div>
 </section>

@@ -1,38 +1,40 @@
 ---
-import { numeros } from '../../data/site';
+import { Image } from 'astro:assets';
+import { numeros, seguradoras } from '../../data/site';
+import foto from '../../assets/img/numeros-card-v2.webp';
 ---
-<section class="rtb section" id="numeros" aria-label="A Pulso em números">
+<section class="nums section" id="numeros" aria-labelledby="nums-t">
   <div class="container">
-    <div class="rtb__grid">
-      <article class="rtb__hero" data-reveal>
-        <div class="burst rtb__burst" data-burst="card" aria-hidden="true"></div>
-        <p class="rtb__big"><span data-count="10">10</span> anos</p>
-        <p class="rtb__hero-text">vendo o que dá certo e o que não dá em seguros</p>
-      </article>
+    <div class="nums__head">
+      <p class="kicker">Nossos números</p>
+      <h2 class="h2" id="nums-t"><strong>Experiência</strong> que vira confiança.</h2>
+      <p class="lead">Os números de quem já decidiu com a Pulso.</p>
+    </div>
 
+    <div class="nums__grid">
       {numeros.map((n, i) => (
-        <div class="rtb__stat" data-reveal style={`--d:${((i + 1) * 0.08).toFixed(2)}s`}>
-          <p class="rtb__num">{n.prefix && <em>{n.prefix}</em>}<span data-count={n.count}>{n.count}</span>{n.suffix && <em>{n.suffix}</em>}</p>
-          <p class="rtb__label">{n.label}</p>
+        <div class="num-card">
+          <span class="num-card__icon"><svg aria-hidden="true"><use href={`#${n.icon}`} /></svg></span>
+          <div>
+            <p class="num-card__num">{n.prefix}{n.count.toLocaleString('pt-BR')}{n.suffix}</p>
+            <p class="num-card__label">{n.label}</p>
+          </div>
         </div>
       ))}
-      <div class="rtb__stat rtb__stat--pair" data-reveal style="--d:.32s">
-        <div>
-          <p class="rtb__num"><em>+</em><span data-count="28">28</span> mil</p>
-          <p class="rtb__label">pessoas decidiram com a gente</p>
-        </div>
-        <div>
-          <p class="rtb__num"><em>+</em><span data-count="540">540</span></p>
-          <p class="rtb__label">empresas decidiram com a gente</p>
-        </div>
+      <div class="num-card num-card--photo">
+        <Image src={foto} alt="" widths={[640, 1080]} sizes="(max-width: 991px) 100vw, 320px" quality={90} />
+        <p class="num-card__caption">Seguro com critério, do jeito Pulso.</p>
       </div>
     </div>
 
-    <div class="partners" data-reveal>
+    <div class="partners">
       <p class="partners__label">Seguradoras com quem a gente trabalha</p>
       <div class="marquee" data-marquee>
         <ul class="marquee__track">
-          {Array.from({ length: 8 }, () => <li class="logo-ph">logo seguradora</li>)}
+          {/* poucas logos: repete a lista para o carrossel preencher a largura */}
+          {[0, 1, 2].flatMap((k) => seguradoras.map((s) => (
+            <li class="insurer-item" aria-hidden={k ? 'true' : undefined}><img class="insurer" src={`${import.meta.env.BASE_URL}/img/seguradoras/${s.id}.svg`} alt={k ? '' : s.name} style={`height:${s.h}px`} loading="lazy" decoding="async" /></li>
+          )))}
         </ul>
       </div>
     </div>
