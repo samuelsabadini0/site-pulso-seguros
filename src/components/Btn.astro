@@ -1,18 +1,16 @@
 ---
-// Botão "Cotar seguro" com as setas animadas, ou botão do WhatsApp (whats)
+// Botão em cápsula (brandbook 10.3.1): primário laranja fechado; variantes btn--dark,
+// btn--outline-dark e btn--outline-light. A seta é o ícone Seta do brandbook.
 interface Props {
   href: string;
   label: string;
   class?: string;
-  whats?: boolean;
+  arrow?: boolean;
 }
-const { href, label, class: cls = '', whats = false } = Astro.props;
+const { href, label, class: cls = '', arrow = true } = Astro.props;
 const ext = /^https?:/.test(href);
 ---
 <a class:list={['btn', cls]} href={href} {...(ext ? { target: '_blank', rel: 'noopener' } : {})}>
-  {whats && <svg class="btn__icon"><use href="#i-whats" /></svg>}
   <span>{label}</span>
-  {!whats && (
-    <span class="btn__arrows" aria-hidden="true"><svg><use href="#i-arrow" /></svg><svg><use href="#i-arrow" /></svg></span>
-  )}
+  {arrow && <svg class="btn__arrow" aria-hidden="true"><use href="#i-right" /></svg>}
 </a>

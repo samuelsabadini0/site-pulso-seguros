@@ -1,0 +1,27 @@
+---
+import IndexList from './IndexList.astro';
+import { projetos, contato } from '../data/site';
+interface Props { id: string; label: string; group: { col1: string[]; col2: string[] }; withProjects?: boolean }
+const { id, label, group, withProjects = false } = Astro.props;
+---
+<div class="mpanel" id={id} role="region" aria-label={label}>
+  <div class="container mpanel__grid">
+    <div class="mpanel__side">
+      <label class="search">
+        <svg class="search__icon" aria-hidden="true"><use href="#i-search" /></svg>
+        <span class="sr-only">Buscar seguros</span>
+        <input type="search" placeholder="Buscar seguros" data-search autocomplete="off" />
+      </label>
+      <p class="mpanel__help">Não achou o seu seguro? <a class="link" href={contato.whatsapp} target="_blank" rel="noopener">Fale com o nosso time.</a></p>
+      <p class="mpanel__empty" data-search-empty hidden>Nenhum seguro com esse nome. <a class="link" href={contato.whatsapp} target="_blank" rel="noopener">Fale com o nosso time.</a></p>
+      {withProjects && (
+        <a class="mpanel__proj" href="#">
+          <span class="mpanel__proj-title">{projetos.title}<svg aria-hidden="true"><use href="#i-right" /></svg></span>
+          <span class="mpanel__proj-text">{projetos.text}</span>
+        </a>
+      )}
+    </div>
+    <IndexList items={group.col1} />
+    <IndexList items={group.col2} start={group.col1.length + 1} />
+  </div>
+</div>

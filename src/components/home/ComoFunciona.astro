@@ -3,18 +3,15 @@ import { passos } from '../../data/site';
 ---
 <section class="how section" aria-labelledby="how-t">
   <div class="container">
-    <div class="how__head">
-      <h2 class="h2" id="how-t">Da cotação à escolha, <strong>em três passos.</strong></h2>
-      <p class="lead">Comparar as opções e mostrar o que muda entre elas fica com a gente.</p>
+    <div class="sec-head">
+      <h2 class="h1" id="how-t">Da cotação à escolha, em três passos.</h2>
+      <p class="sub">Comparar as opções e mostrar o que muda entre elas fica com a gente.</p>
     </div>
-
     <ol class="steps">
       {passos.map((p, i) => (
         <li class="step">
-          {i > 0 && <span class="step__chev" aria-hidden="true"><svg><use href="#i-right" /></svg></span>}
           <span class="step__num">{String(i + 1).padStart(2, '0')}</span>
-          <h3 class="step__title">{p.title}</h3>
-          <p class="step__text">{p.text}</p>
+          <p class="step__text">{p}</p>
         </li>
       ))}
     </ol>

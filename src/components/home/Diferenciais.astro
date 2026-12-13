@@ -1,48 +1,16 @@
 ---
-import { Image } from 'astro:assets';
-import { diferenciais, contato } from '../../data/site';
-// Pessoa fixa na frente, fundo transparente
-import fotoPessoa from '../../assets/img/diff-homem.png';
-import fotoFundo from '../../assets/img/diff-fundo.webp';
-const whats = `${contato.whatsapp}?text=${encodeURIComponent('Olá! Quero rever o meu seguro com a Pulso.')}`;
+import { diferenciais } from '../../data/site';
 ---
-<section class="diff section" aria-labelledby="diff-t" data-diff>
-  <div class="container diff__grid">
-    <div class="diff__side">
-      <h2 class="h2" id="diff-t">A seguradora faz o seguro. <strong>A corretora faz a escolha ser bem feita.</strong></h2>
-      <p class="lead diff__sub">É isso que a Pulso faz antes, durante e depois da sua escolha.</p>
-      <div class="diff__tabs" role="tablist" aria-label="O que a Pulso faz" aria-orientation="vertical">
-        {diferenciais.map((d, i) => (
-          <button class:list={['diff__tab', { 'is-active': i === 0 }]} role="tab" id={`diff-tab-${i}`} aria-controls={`diff-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-diff-go={i}>
-            <svg aria-hidden="true"><use href={`#${d.icon}`} /></svg>
-            <span>{d.title}</span>
-          </button>
-        ))}
-      </div>
-    </div>
-
-    <div class="diff__stage">
-      <div class="diff__banner" aria-hidden="true">
-        <Image class="diff__banner-img is-active" src={fotoFundo} alt="" widths={[808, 1616]} sizes="(max-width: 960px) 100vw, 864px" quality={90} />
-      </div>
-
-      <figure class="diff__person">
-        <Image src={fotoPessoa} alt="Consultor da Pulso sorrindo com um tablet" widths={[814, 1193]} sizes="407px" quality={100} />
-      </figure>
-
-      <div class="diff__panels">
-        {diferenciais.map((d, i) => (
-          <div class:list={['diff__panel', { 'is-active': i === 0 }]} role="tabpanel" id={`diff-panel-${i}`} aria-labelledby={`diff-tab-${i}`} hidden={i !== 0}>
-            <p class="diff__q">{d.title}</p>
-            <p class="diff__a">{d.text}</p>
-          </div>
-        ))}
-      </div>
-
-      <div class="diff__foot">
-        <span class="diff__foot-ico" aria-hidden="true"><svg><use href="#i-whats" /></svg></span>
-        <p>Quer ver isso no seu seguro? <a href={whats} target="_blank" rel="noopener">Fale com a Pulso</a></p>
-      </div>
-    </div>
+<section class="diff section" aria-labelledby="diff-t">
+  <div class="container">
+    <h2 class="h1 diff__title" id="diff-t">A seguradora faz o seguro.<br />A corretora faz a escolha ser bem feita.</h2>
+    <ul class="diff__cards" data-carousel>
+      {diferenciais.map((d) => (
+        <li class="dcard">
+          <h3 class="dcard__title">{d.title}</h3>
+          <p class="dcard__text">{d.text}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>

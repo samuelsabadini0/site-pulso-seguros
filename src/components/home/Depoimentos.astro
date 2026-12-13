@@ -1,36 +1,25 @@
 ---
-import { depoimentos, iniciais } from '../../data/site';
+import { depoimentos } from '../../data/site';
 ---
 <section class="testi section" aria-labelledby="testi-t" data-testi>
   <div class="container testi__grid">
-    <div class="testi__head">
-      <h2 class="h2" id="testi-t"><strong>Quem já decidiu</strong> com a gente</h2>
-    </div>
+    <h2 class="h1 testi__title" id="testi-t">Quem já decidiu com a gente</h2>
 
-    <div class="testi__arrows">
-      <button class="testi__arrow" data-testi-prev aria-label="Depoimento anterior"><svg><use href="#i-up" /></svg></button>
-      <button class="testi__arrow" data-testi-next aria-label="Próximo depoimento"><svg><use href="#i-down" /></svg></button>
-    </div>
-
-    <ul class="testi__people">
+    <ul class="testi__people" role="tablist" aria-label="Clientes">
       {depoimentos.map((d, i) => (
-        <li>
-          <button class:list={['testi__person', { 'is-active': i === 0 }]} data-testi-go={i} aria-pressed={i === 0 ? 'true' : 'false'}>
-            <span class="testi__avatar" aria-hidden="true">{iniciais(d.name)}</span>
-            <span class="testi__id">
-              <span class="testi__name">{d.name}</span>
-              <span class="testi__meta">{d.product}<br />{d.city}</span>
-            </span>
+        <li role="presentation">
+          <button class:list={['testi__person', { 'is-active': i === 0 }]} role="tab" id={`testi-tab-${i}`} aria-controls={`testi-q-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-testi-go={i}>
+            <span class="testi__name">{d.name}</span>
+            <span class="testi__meta">{d.meta}</span>
           </button>
         </li>
       ))}
     </ul>
 
-    <div class="testi__slides" aria-live="polite">
+    <div class="testi__quotes">
       {depoimentos.map((d, i) => (
-        <blockquote class:list={['testi__slide', { 'is-active': i === 0 }]} aria-hidden={i === 0 ? undefined : 'true'}>
-          <span class="testi__mark" aria-hidden="true">”</span>
-          <p class="testi__quote">{d.quote}</p>
+        <blockquote class:list={['testi__quote', { 'is-active': i === 0 }]} role="tabpanel" id={`testi-q-${i}`} aria-labelledby={`testi-tab-${i}`} hidden={i !== 0}>
+          <p>“{d.quote}”</p>
         </blockquote>
       ))}
     </div>

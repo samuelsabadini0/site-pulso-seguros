@@ -1,0 +1,14 @@
+---
+// Índice de seguros (brandbook 7.1): filete de 1 px, número de dois dígitos, nome completo e seta.
+interface Props { items: string[]; start?: number; class?: string }
+const { items, start = 1, class: cls } = Astro.props;
+---
+<ol class:list={['index', cls]} start={start}>
+  {items.map((item, i) => (
+    <li><a class="index__item" href="#" data-search-item={item}>
+      <span class="index__num">{String(start + i).padStart(2, '0')}</span>
+      <span class="index__name">{item}</span>
+      <svg class="index__arrow" aria-hidden="true"><use href="#i-right" /></svg>
+    </a></li>
+  ))}
+</ol>

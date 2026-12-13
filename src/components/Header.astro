@@ -1,59 +1,63 @@
 ---
 import Btn from './Btn.astro';
-import LinkList from './LinkList.astro';
-import { segurosVoce, segurosEmpresas } from '../data/site';
+import MenuPanel from './MenuPanel.astro';
+import IndexList from './IndexList.astro';
+import { segurosVoce, segurosEmpresas, todos, projetos } from '../data/site';
+const home = import.meta.env.BASE_URL;
 ---
 <header class="header" id="header">
   <div class="header__inner container">
-    <a class="header__logo" href={import.meta.env.BASE_URL} aria-label="Pulso Seguros, página inicial">
+    <a class="header__logo" href={home} aria-label="Pulso Seguros, página inicial">
       <svg viewBox="0 0 300 139" aria-hidden="true"><use href="#logo" /></svg>
     </a>
 
     <nav class="header__nav" aria-label="Principal">
-      <a class="header__nav-logo" href={import.meta.env.BASE_URL} aria-label="Pulso Seguros" tabindex="-1">
-        <svg viewBox="0 0 300 139" aria-hidden="true"><use href="#logo" /></svg>
-      </a>
       <ul class="header__menu">
-        <li class="has-drop">
-          <button class="header__item" aria-expanded="false" aria-controls="drop-voce">Para você <svg class="chev"><use href="#i-chev" /></svg></button>
-          <div class="drop" id="drop-voce">
-            <p class="drop__label">Seguros para você</p>
-            <ul class="drop__list"><LinkList items={segurosVoce} /></ul>
-          </div>
-        </li>
-        <li class="has-drop">
-          <button class="header__item" aria-expanded="false" aria-controls="drop-empresas">Para empresas <svg class="chev"><use href="#i-chev" /></svg></button>
-          <div class="drop drop--wide" id="drop-empresas">
-            <p class="drop__label">Seguros para empresas</p>
-            <ul class="drop__list"><LinkList items={segurosEmpresas} /></ul>
-          </div>
-        </li>
+        <li><button class="header__item" aria-expanded="false" aria-controls="menu-voce" data-panel="menu-voce">Para você <svg class="chev" aria-hidden="true"><use href="#i-chev" /></svg></button></li>
+        <li><button class="header__item" aria-expanded="false" aria-controls="menu-empresas" data-panel="menu-empresas">Para empresas <svg class="chev" aria-hidden="true"><use href="#i-chev" /></svg></button></li>
+        <li><a class="header__item" href="#">Blog</a></li>
         <li><a class="header__item" href="#">Sobre a Pulso</a></li>
-        <li><a class="header__item" href="#blog">Blog</a></li>
       </ul>
-      <a class="header__nav-cta" href="#quiz" tabindex="-1">Cotar seguro</a>
     </nav>
 
-    <Btn class="header__cta" href="#quiz" label="Cotar seguro" />
+    <Btn class="header__cta" href="#fechamento" label="Cotar seguro" arrow={false} />
 
     <button class="header__burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
       <span></span><span></span><span></span>
     </button>
   </div>
 
-  <div class="mmenu" id="mobile-menu" hidden>
-    <div class="mmenu__inner">
-      <details class="mmenu__group">
-        <summary>Para você <svg class="chev"><use href="#i-chev" /></svg></summary>
-        <ul><LinkList items={segurosVoce} /></ul>
-      </details>
-      <details class="mmenu__group">
-        <summary>Para empresas <svg class="chev"><use href="#i-chev" /></svg></summary>
-        <ul><LinkList items={segurosEmpresas} /></ul>
-      </details>
-      <a class="mmenu__link" href="#">Sobre a Pulso</a>
-      <a class="mmenu__link" href="#blog">Blog</a>
-      <Btn class="btn--block" href="#quiz" label="Cotar seguro" />
-    </div>
-  </div>
+  <MenuPanel id="menu-voce" label="Seguros para você" group={segurosVoce} />
+  <MenuPanel id="menu-empresas" label="Seguros para empresas" group={segurosEmpresas} withProjects />
 </header>
+<div class="scrim" data-scrim aria-hidden="true"></div>
+
+<!-- Celular: menu em tela cheia -->
+<div class="mmenu" id="mobile-menu" hidden>
+  <div class="mmenu__top">
+    <a class="header__logo" href={home} aria-label="Pulso Seguros, página inicial"><svg viewBox="0 0 300 139" aria-hidden="true"><use href="#logo" /></svg></a>
+    <button class="mmenu__close" aria-label="Fechar menu" data-menu-close><svg aria-hidden="true"><use href="#i-close" /></svg></button>
+  </div>
+  <div class="mmenu__body">
+    <label class="search">
+      <svg class="search__icon" aria-hidden="true"><use href="#i-search" /></svg>
+      <span class="sr-only">Buscar seguros</span>
+      <input type="search" placeholder="Buscar seguros" data-search autocomplete="off" />
+    </label>
+    <details class="mmenu__group" data-group="voce">
+      <summary>Para você <svg class="chev" aria-hidden="true"><use href="#i-chev" /></svg></summary>
+      <IndexList items={todos(segurosVoce)} />
+    </details>
+    <details class="mmenu__group" data-group="empresas">
+      <summary>Para empresas <svg class="chev" aria-hidden="true"><use href="#i-chev" /></svg></summary>
+      <IndexList items={todos(segurosEmpresas)} />
+      <a class="mpanel__proj" href="#">
+        <span class="mpanel__proj-title">{projetos.title}<svg aria-hidden="true"><use href="#i-right" /></svg></span>
+        <span class="mpanel__proj-text">{projetos.text}</span>
+      </a>
+    </details>
+    <a class="mmenu__link" href="#">Blog</a>
+    <a class="mmenu__link" href="#">Sobre a Pulso</a>
+    <Btn class="btn--block" href="#fechamento" label="Cotar seguro" />
+  </div>
+</div>

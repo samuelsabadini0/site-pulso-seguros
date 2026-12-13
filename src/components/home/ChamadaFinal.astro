@@ -3,16 +3,15 @@ import Btn from '../Btn.astro';
 import Orbits from '../Orbits.astro';
 import { contato } from '../../data/site';
 ---
-<section class="final" id="quiz" aria-labelledby="final-t">
-  <Orbits id="orb-final" class="final__orbits" color="#AECF5E" />
+<!-- Pulso grande sangrando à direita, respirando (brandbook 5.6.1) -->
+<section class="final" id="fechamento" aria-labelledby="final-t">
+  <Orbits id="orb-final" class="final__orbits orbits--breathe" color="#AECF5E" />
   <div class="container final__inner">
-    <div class="final__text">
-      <h2 class="display" id="final-t">Ninguém precisa <strong>decidir sozinho.</strong></h2>
-      <p class="final__sub">A clareza para decidir é o que a gente traz. A escolha continua sua.</p>
-      <div class="btn-row">
-        <Btn class="btn--lg" href="#quiz" label="Cotar seguro" />
-        <Btn class="btn--outline-light btn--lg" href={contato.whatsapp} label="Fale com o nosso time" whats />
-      </div>
+    <h2 class="display" id="final-t">Ninguém precisa decidir sozinho.</h2>
+    <p class="final__sub">Informação sobre seguro não falta. Critério, sim.</p>
+    <div class="btn-row">
+      <Btn href="#fechamento" label="Cotar seguro" />
+      <Btn class="btn--outline-light" href={contato.whatsapp} label="Fale com o nosso time" arrow={false} />
     </div>
   </div>
 </section>

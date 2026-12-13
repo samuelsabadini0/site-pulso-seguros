@@ -1,54 +1,27 @@
 ---
-import { Image } from 'astro:assets';
-import { produtosVoce, produtosEmpresas } from '../../data/site';
+import { cardsSeguros, contato } from '../../data/site';
 ---
-<section class="products section" id="produtos" aria-labelledby="produtos-t">
+<section class="products section" id="seguros" aria-labelledby="produtos-t">
   <div class="container">
-    <div class="products__head">
-      <h2 class="h2" id="produtos-t"><strong>O seguro certo</strong> depende da fase da vida e do negócio.</h2>
-      <p class="lead">Escolha um seguro para começar.</p>
-      <div class="tabs" role="tablist" aria-label="Público">
-        <button class="tabs__btn is-active" role="tab" aria-selected="true" aria-controls="track-voce" id="tab-voce" data-tab="voce">
-          <span class="tabs__ico" aria-hidden="true"><svg><use href="#t-voce" /></svg></span>Para você
-        </button>
-        <button class="tabs__btn" role="tab" aria-selected="false" aria-controls="track-empresas" id="tab-empresas" data-tab="empresas">
-          <span class="tabs__ico" aria-hidden="true"><svg><use href="#t-empresa" /></svg></span>Para empresas
-        </button>
-        <span class="tabs__pill" aria-hidden="true"></span>
-      </div>
+    <div class="sec-head">
+      <h2 class="h1" id="produtos-t">O seguro certo depende da fase da vida e do negócio.</h2>
+      <p class="sub">Escolha um seguro para começar.</p>
     </div>
 
-    <ul class="products__track products__track--5 is-active" id="track-voce" role="tabpanel" aria-labelledby="tab-voce">
-      {produtosVoce.map((p, i) => (
-        <li class="pcard">
-          <Image class="pcard__img" src={p.img} alt="" widths={[800, 1200, 1600]} sizes="(max-width: 600px) 160vw, 760px" quality={90} style={p.pos ? `object-position:${p.pos}` : undefined} />
-          <div class="pcard__body">
-            <h3 class="pcard__title">{p.title}</h3>
-            <p class="pcard__q">{p.q}</p>
-            <a class="pcard__link" href="#">Cotar agora</a>
-          </div>
-        </li>
+    <ul class="cards">
+      {cardsSeguros.map((c) => (
+        <li><a class="card" href="#">
+          <span class="card__title">{c.title}</span>
+          <span class="card__q">{c.q}</span>
+          <span class="card__link">Ver <svg aria-hidden="true"><use href="#i-right" /></svg></span>
+        </a></li>
       ))}
+      <li><a class="card card--more" href="#" data-open-menu>
+        <span class="card__title">Mais seguros para você ou para a sua empresa</span>
+        <span class="card__link">Ver todos no menu <svg aria-hidden="true"><use href="#i-right" /></svg></span>
+      </a></li>
     </ul>
 
-    <ul class="products__track products__track--4" id="track-empresas" role="tabpanel" aria-labelledby="tab-empresas" hidden>
-      {produtosEmpresas.map((p) => (
-        <li class="pcard">
-          <Image class="pcard__img" src={p.img} alt="" widths={[800, 1200, 1600]} sizes="(max-width: 600px) 160vw, 760px" quality={90} style={p.pos ? `object-position:${p.pos}` : undefined} />
-          <div class="pcard__body">
-            <h3 class="pcard__title">{p.title}</h3>
-            <p class="pcard__q">{p.q}</p>
-            <a class="pcard__link" href="#">Cotar agora</a>
-          </div>
-        </li>
-      ))}
-      <li class="pcard pcard--more">
-        <div class="pcard__body">
-          <p class="pcard__title">Outros seguros para empresas</p>
-          <p class="pcard__q">Vida, odontológico, cyber, garantia, D&amp;O e mais.</p>
-          <a class="pcard__link" href="#" data-open-drop="drop-empresas">Ver todos</a>
-        </div>
-      </li>
-    </ul>
+    <p class="products__help">Não achou o seu seguro? <a class="link" href={contato.whatsapp} target="_blank" rel="noopener">Fale com o nosso time.</a></p>
   </div>
 </section>

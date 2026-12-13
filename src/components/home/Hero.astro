@@ -1,29 +1,21 @@
 ---
 import Btn from '../Btn.astro';
-import Orbits from '../Orbits.astro';
+// Máscara (brandbook 5.4): elipse 1,33:1 a 42°, grande, sangrando pela borda direita, sobre offwhite.
+// Foto provisória: a do kit de marca (faixa) ainda não chegou.
+const src = `${import.meta.env.BASE_URL}/img/hero-pulso-v6.webp`;
 ---
 <section class="hero" aria-labelledby="hero-h1">
-  <div class="hero__media" aria-hidden="true">
-    {/* arquivo original, sem recompressão */}
-    <picture>
-      <source media="(max-width: 760px)" srcset={`${import.meta.env.BASE_URL}/img/hero-pulso-mobile-v2.webp`} width="750" height="1392" />
-      <img src={`${import.meta.env.BASE_URL}/img/hero-pulso-v6.webp`} alt="" width="2000" height="1050" fetchpriority="high" decoding="async" />
-    </picture>
-  </div>
-  <div class="hero__shade" aria-hidden="true"></div>
-  <Orbits id="orb-hero" class="hero__orbits orbits--pulse" />
-
-  <div class="container hero__content">
-    <h1 class="sr-only" id="hero-h1">Pulso, corretora de seguros</h1>
-    <p class="hero__title">
-      <span class="line"><span><strong>Seguro faz mais parte</strong></span></span>
-      <span class="line"><span>da sua vida do que</span></span>
-      <span class="line"><span>você imagina.</span></span>
-    </p>
-    <p class="hero__sub">A Pulso é uma corretora de seguros para você e para a sua empresa: todos os tipos de seguro e o critério para escolher cada um.</p>
-    <div class="hero__actions">
-      <Btn class="btn--lg" href="#quiz" label="Cotar seguro" />
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <h1 class="hero__title" id="hero-h1">Seguro faz mais parte da sua vida do que você imagina.</h1>
+      <p class="hero__sub">A Pulso é uma corretora de seguros para você e para a sua empresa: todos os tipos de seguro e o critério para escolher cada um.</p>
+      <Btn href="#fechamento" label="Cotar seguro" />
     </div>
-
   </div>
+  <svg class="hero__mask" viewBox="0 0 1000 1000" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+    <defs>
+      <clipPath id="hero-clip"><ellipse cx="600" cy="510" rx="600" ry="451" transform="rotate(-42 600 510)" /></clipPath>
+    </defs>
+    <image href={src} x="0" y="0" width="1000" height="1000" preserveAspectRatio="xMaxYMid slice" clip-path="url(#hero-clip)" fetchpriority="high" />
+  </svg>
 </section>
