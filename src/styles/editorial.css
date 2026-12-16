@@ -266,12 +266,15 @@
   .ed-cards__row .ed-card { height: 360px; }
 }
 @media (max-width: 860px) {
-  /* texto primeiro; a máscara vem logo abaixo, inteira na altura e sangrando à direita */
-  .ed-open { --a: min(63vw, 420px); --H: calc(var(--a) * 1.78); --iy: calc(var(--cy) - var(--a) * .88); }
-  .ed-open__text { min-height: 0; padding-top: 36px; padding-bottom: 20px; }
-  .ed-open__title { font-size: clamp(38px, 11.9vw, 84px); }
-  .ed-open__sub { max-width: 42ch; }
-  .ed-open__stage { position: relative; height: var(--H); margin-bottom: 40px; }
+  /* texto primeiro; a máscara vem logo abaixo, inteira na altura e sangrando à direita.
+     A abertura ocupa a tela menos uma faixa (--peek-m) para os números aparecerem na primeira dobra;
+     a máscara usa a altura que sobra (100cqh do palco), até o tamanho de antes. */
+  .ed-open { display: flex; flex-direction: column; min-height: calc(100svh - var(--header-h) - var(--peek-m)); --peek-m: 124px;
+    --a: min(63vw, 420px, 100cqh / 1.78); --H: calc(var(--a) * 1.78); --iy: calc(var(--cy) - var(--a) * .88); }
+  .ed-open__text { min-height: 0; padding-top: 24px; padding-bottom: 12px; }
+  .ed-open__title { font-size: clamp(36px, 10.4vw, 84px); }
+  .ed-open__sub { max-width: 42ch; font-size: 16px; margin: 16px 0 20px; }
+  .ed-open__stage { position: relative; flex: 1 0 0; min-height: 200px; max-height: calc(min(63vw, 420px) * 1.78); container-type: size; margin-bottom: 12px; }
 
   .ed-nums__grid { grid-template-columns: 1fr 1fr; gap: 44px 16px; }
   .ed-num { padding-top: 16px; }
