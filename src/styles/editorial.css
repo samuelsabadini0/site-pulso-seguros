@@ -12,7 +12,9 @@
    ========================================================= */
 .ed-open {
   position: relative; overflow: hidden; margin-top: var(--header-h);
-  --H: clamp(560px, calc(100svh - var(--header-h)), 56vw);
+  /* a abertura deixa à mostra o começo da seção 2 (números) na primeira dobra */
+  --peek: clamp(160px, 20svh, 210px);
+  --H: clamp(480px, calc(100svh - var(--header-h) - var(--peek)), 56vw);
   --a: min(33.65vw, var(--H) * .675);
   --cx: calc(100vw - var(--a) * .558); --cy: calc(var(--H) * .974 - var(--a) * .872);
   --ix: calc(var(--cx) - var(--a) * 1.093); --iy: max(0px, calc(var(--cy) - var(--a) * .88)); /* cabeça sempre abaixo do cabeçalho */
@@ -33,7 +35,7 @@
    02 · NÚMEROS: seis iguais, três por linha, filete em cima
    Os dígitos rolam até o valor quando entram na tela (script da página).
    ========================================================= */
-.ed-nums { background: var(--stone); padding: var(--air) 0 0; }
+.ed-nums { background: var(--stone); padding: 48px 0 0; } /* topo curto: a primeira linha dos números entra na primeira dobra */
 .ed-nums__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(64px, 6.4vw, 104px) clamp(32px, 5vw, 88px); }
 .ed-num { border-top: 1px solid var(--black); padding-top: clamp(20px, 2vw, 32px); }
 .ed-num__value { font-size: clamp(40px, 3.9vw, 56px); font-weight: 400; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
