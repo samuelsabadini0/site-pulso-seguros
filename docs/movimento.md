@@ -20,8 +20,7 @@ GSAP com ScrollTrigger (animações e gatilhos de rolagem), SplitType (quebra o 
 | # | Efeito | Como é na Spark | Onde ficou na Pulso |
 |---|---|---|---|
 | M1 | Rolagem suave | Lenis, 1 s, curva exponencial, só na roda do mouse e no trackpad | Página inteira. No celular a rolagem continua a nativa. Para quando o menu abre. |
-| M2 | Abertura | Título entra palavra por palavra subindo de baixo; o texto e o botão sobem logo depois; a foto assenta, de 115% para 100% | Abertura: título, texto, botão "Cotar seguro" e a foto da máscara. Substitui a entrada que existia antes (o título subindo inteiro). |
-| M3 | Títulos de seção | Palavra por palavra quando a seção chega a 70% da tela; desfaz se a pessoa rolar de volta para cima | Os títulos de Seguros, Diferenciais, Passos, Depoimentos, Chamada coral e Fechamento. O título do Atendimento continua com o efeito dele, de acender palavra por palavra. |
+| M2 | Abertura | O texto e o botão sobem logo depois do título; a foto assenta, de 115% para 100% | Abertura: texto, botão "Cotar seguro" e a foto da máscara. O título mantém a entrada que já tinha (sobe inteiro). |
 | M4 | Seletor de abas | A pílula escura desliza até a aba escolhida (1,25 s); os painéis correm de lado; o painel que sai some e os cards do novo entram em cascata, vindo do lado da troca | Seletor "Para você / Para a sua empresa", em Seguros. |
 | M5 | Botões | No hover o texto rola para cima e uma cópia entra por baixo (fica ao menos 0,4 s, para não tremer); ao clicar, o botão aperta para 95% | Todos os botões em cápsula: "Cotar seguro" (cabeçalho, abertura, chamada coral, fechamento e barra fixa do celular) e "Fale com o nosso time" (chamada coral e fechamento). |
 | M6 | Setas | Um círculo preenchido entra pela esquerda trazendo a seta, a seta antiga sai pela direita e cresce para 110% | Setas anterior e próximo dos Depoimentos. |
@@ -39,4 +38,5 @@ GSAP com ScrollTrigger (animações e gatilhos de rolagem), SplitType (quebra o 
 | Depoimentos que andam de lado com a rolagem | Combina com o carrossel arrastável da Spark, não com a lista de nomes da Pulso. |
 | Cards da abertura e cards de números em loop contínuo | São ilustrações do produto da Spark; a Pulso não tem um equivalente. |
 | Barra de abas fixa que some na rolagem e menu de âncoras que recolhe | A Pulso não tem esses componentes. |
-| Letras que aparecem uma a uma dentro de cada palavra | Na Pulso, só as palavras sobem; letra por letra pesaria muito nos títulos grandes. |
+| Títulos entrando palavra por palavra (era o M3) e o título da abertura palavra por palavra | Aplicados e retirados a pedido em 16/12: a quebra em palavras desmontava o título dos Diferenciais. O título do Atendimento continua com o efeito próprio dele, de acender palavra por palavra com a rolagem. |
+| Letras que aparecem uma a uma dentro de cada palavra | Pesaria muito nos títulos grandes. |

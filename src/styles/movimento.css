@@ -1,5 +1,5 @@
 /* Movimento inspirado no site da Spark Advisors, só nas versões editoriais (/ e /v2).
-   Cada bloco tem o número do efeito (M1 a M10), igual em src/scripts/movimento.ts e docs/movimento.md.
+   Cada bloco tem o número do efeito (M1 a M10; o M3 foi retirado), igual em src/scripts/movimento.ts e docs/movimento.md.
    Tudo depende da classe .mv no <html>, que o script só põe quando o sistema não pede menos movimento. */
 
 /* Curvas da Spark (GSAP) traduzidas para CSS */
@@ -15,14 +15,8 @@ html.mv.lenis, html.mv.lenis body { height: auto; }
 html.mv.lenis.lenis-smooth { scroll-behavior: auto !important; }
 html.mv.lenis.lenis-stopped { overflow: clip; }
 
-/* M2 e M3 · Palavras que sobem por trás de uma máscara */
-.mv .mv-w { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: .24em; margin-bottom: -.24em; }
-.mv .mv-w > span { display: inline-block; transform: translateY(110%); opacity: 0;
-  transition: transform 1.4s var(--mv-out), opacity 1.4s var(--mv-out); transition-delay: calc(var(--i) * 35ms); }
-.mv .is-in .mv-w > span, .mv .mv-split.is-in .mv-w > span { transform: none; opacity: 1; }
-
-/* M2 · Abertura: título (acima), depois texto e botão sobem e a foto assenta */
-.mv .mv-hero .ed-open__title, .mv .mv-hero .ed-open__sub, .mv .mv-hero .ed-lens { animation: none; }
+/* M2 · Abertura: texto e botão sobem e a foto assenta (o título mantém a entrada própria dele) */
+.mv .mv-hero .ed-open__sub, .mv .mv-hero .ed-lens { animation: none; }
 .mv .mv-hero .ed-open__sub, .mv .mv-hero .ed-open__text > .btn { opacity: 0; transform: translateY(50%);
   transition: transform 1.25s var(--mv-out), opacity 1.25s var(--mv-out); }
 .mv .mv-hero .ed-open__sub { transition-delay: .5s; }

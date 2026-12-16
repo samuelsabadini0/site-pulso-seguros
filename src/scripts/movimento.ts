@@ -1,5 +1,5 @@
 // Movimento inspirado no site da Spark Advisors (sparkadvisors.com), só nas versões editoriais (/ e /v2).
-// Cada efeito tem um número (M1 a M10), igual em src/styles/movimento.css e em docs/movimento.md.
+// Cada efeito tem um número (M1 a M10; o M3 foi retirado), igual em src/styles/movimento.css e em docs/movimento.md.
 // Para tirar um efeito, apague o bloco dele aqui e no CSS. Para tirar todos, apague a linha
 // `import '../../scripts/movimento'` e o import de movimento.css em components/editorial/Pagina.astro.
 // Com "reduzir movimento" ligado no sistema, nada daqui roda.
@@ -26,46 +26,12 @@ if (!reduce) {
   new MutationObserver(() => (document.body.classList.contains('menu-open') ? lenis.stop() : lenis.start()))
     .observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
-  // M2 e M3 · Texto entra palavra por palavra, subindo por trás de uma máscara (SplitType + GSAP na Spark).
-  const split = (el: HTMLElement) => {
-    let i = 0;
-    const walk = (node: Node) => {
-      [...node.childNodes].forEach((n) => {
-        if (n.nodeType === Node.TEXT_NODE) {
-          const parts = n.textContent!.split(/(\s+)/);
-          const frag = document.createDocumentFragment();
-          parts.forEach((p) => {
-            if (!p) return;
-            if (/^\s+$/.test(p)) { frag.append(p); return; }
-            const w = document.createElement('span'); w.className = 'mv-w';
-            const inner = document.createElement('span'); inner.textContent = p; inner.style.setProperty('--i', String(i++));
-            w.append(inner); frag.append(w);
-          });
-          n.replaceWith(frag);
-        } else if (n.nodeType === Node.ELEMENT_NODE) walk(n);
-      });
-    };
-    walk(el);
-    el.classList.add('mv-split');
-  };
-
-  // M2 · Abertura: título palavra por palavra, depois o texto e o botão sobem; a foto assenta (de 115% para 100%).
+  // M2 · Abertura: o texto e o botão sobem e a foto assenta (de 115% para 100%). O título fica com a entrada própria dele.
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   if (hero) {
-    const title = hero.querySelector<HTMLElement>('.ed-open__title');
-    if (title) split(title);
     hero.classList.add('mv-hero');
     requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-in')));
   }
-
-  // M3 · Títulos das seções entram palavra por palavra quando chegam a 70% da tela; voltam ao estado inicial se a pessoa rolar para cima.
-  const titles = $$('.ed-h1, .ed-call__title, .ed-final__title');
-  titles.forEach(split);
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) e.target.classList.add('is-in');
-    else if (e.boundingClientRect.top > 0) e.target.classList.remove('is-in');
-  }), { rootMargin: '0px 0px -30% 0px' });
-  titles.forEach((t) => io.observe(t));
 
   // M4 · Seletor "Para você | Para a sua empresa": a pílula desliza, os painéis correm de lado e os cards entram em cascata.
   $$('.ed-switch').forEach((sw) => {
