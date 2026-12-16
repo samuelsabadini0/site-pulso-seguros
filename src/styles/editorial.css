@@ -266,6 +266,13 @@
 .ed-v2 .ed-diff { background: var(--stone); color: var(--black); }
 .ed-v2 .ed-index, .ed-v2 .ed-row { border-color: var(--black); }
 .ed-v2 .ed-row.is-open { border-color: var(--green); }
+/* V2: as fotos grandes começam numa elipse (metade da foto) e abrem até a tela cheia com a rolagem.
+   --m vai de 0 a 1 (script da página). Passos: elipse presa à direita; Atendimento: à esquerda.
+   Sem script, ou com movimento reduzido, --m fica em 1 e a foto aparece inteira. */
+.ed-v2 .ed-steps__photo img, .ed-v2 .ed-care__photo img { --m: 1; clip-path: ellipse(calc(48% + 74% * var(--m)) calc(110% + 12% * var(--m)) at var(--mx) 55%); }
+.ed-v2 .ed-steps__photo img { --mx: 100%; }
+.ed-v2 .ed-care__photo img { --mx: 0%; }
+
 /* V2: Passos no preto */
 .ed-v2 .ed-steps { background: var(--black); color: var(--offwhite); }
 .ed-v2 .ed-step { border-top-color: var(--offwhite); }

@@ -225,6 +225,28 @@ const { versao } = Astro.props;
     abre();
   }
 
+  // V2: a elipse das fotos grandes abre conforme a foto sobe, até a tela cheia quando o topo dela encosta no menu.
+  const elipses = [...document.querySelectorAll<HTMLElement>('.ed-v2 .ed-steps__photo img, .ed-v2 .ed-care__photo img')];
+  if (elipses.length && !reduce) {
+    let fila = false;
+    const abre = () => {
+      fila = false;
+      const vh = innerHeight;
+      const topo = document.querySelector('.header')!.getBoundingClientRect().height;
+      elipses.forEach((img) => {
+        const top = img.parentElement!.getBoundingClientRect().top;
+        // fica na metade até a foto subir a 3/4 da tela; abre por completo quando encosta no menu
+        const ini = vh * .75;
+        const t = Math.min(1, Math.max(0, (ini - top) / (ini - topo)));
+        img.style.setProperty('--m', (t * t * (3 - 2 * t)).toFixed(4));
+      });
+    };
+    const pede = () => { if (!fila) { fila = true; requestAnimationFrame(abre); } };
+    addEventListener('scroll', pede, { passive: true });
+    addEventListener('resize', pede);
+    abre();
+  }
+
   // Atendimento: as palavras acendem em sequência conforme a rolagem, para frente e para trás.
   const care = document.querySelector<HTMLElement>('[data-care]');
   if (care && !reduce) {

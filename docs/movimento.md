@@ -28,6 +28,7 @@ GSAP com ScrollTrigger (animações e gatilhos de rolagem), SplitType (quebra o 
 | M8 | Links do menu | Sublinhado que cresce da esquerda para a direita | Links do cabeçalho: "Para você", "Para empresas", "Blog" e "Sobre a Pulso". |
 | M9 | Paralaxe nas fotos | A foto anda e diminui um pouco dentro da moldura conforme a rolagem | Fotos grandes de Passos (carro) e Atendimento (telefone). |
 | M10 | Cards que sobem | O card sobe meio rem no hover (só com mouse) | Cards de Seguros e os cards "Cliente desde" e "Com a Pulso há" dos Depoimentos. |
+| M11 | Foto que abre da elipse | Só na V2. A foto começa recortada numa elipse (mais ou menos metade dela) e abre até a tela cheia conforme sobe, até encostar no menu | Foto dos Passos (elipse presa à direita) e foto do Atendimento (presa à esquerda). CSS em editorial.css ("V2: as fotos grandes começam numa elipse"), script em Pagina.astro ("V2: a elipse das fotos grandes"). |
 
 ## Da Spark, mas não aplicados
 
