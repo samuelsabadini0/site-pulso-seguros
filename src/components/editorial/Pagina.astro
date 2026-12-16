@@ -92,17 +92,53 @@ const { versao } = Astro.props;
   });
 
   // Seguros: o card sob o mouse ou o foco fica coral e ganha largura na sua fileira.
-  const cards = document.querySelector('[data-cards]');
-  cards?.querySelectorAll<HTMLElement>('.ed-card').forEach((card) => {
-    const pick = () => {
-      cards.querySelectorAll('.ed-card.is-on').forEach((c) => c.classList.remove('is-on'));
-      card.classList.add('is-on');
-      const cell = card.closest('.ed-cards__cell');
-      if (!cell) return;
-      [...cell.parentElement!.children].forEach((c) => c.classList.toggle('is-wide', c === cell));
+  document.querySelectorAll<HTMLElement>('[data-cards]').forEach((cards) => {
+    cards.querySelectorAll<HTMLElement>('.ed-card').forEach((card) => {
+      const pick = () => {
+        cards.querySelectorAll('.ed-card.is-on').forEach((c) => c.classList.remove('is-on'));
+        card.classList.add('is-on');
+        const cell = card.closest('.ed-cards__cell');
+        if (!cell) return;
+        [...cell.parentElement!.children].forEach((c) => c.classList.toggle('is-wide', c === cell));
+      };
+      card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pick(); });
+      card.addEventListener('focus', pick);
+    });
+  });
+
+  // Abas (seletor de Seguros e nomes dos Depoimentos): clique, setas do teclado e botões anterior/próximo.
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const list = tabs[0].parentElement!;
+    const go = [...root.querySelectorAll<HTMLButtonElement>('[data-tabs-go]')];
+    let on = Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
+    const select = (n: number, focus = false) => {
+      on = n;
+      tabs.forEach((t, i) => {
+        const sel = i === n;
+        t.setAttribute('aria-selected', String(sel));
+        t.tabIndex = sel ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !sel;
+      });
+      go.forEach((b) => { b.disabled = Number(b.dataset.tabsGo) < 0 ? n === 0 : n === tabs.length - 1; });
+      // na fileira que rola de lado, traz o nome escolhido para a vista sem mexer na rolagem da página
+      if (list.scrollWidth > list.clientWidth) {
+        const t = tabs[n];
+        list.scrollTo({ left: t.offsetLeft - list.offsetLeft - (n ? 24 : 0), behavior: reduce ? 'auto' : 'smooth' });
+      }
+      if (focus) tabs[n].focus();
     };
-    card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pick(); });
-    card.addEventListener('focus', pick);
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (k) { e.preventDefault(); select((i + k + tabs.length) % tabs.length, true); }
+        else if (e.key === 'Home') { e.preventDefault(); select(0, true); }
+        else if (e.key === 'End') { e.preventDefault(); select(tabs.length - 1, true); }
+      });
+    });
+    go.forEach((b) => b.addEventListener('click', () => select(Math.min(tabs.length - 1, Math.max(0, on + Number(b.dataset.tabsGo))))));
+    select(on);
   });
 
   // Diferenciais: com mouse, um aberto por vez; no toque, cada um abre e fecha sozinho.
@@ -115,33 +151,6 @@ const { versao } = Astro.props;
   rows.forEach((row) => {
     row.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') only(row); });
     row.querySelector('button')!.addEventListener('click', () => (hover.matches ? only(row) : setRow(row, !row.classList.contains('is-open'))));
-  });
-
-  // Depoimentos: trilho nativo. Um card por vez fica em destaque; setas e mouse escolhem, no toque é a rolagem.
-  document.querySelectorAll<HTMLElement>('[data-rail]').forEach((root) => {
-    const list = root.querySelector<HTMLElement>('[data-rail-list]')!;
-    const items = [...list.children] as HTMLElement[];
-    const arrows = [...root.querySelectorAll<HTMLButtonElement>('[data-rail-go]')];
-    const step = () => items[1].offsetLeft - items[0].offsetLeft;
-    const max = () => list.scrollWidth - list.clientWidth;
-    let on = 0;
-    const pick = (n: number) => {
-      on = n;
-      items.forEach((it, i) => it.classList.toggle('is-on', i === n));
-      arrows[0].disabled = n === 0; arrows[1].disabled = n === items.length - 1;
-    };
-    arrows.forEach((a) => a.addEventListener('click', () => {
-      const n = Math.min(items.length - 1, Math.max(0, on + Number(a.dataset.railGo)));
-      if (hover.matches) pick(n);
-      list.scrollTo({ left: Math.min(n * step(), max()), behavior: reduce ? 'auto' : 'smooth' });
-    }));
-    items.forEach((it, i) => it.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pick(i); }));
-    list.addEventListener('scroll', () => {
-      if (hover.matches) return;
-      const n = list.scrollLeft >= max() - 4 ? items.length - 1 : Math.round(list.scrollLeft / step());
-      if (n !== on) pick(n);
-    }, { passive: true });
-    pick(0);
   });
 
   // Atendimento: as palavras acendem em sequência conforme a rolagem, para frente e para trás.

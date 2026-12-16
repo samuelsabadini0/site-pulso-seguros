@@ -1,23 +1,42 @@
 ---
 import { depoimentos } from '../../data/site';
+// Lista de nomes à esquerda; o escolhido abre o depoimento em destaque e, ao lado, há quanto tempo é cliente.
+const ano = new Date().getFullYear();
+const itens = depoimentos.map((d, i) => {
+  const desde = Number(d.meta.match(/\d{4}/)?.[0]);
+  return { ...d, id: `dep-${i}`, desde, anos: ano - desde };
+});
 ---
-<!-- Mesma família dos cards de seguros: o escolhido se preenche de cor. -->
-<section class="ed-testi" aria-labelledby="testi-t" data-rail>
-  <div class="container ed-testi__head">
-    <h2 class="ed-h1" id="testi-t">Quem já decidiu com a gente</h2>
-    <div class="ed-arrows">
-      <button type="button" aria-label="Depoimento anterior" data-rail-go="-1"><svg aria-hidden="true"><use href="#i-right" /></svg></button>
-      <button type="button" aria-label="Próximo depoimento" data-rail-go="1"><svg aria-hidden="true"><use href="#i-right" /></svg></button>
+<section class="ed-testi" aria-labelledby="testi-t">
+  <div class="container">
+    <h2 class="ed-h1 ed-testi__title" id="testi-t">Quem já decidiu com a gente</h2>
+    <div class="ed-testi__grid" data-tabs>
+      <div class="ed-testi__side">
+        <div class="ed-who" role="tablist" aria-label="Clientes" aria-orientation="vertical">
+          {itens.map((d, i) => (
+            <button type="button" role="tab" id={`${d.id}-tab`} aria-controls={d.id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+              <span class="ed-who__name">{d.name}</span>
+              <span class="ed-who__meta">{d.meta}</span>
+            </button>
+          ))}
+        </div>
+        <div class="ed-arrows ed-arrows--round">
+          <button type="button" aria-label="Depoimento anterior" data-tabs-go="-1"><svg aria-hidden="true"><use href="#i-right" /></svg></button>
+          <button type="button" aria-label="Próximo depoimento" data-tabs-go="1"><svg aria-hidden="true"><use href="#i-right" /></svg></button>
+        </div>
+      </div>
+      {itens.map((d, i) => (
+        <div class="ed-dep" id={d.id} role="tabpanel" aria-labelledby={`${d.id}-tab`} hidden={i !== 0}>
+          <figure class="ed-dep__quote">
+            <blockquote><p><span class="ed-dep__open" aria-hidden="true">“</span>{d.quote}”</p></blockquote>
+            <figcaption>{d.name}</figcaption>
+          </figure>
+          <dl class="ed-dep__stats">
+            <div class="ed-stat"><dt>Cliente desde</dt><dd>{d.desde}</dd></div>
+            <div class="ed-stat"><dt>Com a Pulso há</dt><dd>{d.anos} anos</dd></div>
+          </dl>
+        </div>
+      ))}
     </div>
   </div>
-  <ul class="ed-rail" tabindex="0" aria-labelledby="testi-t" data-rail-list>
-    {depoimentos.map((d, i) => (
-      <li class:list={['ed-quote', { 'is-on': i === 0 }]}>
-        <figure>
-          <blockquote><p>“{d.quote}”</p></blockquote>
-          <figcaption><span class="ed-quote__name">{d.name}</span><span class="ed-quote__meta">{d.meta}</span></figcaption>
-        </figure>
-      </li>
-    ))}
-  </ul>
 </section>
