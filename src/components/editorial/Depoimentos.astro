@@ -1,7 +1,8 @@
 ---
 import { depoimentos } from '../../data/site';
 // Lista de nomes à esquerda; o escolhido abre o depoimento em destaque e, ao lado, há quanto tempo é cliente.
-const itens = depoimentos.map((d, i) => ({ ...d, id: `dep-${i}` }));
+// anos provisórios: XX até a Pulso confirmar os dados de cada cliente (o dado real segue em data/site.ts)
+const itens = depoimentos.map((d, i) => ({ ...d, meta: d.meta.replace(/\d{4}/, 'XX'), id: `dep-${i}` }));
 ---
 <section class="ed-testi" aria-labelledby="testi-t">
   <div class="container">
