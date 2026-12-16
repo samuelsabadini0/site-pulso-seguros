@@ -177,10 +177,18 @@
 .ed-dep__quote blockquote p { font-size: clamp(24px, 2.1vw, 36px); line-height: 1.24; letter-spacing: -0.01em; text-wrap: pretty; }
 .ed-dep__open { margin-left: -0.42em; }
 .ed-dep__quote figcaption { font-size: 16px; font-weight: 600; }
+/* com os 12 depoimentos do site atual, a lista fica compacta no computador (só o nome)
+   e o depoimento acompanha a rolagem ao lado dela */
+@media (min-width: 1101px) {
+  .ed-who button { padding: 14px 0 16px; }
+  .ed-who__name { font-size: clamp(20px, 1.6vw, 26px); }
+  .ed-who__meta { display: none; }
+  .ed-dep { position: sticky; top: calc(var(--header-h) + 24px); }
+}
 .ed-dep__stats { display: grid; grid-template-rows: 1fr 1fr; gap: var(--gap); margin: 0; }
 .ed-stat { display: flex; flex-direction: column; gap: 16px; padding: clamp(20px, 1.8vw, 28px); background: var(--offwhite); color: var(--black); border-radius: var(--radius); }
 .ed-stat dt { font-size: clamp(16px, 1.25vw, 20px); line-height: 1.3; }
-.ed-stat dd { margin: 0; font-size: clamp(44px, 4.4vw, 80px); line-height: 1; letter-spacing: -0.02em; }
+.ed-stat dd { margin: 0; font-size: clamp(44px, 3.6vw, 72px); line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
 .no-js .ed-dep[hidden] { display: grid; grid-row: auto; margin-top: var(--gap); }
 .no-js .ed-testi__side { display: none; }
 .no-js .ed-dep { grid-column: 1 / -1; }

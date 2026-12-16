@@ -89,6 +89,23 @@ export const depoimentos = [
   { name: 'Adriane Rickli', meta: 'Cliente desde 2007', quote: 'Sou cliente há anos porque reconheço o que espero de uma corretora de seguros: eficiência no atendimento, confiabilidade nas informações e agilidade nos processos. A equipe sempre se mostrou ágil, atenta e pronta para tornar a minha vida mais fácil. Recomendo!' },
 ];
 
+// Os 12 depoimentos de pulsoseguros.com.br/depoimentos, na ordem da página (usados na home editorial).
+// Texto como está lá, só com acertos de grafia (pós-venda, vírgula depois de "Pulso Seguros").
+export const depoimentosTodos = [
+  { name: 'Ricardo Fajnzylber', meta: 'Cliente desde 2007', quote: 'Meu relacionamento com a Pulso ao longo dos anos tem sido pautado por um ótimo e proativo atendimento e correto aconselhamento sobre as coberturas adequadas às minhas necessidades.' },
+  { name: 'Lígia A. Fabrini', meta: 'Cliente desde 1998', quote: 'Sou cliente da corretora há mais de 20 anos e além da confiança que tenho no trabalho da empresa, tenho sido sempre bem atendida. Nesta nova fase, com a Pulso Seguros, desejo sucesso e espero poder continuar contando com os bons serviços da empresa.' },
+  { name: 'Marcia Fernandes', meta: 'Cliente desde 2009', quote: 'Há muito tempo utilizo os serviços da corretora pela segurança e pela qualidade das informações que me são oferecidas. O atendimento é excepcional. Sei que me apresentam sempre as melhores opções de mercado e há um follow up dos prazos que é perfeito, o que me deixa muito tranquila.' },
+  { name: 'Adriane Rickli', meta: 'Cliente desde 2007', quote: 'Sou cliente há anos porque reconheço o que espero de uma corretora de seguros: eficiência no atendimento, confiabilidade nas informações e agilidade nos processos. A equipe sempre se mostrou ágil, atenta e pronta para tornar a minha vida mais fácil. Recomendo!' },
+  { name: 'Renato Chapchap', meta: 'Cliente desde 2014', quote: 'A Pulso sempre me auxilia quanto às melhores soluções de seguro. O atendimento é efetivo e confiável.' },
+  { name: 'Eduardo Bruder', meta: 'Empresa · Cliente desde 2003', quote: 'Contamos há anos com a corretora, garantindo da melhor forma a segurança de nosso negócio, funcionários e nossos bebês. O Primetime é um centro de excelência na fase que faz mais diferença para a vida toda: os primeiros 3 anos. A corretora nos permite a tranquilidade para ter foco no que sabemos fazer.' },
+  { name: 'Devanir Silva', meta: 'Cliente desde 2009', quote: 'A fidelização de parceria se estabelece através de confiança, profissionalismo, capacidade técnica e relacionamento atencioso. Estes atributos sempre estiveram presentes no meu longo relacionamento comercial com a corretora.' },
+  { name: 'Rodrigo Dalhe', meta: 'Cliente desde 2003', quote: 'A corretora que transparece confiança, agilidade e eficiência!' },
+  { name: 'Evandro Gorgonio', meta: 'Empresa · Cliente desde 2015', quote: 'Destaco o atendimento da equipe comercial e pós-venda, pois sempre que precisamos de algo temos um suporte fora de série! A linha direta entre os colaboradores e a corretora é algo que nos auxilia muito com a certeza de que as dúvidas e problemas serão sempre sanados com a maior agilidade possível.' },
+  { name: 'Francisco Camargo', meta: 'Cliente desde 1996', quote: 'Tanto os seguros pessoais quanto os da minha empresa são administrados pela Pulso. Assim me organizo melhor, usufruo dos serviços, seus especialistas e ótimas condições comerciais.' },
+  { name: 'Elio Lima', meta: 'Cliente desde 2010', quote: 'A Pulso Seguros tem me dado apoio ao longo dos últimos anos. Sempre que precisei fui muito bem amparado. A equipe é muito atenciosa e realmente preocupada em atender as nossas necessidades, trazendo melhores condições para viabilizar as negociações.' },
+  { name: 'Amarilis Sardenberg', meta: 'Cliente desde 2005', quote: 'Somos clientes da corretora há anos. Nossa lealdade decorre do tratamento eficiente, profissional e simpático que sempre recebemos. Com tantas coisas para organizar no dia a dia, o apoio deles é fundamental para que nossos bens estejam com a cobertura adequada.' },
+];
+
 export const atendimento = [
   { title: 'Na cotação', text: 'Você sabe desde o começo quanto tempo leva. Algumas opções saem na hora, outras pedem uma análise da seguradora.' },
   { title: 'Na hora de usar o seguro', text: 'Você avisa a seguradora e fala com a gente. Daí em diante, a gente orienta e acompanha cada passo.' },
