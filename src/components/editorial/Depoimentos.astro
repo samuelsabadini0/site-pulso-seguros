@@ -1,11 +1,7 @@
 ---
 import { depoimentos } from '../../data/site';
 // Lista de nomes à esquerda; o escolhido abre o depoimento em destaque e, ao lado, há quanto tempo é cliente.
-const ano = new Date().getFullYear();
-const itens = depoimentos.map((d, i) => {
-  const desde = Number(d.meta.match(/\d{4}/)?.[0]);
-  return { ...d, id: `dep-${i}`, desde, anos: ano - desde };
-});
+const itens = depoimentos.map((d, i) => ({ ...d, id: `dep-${i}` }));
 ---
 <section class="ed-testi" aria-labelledby="testi-t">
   <div class="container">
@@ -32,8 +28,9 @@ const itens = depoimentos.map((d, i) => {
             <figcaption>{d.name}</figcaption>
           </figure>
           <dl class="ed-dep__stats">
-            <div class="ed-stat"><dt>Cliente desde</dt><dd>{d.desde}</dd></div>
-            <div class="ed-stat"><dt>Com a Pulso há</dt><dd>{d.anos} anos</dd></div>
+            {/* números provisórios: XX até a Pulso confirmar os dados de cada cliente */}
+            <div class="ed-stat"><dt>Cliente desde</dt><dd>XX</dd></div>
+            <div class="ed-stat"><dt>Com a Pulso há</dt><dd>XX anos</dd></div>
           </dl>
         </div>
       ))}
