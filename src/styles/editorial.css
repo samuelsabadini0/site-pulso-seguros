@@ -13,7 +13,7 @@
 .ed-open {
   position: relative; overflow: hidden; margin-top: var(--header-h);
   /* a abertura deixa à mostra só o começo da seção 2 na primeira dobra */
-  --peek: 72px; /* só a faixa da seção 2 com as linhas de cima; os números ficam logo abaixo da dobra */
+  --peek: 120px; /* a faixa da seção 2 com as linhas e o começo dos números, cortados na dobra */
   --H: clamp(480px, calc(100svh - var(--header-h) - var(--peek)), 56vw);
   --a: min(33.65vw, var(--H) * .675);
   --cx: calc(100vw - var(--a) * .558); --cy: calc(var(--H) * .974 - var(--a) * .872);
@@ -273,9 +273,9 @@
 }
 @media (max-width: 860px) {
   /* texto primeiro; a máscara vem logo abaixo, inteira na altura e sangrando à direita.
-     A abertura ocupa a tela menos uma faixa (--peek-m): só o começo da seção 2 aparece na primeira dobra;
+     A abertura ocupa a tela menos uma faixa (--peek-m): as linhas e o começo dos números da seção 2 aparecem, cortados na dobra;
      a máscara usa a altura que sobra (100cqh do palco), até o tamanho de antes. */
-  .ed-open { display: flex; flex-direction: column; min-height: calc(100svh - var(--header-h) - var(--peek-m)); --peek-m: 60px;
+  .ed-open { display: flex; flex-direction: column; min-height: calc(100svh - var(--header-h) - var(--peek-m)); --peek-m: 96px;
     --a: min(63vw, 420px, 100cqh / 1.78); --H: calc(var(--a) * 1.78); --iy: calc(var(--cy) - var(--a) * .88); }
   .ed-open__text { min-height: 0; padding-top: 24px; padding-bottom: 12px; }
   .ed-open__title { font-size: clamp(36px, 10.4vw, 84px); max-width: 7.6em; }
