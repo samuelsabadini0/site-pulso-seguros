@@ -13,6 +13,7 @@ import Depoimentos from './Depoimentos.astro';
 import Atendimento from './Atendimento.astro';
 import Fechamento from './Fechamento.astro';
 import '../../styles/editorial.css'; // depois do Base, para vencer o global.css
+import '../../styles/movimento.css'; // animações inspiradas na Spark (docs/movimento.md)
 interface Props { versao: 1 | 2 }
 const { versao } = Astro.props;
 ---
@@ -36,6 +37,7 @@ const { versao } = Astro.props;
 </Base>
 
 <script>
+  import '../../scripts/movimento'; // animações inspiradas na Spark (docs/movimento.md)
   // Seletor V1/V2: a outra versão abre no mesmo bloco, para comparar sem rolar de novo.
   const blocos = [...document.querySelectorAll<HTMLElement>('[data-versao-raiz] > section')];
   const topo = () => document.querySelector('.header')!.getBoundingClientRect().height;
@@ -113,6 +115,7 @@ const { versao } = Astro.props;
     const go = [...root.querySelectorAll<HTMLButtonElement>('[data-tabs-go]')];
     let on = Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
     const select = (n: number, focus = false) => {
+      const de = on;
       on = n;
       tabs.forEach((t, i) => {
         const sel = i === n;
@@ -127,6 +130,7 @@ const { versao } = Astro.props;
         list.scrollTo({ left: t.offsetLeft - list.offsetLeft - (n ? 24 : 0), behavior: reduce ? 'auto' : 'smooth' });
       }
       if (focus) tabs[n].focus();
+      root.dispatchEvent(new CustomEvent('abas:troca', { detail: { de, para: n } }));
     };
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => select(i));
