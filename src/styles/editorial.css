@@ -21,8 +21,10 @@
 }
 .ed-open__text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: var(--H); padding-top: 32px; padding-bottom: 32px; pointer-events: none; }
 .ed-open__text > * { pointer-events: auto; }
-.ed-open__title { font-size: min(96px, 5.5vw, calc((var(--H) - 290px) / 4)); line-height: 1; letter-spacing: -0.01em; max-width: 7.6em; animation: edUp .5s var(--ease) both; }
-.ed-open__sub { font-size: 18px; max-width: min(42ch, calc(48vw - var(--gutter))); margin: clamp(20px, 2vw, 32px) 0 clamp(24px, 2.4vw, 40px); animation: edUp .5s var(--ease) .08s both; }
+.ed-open__title { font-size: min(96px, 5.1vw, calc((var(--H) - 230px) / 3)); line-height: 1; letter-spacing: -0.01em; animation: edUp .5s var(--ease) both; }
+/* no computador o título fica em 3 linhas fixas, mais longas, para ocupar o espaço até a máscara */
+.ed-open__l { display: block; }
+.ed-open__sub { font-size: 18px; max-width: min(62ch, calc(52vw - var(--gutter))); text-wrap: balance; margin: clamp(20px, 2vw, 32px) 0 clamp(24px, 2.4vw, 40px); animation: edUp .5s var(--ease) .08s both; }
 @keyframes edUp { from { opacity: 0; transform: translateY(16px); } }
 @keyframes edFade { from { opacity: 0; } }
 .ed-open__stage { position: absolute; inset: 0; pointer-events: none; }
@@ -265,6 +267,10 @@
 @media (max-width: 1100px) {
   .ed-cards__row .ed-card { height: 360px; }
 }
+@media (min-width: 861px) and (max-width: 1180px) {
+  .ed-open__title { font-size: min(4.6vw, calc((var(--H) - 230px) / 3)); }
+  .ed-open__sub { max-width: calc(46vw - var(--gutter)); }
+}
 @media (max-width: 860px) {
   /* texto primeiro; a máscara vem logo abaixo, inteira na altura e sangrando à direita.
      A abertura ocupa a tela menos uma faixa (--peek-m) para os números aparecerem na primeira dobra;
@@ -272,7 +278,8 @@
   .ed-open { display: flex; flex-direction: column; min-height: calc(100svh - var(--header-h) - var(--peek-m)); --peek-m: 124px;
     --a: min(63vw, 420px, 100cqh / 1.78); --H: calc(var(--a) * 1.78); --iy: calc(var(--cy) - var(--a) * .88); }
   .ed-open__text { min-height: 0; padding-top: 24px; padding-bottom: 12px; }
-  .ed-open__title { font-size: clamp(36px, 10.4vw, 84px); }
+  .ed-open__title { font-size: clamp(36px, 10.4vw, 84px); max-width: 7.6em; }
+  .ed-open__l { display: inline; }
   .ed-open__sub { max-width: 42ch; font-size: 16px; margin: 16px 0 20px; }
   .ed-open__stage { position: relative; flex: 1 0 0; min-height: 200px; max-height: calc(min(63vw, 420px) * 1.78); container-type: size; margin-bottom: 12px; }
 
