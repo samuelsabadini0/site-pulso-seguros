@@ -266,6 +266,10 @@
 .ed-v2 .ed-diff { background: var(--stone); color: var(--black); }
 .ed-v2 .ed-index, .ed-v2 .ed-row { border-color: var(--black); }
 .ed-v2 .ed-row.is-open { border-color: var(--green); }
+/* V2: Passos no preto */
+.ed-v2 .ed-steps { background: var(--black); color: var(--offwhite); }
+.ed-v2 .ed-step { border-top-color: var(--offwhite); }
+.ed-v2 .ed-steps :focus-visible { outline-color: var(--offwhite); }
 
 /* =========================================================
    TELAS MENORES
