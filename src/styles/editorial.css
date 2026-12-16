@@ -101,7 +101,7 @@
 /* =========================================================
    04 · DIFERENCIAIS: lista em corpo grande sobre preto
    ========================================================= */
-.ed-diff { background: var(--black); color: var(--offwhite); padding: var(--air) 0 calc(var(--air) * 1.15); }
+.ed-diff { background: var(--black); color: var(--offwhite); padding: var(--air) 0 clamp(32px, 3.4vw, 56px); } /* embaixo, só um respiro curto depois da última linha */
 .ed-diff .ed-head { margin-bottom: clamp(56px, 6.6vw, 112px); }
 .ed-index { border-bottom: 1px solid var(--gray); }
 .ed-row { border-top: 1px solid var(--gray); transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease); }
