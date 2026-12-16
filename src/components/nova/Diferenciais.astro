@@ -1,0 +1,17 @@
+---
+import { diferenciais } from '../../data/site';
+---
+<!-- Quatro faixas verdes abertas, com todo o texto à vista também no celular. -->
+<section class="n-diff n-section" aria-labelledby="diff-t">
+  <div class="container">
+    <h2 class="n-h" id="diff-t"><span class="n-soft">A seguradora faz o seguro.</span> A corretora faz a escolha ser bem feita.</h2>
+    <ul class="n-stack">
+      {diferenciais.map((d) => (
+        <li class="n-stack__item">
+          <h3 class="n-stack__title">{d.title}</h3>
+          <p class="n-stack__text">{d.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

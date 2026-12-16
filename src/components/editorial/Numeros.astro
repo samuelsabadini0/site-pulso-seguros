@@ -1,0 +1,27 @@
+---
+import { numeros, seguradoras } from '../../data/site';
+const base = import.meta.env.BASE_URL;
+---
+<section class="ed-nums" id="numeros" aria-label="A Pulso em números">
+  <div class="container">
+    <ul class="ed-nums__grid">
+      {numeros.map((n) => (
+        <li class="ed-num" data-count>
+          <p class="ed-num__value"><span class="sr-only">{n.num}</span><span aria-hidden="true">{n.num.split(' ').map((w) => <span class="ed-word" data-roll>{w}</span>)}</span></p>
+          <p class="ed-num__label">{n.label}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="ed-logos">
+    <p class="ed-logos__label">Seguradoras com quem a gente trabalha</p>
+    <div class="marquee" data-marquee>
+      <ul class="marquee__track">
+        {/* poucas logos: repete a lista para o carrossel preencher a largura */}
+        {[0, 1, 2, 3].flatMap((k) => seguradoras.map((s) => (
+          <li aria-hidden={k ? 'true' : undefined}><img src={`${base}/img/seguradoras/${s.id}.svg`} alt={k ? '' : s.name} style={`height:${s.h}px`} decoding="async" /></li>
+        )))}
+      </ul>
+    </div>
+  </div>
+</section>

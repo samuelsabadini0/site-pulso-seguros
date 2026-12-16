@@ -1,0 +1,21 @@
+---
+import Btn from '../Btn.astro';
+import FotoTag from '../FotoTag.astro';
+// Máscara (5.4): elipse 1,33:1 a 42°, grande, sangrando à direita, com a foto "faixa" do kit de marca.
+const src = `${import.meta.env.BASE_URL}/img/hero-faixa.webp`;
+---
+<section class="n-hero" data-hero aria-labelledby="hero-h1">
+  <div class="container n-hero__grid">
+    <h1 class="sr-only" id="hero-h1">Pulso, corretora de seguros</h1>
+    <p class="n-hero__title">Seguro faz mais parte da sua vida <span class="n-soft">do que você imagina.</span></p>
+    <div class="n-hero__foot">
+      <p class="n-hero__sub">A Pulso é uma corretora de seguros para você e para a sua empresa: todos os tipos de seguro e o critério para escolher cada um.</p>
+      <Btn href="#fechamento" label="Cotar seguro" />
+    </div>
+  </div>
+  <svg class="n-hero__mask" viewBox="0 0 1000 1000" aria-hidden="true">
+    <defs><clipPath id="n-hero-clip"><ellipse cx="560" cy="500" rx="560" ry="421" transform="rotate(-42 560 500)" /></clipPath></defs>
+    <g clip-path="url(#n-hero-clip)"><image href={src} x="-130" y="-20" width="1400" height="1050" fetchpriority="high" /></g>
+  </svg>
+  <FotoTag />
+</section>

@@ -1,6 +1,6 @@
 // Conteúdo da home da Pulso Seguros, num lugar só.
 // Textos conforme as pranchas do retorno v1 (10 dez 2026), que seguem a planilha
-// "Pulso_Novo Site_Conteúdo para design_101226". Conferir com a planilha quando ela chegar.
+// "Pulso_Novo Site_Conteúdo para design_101226".
 
 export const contato = {
   whatsapp: 'https://wa.me/551135093239',
@@ -84,9 +84,9 @@ export const passos = [
 export const depoimentos = [
   { name: 'Ricardo Fajnzylber', meta: 'Cliente desde 2007', quote: 'Meu relacionamento com a Pulso ao longo dos anos tem sido pautado por um ótimo e proativo atendimento e correto aconselhamento sobre as coberturas adequadas às minhas necessidades.' },
   { name: 'Evandro Gorgonio', meta: 'Empresa · Cliente desde 2015', quote: 'Destaco o atendimento da equipe comercial e pós-venda, pois sempre que precisamos de algo temos um suporte fora de série! A linha direta entre os colaboradores e a corretora é algo que nos auxilia muito com a certeza de que as dúvidas e problemas serão sempre sanados com a maior agilidade possível.' },
-  { name: 'Marcia Fernandes', meta: 'Cliente desde 2009', quote: 'Há muito tempo utilizo os serviços da corretora pela segurança e pela qualidade das informações que me são oferecidas. Sei que me apresentam sempre as melhores opções de mercado e há um follow up dos prazos que é perfeito, o que me deixa muito tranquila.' },
+  { name: 'Marcia Fernandes', meta: 'Cliente desde 2009', quote: 'Há muito tempo utilizo os serviços da corretora pela segurança e pela qualidade das informações que me são oferecidas. O atendimento é excepcional. Sei que me apresentam sempre as melhores opções de mercado e há um follow up dos prazos que é perfeito, o que me deixa muito tranquila.' },
   { name: 'Francisco Camargo', meta: 'Cliente desde 1996', quote: 'Tanto os seguros pessoais quanto os da minha empresa são administrados pela Pulso. Assim me organizo melhor, usufruo dos serviços, seus especialistas e ótimas condições comerciais.' },
-  { name: 'Adriane Rickli', meta: 'Cliente desde 2007', quote: 'Sou cliente há anos porque reconheço o que espero de uma corretora de seguros: eficiência no atendimento, confiabilidade nas informações e agilidade nos processos.' },
+  { name: 'Adriane Rickli', meta: 'Cliente desde 2007', quote: 'Sou cliente há anos porque reconheço o que espero de uma corretora de seguros: eficiência no atendimento, confiabilidade nas informações e agilidade nos processos. A equipe sempre se mostrou ágil, atenta e pronta para tornar a minha vida mais fácil. Recomendo!' },
 ];
 
 export const atendimento = [

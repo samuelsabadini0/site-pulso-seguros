@@ -1,0 +1,19 @@
+---
+import { passos } from '../../data/site';
+---
+<section class="n-steps n-section" aria-labelledby="how-t">
+  <div class="container">
+    <div class="n-head">
+      <h2 class="n-h" id="how-t">Da cotação à escolha, <span class="n-soft">em três passos.</span></h2>
+      <p class="n-head__sub">Comparar as opções e mostrar o que muda entre elas fica com a gente.</p>
+    </div>
+    <ol class="n-steps__grid" data-in>
+      {passos.map((p, i) => (
+        <li class="n-step">
+          <span class="n-step__num">{String(i + 1).padStart(2, '0')}</span>
+          <p class="n-step__text">{p}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

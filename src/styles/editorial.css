@@ -1,0 +1,278 @@
+/* Versão editorial da Home (estudo). Mesmos tokens e regras de docs/design-system.md.
+   Títulos, listas e textos partem da mesma margem esquerda; só a chamada e o atendimento são centralizados. */
+:root { --container: 1696px; --gutter: 32px; --gap: 16px; --air: clamp(96px, 11vw, 176px); }
+@media (max-width: 760px) { :root { --gutter: 20px; } }
+
+.ed-h1 { font-weight: 400; }
+.ed-h1 { font-size: clamp(36px, 3.9vw, 56px); line-height: 1.05; letter-spacing: -0.005em; text-wrap: balance; }
+
+/* =========================================================
+   01 · ABERTURA: texto à esquerda, máscara a 42° sangrando no topo e à direita
+   Proporções da prancha "01 Hero": semieixo = 33,65% da largura, 0,34 dele para fora da tela.
+   ========================================================= */
+.ed-open {
+  position: relative; overflow: hidden; margin-top: var(--header-h);
+  --H: clamp(560px, calc(100svh - var(--header-h)), 56vw);
+  --a: min(33.65vw, var(--H) * .675);
+  --cx: calc(100vw - var(--a) * .558); --cy: calc(var(--H) * .974 - var(--a) * .872);
+  --ix: calc(var(--cx) - var(--a) * 1.093); --iy: max(0px, calc(var(--cy) - var(--a) * .88)); /* cabeça sempre abaixo do cabeçalho */
+}
+.ed-open__text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: var(--H); padding-top: 32px; padding-bottom: 32px; pointer-events: none; }
+.ed-open__text > * { pointer-events: auto; }
+.ed-open__title { font-size: min(96px, 5.5vw, calc((var(--H) - 290px) / 4)); line-height: 1; letter-spacing: -0.01em; max-width: 7.6em; animation: edUp .5s var(--ease) both; }
+.ed-open__sub { font-size: 18px; max-width: min(42ch, calc(48vw - var(--gutter))); margin: clamp(20px, 2vw, 32px) 0 clamp(24px, 2.4vw, 40px); animation: edUp .5s var(--ease) .08s both; }
+@keyframes edUp { from { opacity: 0; transform: translateY(16px); } }
+@keyframes edFade { from { opacity: 0; } }
+.ed-open__stage { position: absolute; inset: 0; pointer-events: none; }
+.ed-lens { position: absolute; left: var(--cx); top: var(--cy); width: calc(var(--a) * 2); height: calc(var(--a) * 1.504); border-radius: 50%; overflow: hidden; transform: translate(-50%, -50%) rotate(-42deg); animation: edFade .6s var(--ease) both; }
+.ed-lens__level { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(42deg); }
+.ed-lens img { position: absolute; left: calc(var(--ix) - var(--cx)); top: calc(var(--iy) - var(--cy)); width: calc(var(--a) * 2.35); height: auto; max-width: none; }
+.ed-lens .foto-tag { left: calc(var(--a) * -.2); top: calc(var(--a) * .36); transform: translateX(-50%); }
+
+/* =========================================================
+   02 · NÚMEROS: seis iguais, três por linha, filete em cima
+   Os dígitos rolam até o valor quando entram na tela (script da página).
+   ========================================================= */
+.ed-nums { background: var(--stone); padding: var(--air) 0 0; }
+.ed-nums__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(64px, 6.4vw, 104px) clamp(32px, 5vw, 88px); }
+.ed-num { border-top: 1px solid var(--black); padding-top: clamp(20px, 2vw, 32px); }
+.ed-num__value { font-size: clamp(44px, 6.1vw, 96px); font-weight: 400; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+.ed-num__value > span:last-child { display: flex; gap: .2em; }
+.ed-num__label { font-size: clamp(16px, 1.4vw, 20px); line-height: 1.4; margin-top: 12px; max-width: 28ch; text-wrap: balance; }
+.ed-word { display: flex; width: max-content; }
+.ed-word { display: flex; white-space: pre; }
+.ed-digit { display: block; height: 1em; line-height: 1; overflow-x: visible; overflow-y: clip; }
+.ed-digit > span { display: block; transform: translateY(0); transition: transform 1.3s var(--ease) var(--wait, 0s); }
+.ed-digit > span > span { display: block; text-align: center; margin: 0 -.2em; }
+.is-counted .ed-digit > span { transform: translateY(calc(var(--to) * -1em)); }
+
+.ed-logos { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 32px; margin-top: clamp(72px, 7vw, 112px); padding: 12px 0 clamp(48px, 4.5vw, 72px) max(var(--gutter), calc((100vw - var(--container)) / 2)); }
+.ed-logos__label { font-size: 16px; line-height: 1.4; max-width: 20ch; }
+.ed-logos .marquee__track { gap: 0; animation-duration: 60s; }
+.ed-logos li { flex: none; display: grid; place-items: center; height: 72px; padding-right: clamp(56px, 6vw, 104px); }
+/* todas em preto sobre a pedra, para nenhuma pesar mais que a outra */
+.ed-logos img { width: auto; max-width: none; filter: grayscale(1) brightness(.8) contrast(8); mix-blend-mode: multiply; }
+
+/* Cabeçalho de seção: título e, embaixo, o apoio. Tudo na mesma margem esquerda. */
+.ed-head { margin-bottom: clamp(40px, 4vw, 64px); }
+.ed-head .ed-h1 { max-width: 20ch; }
+.ed-head #diff-t { max-width: none; }
+#diff-t span { display: block; }
+.ed-head__sub { font-size: clamp(18px, 1.4vw, 20px); margin-top: 20px; }
+
+/* =========================================================
+   03 · SEGUROS: cards que abrem espaço para o escolhido
+   ========================================================= */
+.ed-seg { padding: var(--air) 0; }
+.ed-cards { container-type: inline-size; display: grid; gap: var(--gap); --wide: 1.6; }
+.ed-cards__row { display: flex; gap: var(--gap); }
+.ed-cards__cell { flex: 1 1 0; min-width: 0; transition: flex-grow .5s var(--ease); }
+.ed-cards__cell.is-wide { flex-grow: var(--wide); }
+.ed-card { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; height: clamp(300px, 25vw, 420px); padding: 24px; background: var(--stone); border-radius: var(--radius); }
+.ed-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--coral); transform: translateY(101%); transition: transform .45s var(--ease); }
+/* largura do texto calculada pelo card estreito: abrir o card não muda a quebra das linhas */
+.ed-card__q, .ed-cards__row .ed-card__name { width: calc((100cqw - var(--gap) * 3) / (3 + var(--wide)) - 48px); }
+.ed-card__q { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.4; text-wrap: balance; }
+.ed-card__name { margin-top: auto; font-size: clamp(24px, 2.35vw, 40px); line-height: 1.1; letter-spacing: -0.005em; text-wrap: balance; transform-origin: 0 100%; transition: transform .5s var(--ease); }
+.ed-card__go { display: flex; align-items: center; gap: 10px; margin-top: 24px; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.ed-card__go svg { width: 24px; height: 24px; flex: none; transition: transform .4s var(--ease); }
+.ed-card.is-on::before { transform: none; }
+.ed-card.is-on .ed-card__go svg { transform: translateX(6px); }
+.is-wide .ed-card__name { transform: scale(1.35); }
+.ed-card--more { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; height: auto; padding: 32px 24px; background: none; border: 1px solid var(--black); }
+.ed-card--more .ed-card__name, .ed-card--more .ed-card__go { margin: 0; }
+.ed-seg__help { font-size: 18px; margin-top: 32px; }
+.ed-seg__help a { text-decoration: underline; text-underline-offset: 3px; }
+.ed-seg__help a:hover { text-decoration-thickness: 2px; }
+
+/* =========================================================
+   04 · DIFERENCIAIS: lista em corpo grande sobre preto
+   ========================================================= */
+.ed-diff { background: var(--black); color: var(--offwhite); padding: var(--air) 0 calc(var(--air) * 1.15); }
+.ed-diff .ed-head { margin-bottom: clamp(56px, 6.6vw, 112px); }
+.ed-index { border-bottom: 1px solid var(--gray); }
+.ed-row { border-top: 1px solid var(--gray); transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease); }
+.ed-row.is-open { background: var(--green); color: var(--black); border-color: var(--green); }
+.ed-row__head { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; padding: clamp(28px, 3vw, 48px) 0; text-align: left; font-weight: 400; }
+.ed-row__name { font-size: clamp(24px, 2.8vw, 40px); line-height: 1.1; letter-spacing: -0.005em; text-wrap: balance; }
+.ed-row__head svg { width: 36px; height: 36px; flex: none; transition: transform .4s var(--ease); }
+.ed-row.is-open .ed-row__head svg { transform: rotate(90deg); }
+.ed-row__head:focus-visible { outline-color: currentColor; outline-offset: -2px; }
+.ed-row__panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .45s var(--ease), visibility .45s; }
+.ed-row__panel > div { overflow: hidden; min-height: 0; }
+.ed-row.is-open .ed-row__panel, .no-js .ed-row__panel { grid-template-rows: 1fr; visibility: visible; }
+.ed-row__text { max-width: 60ch; padding: 0 0 clamp(36px, 3.8vw, 60px); box-sizing: content-box; font-size: clamp(18px, 1.4vw, 20px); line-height: 1.5; text-wrap: pretty; }
+
+/* =========================================================
+   05 · PASSOS: três colunas lado a lado, foto de ponta a ponta embaixo
+   ========================================================= */
+/* a foto para embaixo do cabeçalho e a chamada coral sobe por cima dela */
+.ed-steps, .ed-call { --foto: min(46vw, 84svh); }
+.ed-steps { padding-top: calc(var(--air) * 1.35); }
+.ed-steps::after { content: ""; display: block; height: var(--foto); } /* curso da rolagem com a foto presa; padding não conta para o sticky */
+.ed-steps .ed-head { margin-bottom: clamp(72px, 9vw, 152px); }
+.ed-steps .ed-head .ed-h1 { max-width: none; }
+.ed-steps__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(32px, 5vw, 88px); } /* mesmas colunas dos números */
+.ed-step { border-top: 1px solid var(--black); padding-top: 20px; }
+.ed-step__num { display: block; font-size: 16px; font-weight: 600; line-height: 1.4; }
+.ed-step__text { margin-top: clamp(16px, 1.7vw, 28px); font-size: clamp(22px, 2.2vw, 36px); line-height: 1.2; letter-spacing: -0.005em; text-wrap: pretty; max-width: 19ch; }
+.ed-steps__photo { position: sticky; top: var(--header-h); margin-top: clamp(80px, 10.7vw, 184px); }
+.ed-steps__photo .foto-tag, .ed-care__photo .foto-tag { top: clamp(20px, 2vw, 32px); left: max(var(--gutter), calc((100vw - var(--container)) / 2)); }
+.ed-steps__photo img { display: block; width: 100%; height: var(--foto); object-fit: cover; object-position: 50% 34%; }
+
+/* =========================================================
+   06 · CHAMADA: tudo no eixo central
+   ========================================================= */
+.ed-call { position: relative; z-index: 1; margin-top: calc(var(--foto) * -1); background: var(--coral); }
+/* quando cobre a foto inteira, a tela para por --pausa de rolagem antes de seguir */
+.ed-call { --pausa: 0px; }
+.ed-call__inner { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: calc(100svh - var(--header-h)); padding-top: 48px; padding-bottom: 48px; }
+.ed-call::after { content: ""; display: block; height: var(--pausa); }
+@media (min-height: 600px) { .ed-call { --pausa: 60svh; } .ed-call__inner { position: sticky; top: var(--header-h); } }
+.ed-call__title { font-size: clamp(48px, min(7.8vw, 15svh), 128px); max-width: 9em; font-weight: 400; line-height: 1; letter-spacing: -0.02em; }
+.ed-call__title span { display: block; text-wrap: balance; }
+.ed-call__sub { font-size: clamp(18px, 1.4vw, 20px); max-width: 46ch; margin: clamp(32px, 3.4vw, 56px) 0 32px; text-wrap: balance; }
+.ed-call .btn-row { justify-content: center; }
+
+/* =========================================================
+   07 · DEPOIMENTOS: cards da família dos seguros, em carrossel sobre pedra
+   ========================================================= */
+.ed-testi { background: var(--stone); padding: var(--air) 0; --edge: max(var(--gutter), calc((100vw - var(--container)) / 2)); }
+.ed-testi__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: clamp(40px, 4vw, 64px); }
+.ed-rail { display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); padding-inline: var(--edge); scrollbar-width: none; }
+.ed-rail::-webkit-scrollbar { display: none; }
+.ed-quote { position: relative; isolation: isolate; overflow: hidden; flex: none; width: clamp(340px, 31vw, 540px); scroll-snap-align: start; background: var(--offwhite); border-radius: var(--radius); }
+.ed-quote::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--green); transform: translateY(101%); transition: transform .45s var(--ease); }
+.ed-quote.is-on::before { transform: none; }
+.ed-quote figure { display: flex; flex-direction: column; justify-content: space-between; gap: 56px; height: 100%; min-height: clamp(420px, 35vw, 600px); margin: 0; padding: clamp(24px, 2vw, 32px); }
+.ed-quote blockquote { margin: 0; }
+.ed-quote blockquote p { font-size: clamp(18px, 1.4vw, 22px); line-height: 1.45; font-style: italic; text-wrap: pretty; }
+.ed-quote__name { display: block; width: max-content; font-size: clamp(24px, 1.95vw, 30px); line-height: 1.1; letter-spacing: -0.005em; transform-origin: 0 100%; transition: transform .5s var(--ease); }
+.ed-quote.is-on .ed-quote__name { transform: scale(1.2); }
+.ed-quote__meta { display: block; font-size: 16px; line-height: 1.4; margin-top: 10px; }
+.ed-arrows { flex: none; display: flex; gap: 8px; margin-right: -8px; }
+.ed-arrows button { width: 48px; height: 48px; display: grid; place-items: center; transition: opacity .25s var(--ease); }
+.ed-arrows button:first-child svg { transform: rotate(180deg); }
+.ed-arrows svg { width: 36px; height: 36px; }
+.ed-arrows button:disabled { opacity: .35; cursor: default; }
+
+/* =========================================================
+   08 · ATENDIMENTO: o título acende com a rolagem, a foto sobe por cima, a lista fecha
+   ========================================================= */
+.ed-care { position: relative; --H: calc(100svh - var(--header-h)); }
+.ed-care__intro { position: sticky; top: var(--header-h); display: grid; place-items: center; min-height: var(--H); padding: 48px 0; }
+.ed-care__title { font-size: clamp(40px, 6.1vw, 104px); font-weight: 400; line-height: 1.02; letter-spacing: -0.02em; text-align: center; text-wrap: balance; }
+@media (min-width: 861px) { .ed-care__line { display: block; } }
+.ed-care__title [data-word] { display: inline-block; }
+/* --o vai de 0 a 1 em cada palavra; a curva é a mesma do pulso (5.6.1) */
+.ed-care.is-live [data-word] { opacity: calc(.1 + .9 * var(--o, 0)); transform: translateY(calc((1 - var(--o, 0)) * .18em)); }
+.ed-care.is-live .ed-care__photo { margin-top: 75svh; } /* curso da rolagem para ler o título */
+.ed-care__photo, .ed-care__body { position: relative; z-index: 1; background: var(--offwhite); }
+.ed-care__photo img { display: block; width: 100%; height: var(--H); object-fit: cover; object-position: 50% 12%; }
+.ed-care__body { padding: clamp(56px, 7vw, 112px) 0 var(--air); }
+.ed-care__list { border-bottom: 1px solid var(--black); }
+.ed-care__item { display: grid; grid-template-columns: 44fr 56fr; align-items: baseline; border-top: 1px solid var(--black); padding: clamp(28px, 2.8vw, 48px) 0 clamp(36px, 3.8vw, 64px); }
+.ed-care__item dt { font-size: clamp(24px, 2.2vw, 36px); line-height: 1.2; letter-spacing: -0.005em; }
+.ed-care__item dd { font-size: clamp(16px, 1.4vw, 20px); line-height: 1.5; max-width: 52ch; text-wrap: pretty; }
+
+/* =========================================================
+   11 · FECHAMENTO: medidas da prancha, em relação à largura
+   ========================================================= */
+.ed-final { position: relative; overflow: hidden; background: var(--black); color: var(--offwhite); }
+.ed-final__inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: max(39vw, 440px); padding-top: 64px; padding-bottom: 64px; }
+.ed-final__title { font-size: clamp(36px, 4.45vw, 80px); font-weight: 400; line-height: 1.02; letter-spacing: -0.01em; max-width: 8.4em; }
+.ed-final__sub { font-size: clamp(18px, 1.4vw, 20px); margin: clamp(20px, 2vw, 32px) 0 clamp(28px, 2.8vw, 44px); }
+.ed-final .ed-final__orbits { left: 40.2vw; right: auto; top: 50%; width: 80.7vw; height: auto; transform: translateY(-50%); }
+
+/* telas médias: os botões empilham para não encostar no anel quando ele cresce */
+@media (min-width: 861px) and (max-width: 1000px) {
+  .ed-final .btn-row { flex-direction: column; align-items: flex-start; }
+  .ed-final__sub { max-width: 30ch; }
+}
+
+/* =========================================================
+   V2: Seguros e Depoimentos no preto. Entre eles, os Diferenciais em cards abertos sobre offwhite,
+   para nunca haver duas seções pretas seguidas.
+   ========================================================= */
+.ed-v2 .ed-seg, .ed-v2 .ed-testi { background: var(--black); color: var(--offwhite); }
+.ed-v2 .ed-cards__row .ed-card, .ed-v2 .ed-quote { background: var(--offwhite); color: var(--black); }
+.ed-v2 .ed-card--more { border-color: var(--offwhite); transition: color .3s var(--ease), border-color .3s var(--ease); }
+.ed-v2 .ed-card--more.is-on { color: var(--black); border-color: var(--coral); }
+.ed-v2 .ed-seg :focus-visible, .ed-v2 .ed-testi :focus-visible { outline-color: var(--offwhite); }
+.ed-diff2 { padding: var(--air) 0; }
+.ed-diff2 .ed-head .ed-h1 { max-width: none; }
+.ed-diff2__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.ed-diff2__card { display: flex; flex-direction: column; justify-content: space-between; gap: 56px; min-height: clamp(400px, 33vw, 560px); padding: 24px; background: var(--green); color: var(--black); border-radius: var(--radius); }
+.ed-diff2__card h3 { font-size: clamp(24px, 2.1vw, 36px); font-weight: 400; line-height: 1.12; letter-spacing: -0.005em; text-wrap: balance; }
+.ed-diff2__card p { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.5; text-wrap: pretty; }
+@media (max-width: 1100px) { .ed-diff2__grid { grid-template-columns: 1fr 1fr; } .ed-diff2__card { min-height: 340px; } }
+@media (max-width: 600px) { .ed-diff2__grid { grid-template-columns: minmax(0, 1fr); gap: 8px; } .ed-diff2__card { min-height: 0; gap: 40px; padding: 20px; } }
+
+/* =========================================================
+   TELAS MENORES
+   ========================================================= */
+@media (max-width: 1100px) {
+  .ed-cards__row .ed-card { height: 360px; }
+}
+@media (max-width: 860px) {
+  /* texto primeiro; a máscara vem logo abaixo, inteira na altura e sangrando à direita */
+  .ed-open { --a: min(63vw, 420px); --H: calc(var(--a) * 1.78); --iy: calc(var(--cy) - var(--a) * .88); }
+  .ed-open__text { min-height: 0; padding-top: 36px; padding-bottom: 20px; }
+  .ed-open__title { font-size: clamp(38px, 11.9vw, 84px); }
+  .ed-open__sub { max-width: 42ch; }
+  .ed-open__stage { position: relative; height: var(--H); margin-bottom: 40px; }
+
+  .ed-nums__grid { grid-template-columns: 1fr 1fr; gap: 44px 16px; }
+  .ed-num { padding-top: 16px; }
+  .ed-num__value { font-size: clamp(38px, 10.8vw, 72px); }
+  .ed-logos { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-left: 0; }
+  .ed-logos__label { max-width: none; padding: 0 var(--gutter); }
+  .ed-logos li { padding-right: 56px; }
+  .ed-logos img { zoom: .8; }
+
+  .ed-cards, .ed-cards__row { gap: 8px; }
+  .ed-cards__row { display: grid; grid-template-columns: 1fr 1fr; }
+  .ed-cards__row .ed-card { height: 100%; min-height: 220px; padding: 16px; }
+  .ed-card__q, .ed-cards__row .ed-card__name { width: auto; }
+  .ed-card__q { font-size: 16px; margin-bottom: 40px; }
+  .ed-card__name { font-size: clamp(21px, 5.6vw, 32px); }
+  .ed-card__go { margin-top: 16px; }
+  .is-wide .ed-card__name { transform: none; }
+  .ed-card--more { flex-direction: column; align-items: flex-start; padding: 20px 16px; }
+
+  .ed-row__head { padding: 20px 0; }
+  .ed-row__head svg { width: 24px; height: 24px; }
+  .ed-row__text { padding-bottom: 28px; }
+
+  .ed-steps__list { grid-template-columns: 1fr; }
+  .ed-step { display: grid; grid-template-columns: 48px 1fr; padding: 20px 0 36px; }
+  .ed-step__num { line-height: 1.65; }
+  .ed-step__text { margin-top: 0; max-width: 24ch; }
+  .ed-steps__photo { margin-top: 28px; }
+  .ed-steps, .ed-call { --foto: min(92vw, 76svh); }
+  .ed-steps__photo img { object-position: 36% 40%; }
+
+
+  .ed-quote { width: min(84vw, 440px); }
+  .ed-quote figure { min-height: 400px; gap: 40px; }
+
+  .ed-care__photo img { object-position: 56% 0; }
+
+  .ed-final .ed-final__inner { min-height: 0; padding-bottom: 96vw; }
+  .ed-final .ed-final__orbits { left: auto; top: auto; bottom: -36vw; right: -38vw; width: 150vw; transform: none; }
+}
+/* celular baixo: o conteúdo não cabe inteiro na tela, então rola sem pausa */
+@media (max-width: 860px) and (max-height: 779px) {
+  .ed-call { --pausa: 0px; }
+  .ed-call__inner { position: static; min-height: 0; padding-top: 96px; padding-bottom: 96px; }
+}
+@media (max-width: 600px) {
+  .ed-care__item { grid-template-columns: 1fr; gap: 10px; padding: 24px 0 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ed-steps::after { content: none; }
+  .ed-steps__photo { position: relative; top: 0; }
+  .ed-call { margin-top: 0; --pausa: 0px; }
+  .ed-open__title, .ed-open__sub, .ed-lens { animation: none; }
+  .ed-cards__cell, .ed-card::before, .ed-card__name, .ed-card__go svg, .ed-row__panel, .ed-row__head svg, .ed-quote::before, .ed-quote__name { transition: none; }
+}

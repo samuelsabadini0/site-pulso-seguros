@@ -1,0 +1,14 @@
+---
+import Btn from '../Btn.astro';
+import { contato } from '../../data/site';
+---
+<section class="n-call" aria-labelledby="cta1-t">
+  <div class="container n-call__grid">
+    <h2 class="n-big" id="cta1-t">A vida mudou? Vale olhar os seguros de novo.</h2>
+    <p class="n-call__sub">Cote um seguro novo ou fale com o nosso time para revisar os que você ou a sua empresa já têm.</p>
+    <div class="btn-row">
+      <Btn class="btn--dark" href="#fechamento" label="Cotar seguro" />
+      <Btn class="btn--outline-dark" href={contato.whatsapp} label="Fale com o nosso time" arrow={false} />
+    </div>
+  </div>
+</section>

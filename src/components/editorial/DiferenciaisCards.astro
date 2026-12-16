@@ -1,0 +1,19 @@
+---
+import { diferenciais } from '../../data/site';
+---
+<!-- V2: quatro cards abertos em verde Fôlego, sem número e com o texto visível (retorno v1, bloco 04). -->
+<section class="ed-diff2" aria-labelledby="diff-t">
+  <div class="container">
+    <div class="ed-head">
+      <h2 class="ed-h1" id="diff-t"><span>A seguradora faz o seguro.</span> <span>A corretora faz a escolha ser bem feita.</span></h2>
+    </div>
+    <ul class="ed-diff2__grid">
+      {diferenciais.map((d) => (
+        <li class="ed-diff2__card">
+          <h3>{d.title}</h3>
+          <p>{d.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

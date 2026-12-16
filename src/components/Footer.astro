@@ -1,61 +1,56 @@
 ---
 import Btn from './Btn.astro';
-import { segurosVoce, segurosEmpresas, todos, contato, redes, legal } from '../data/site';
+import { segurosVoce, segurosEmpresas, todos, projetos, contato, redes, legal } from '../data/site';
+const listas = [
+  { nome: 'Para você', itens: todos(segurosVoce), comProjetos: false },
+  { nome: 'Para empresas', itens: todos(segurosEmpresas), comProjetos: true },
+  { nome: 'A Pulso', itens: ['Sobre a Pulso', 'Blog'], comProjetos: false },
+];
 ---
+<!-- Diretório do site: listas, contatos e o logo grande no fim. Os dois botões da planilha entram
+     como linhas de lista, para não repetir o desenho da chamada final, que vem logo acima. -->
 <footer class="footer">
   <div class="container">
-    <div class="footer__top">
-      <a class="footer__logo" href={import.meta.env.BASE_URL} aria-label="Pulso Seguros">
-        <svg viewBox="0 0 300 139" aria-hidden="true"><use href="#logo" /></svg>
-      </a>
-      <a class="footer__totop" href="#">
-        Voltar ao topo
-        <svg aria-hidden="true"><use href="#i-up" /></svg>
-      </a>
-    </div>
-
     <div class="footer__cols">
-      <div class="footer__col">
-        <p class="footer__h">Para você</p>
-        <ul>{todos(segurosVoce).map((s) => <li><a href="#">{s}</a></li>)}</ul>
-      </div>
-      <div class="footer__col footer__col--2">
-        <p class="footer__h">Para empresas</p>
-        <ul>{todos(segurosEmpresas).map((s) => <li><a href="#">{s}</a></li>)}</ul>
-      </div>
-      <div class="footer__col">
-        <p class="footer__h">A Pulso</p>
-        <ul>
-          <li><a href="#">Sobre a Pulso</a></li>
-          <li><a href="#">Blog</a></li>
-        </ul>
-        <p class="footer__h footer__h--gap">Acompanhe a Pulso</p>
+      {listas.map((l) => (
+        <details class="footer__col" open data-foot>
+          <summary class="footer__h">{l.nome} <svg class="chev" aria-hidden="true"><use href="#i-chev" /></svg></summary>
+          <ul>
+            {l.itens.map((s) => <li><a href="#">{s}</a></li>)}
+            {l.comProjetos && <li class="footer__proj"><a href="#">{projetos.title}</a></li>}
+          </ul>
+        </details>
+      ))}
+      <div class="footer__contact">
+        <a class="footer__act" href="#fechamento">Cotar seguro <svg aria-hidden="true"><use href="#i-right" /></svg></a>
+        <a class="footer__act" href={contato.whatsapp} target="_blank" rel="noopener">Fale com o nosso time <svg aria-hidden="true"><use href="#i-right" /></svg></a>
+        <p class="footer__txt">
+          Telefone: <a href={contato.telefoneHref}>{contato.telefone}</a><br />
+          WhatsApp: <a href={contato.whatsapp} target="_blank" rel="noopener">{contato.telefone}</a><br />
+          {contato.horario.join(' ')}
+        </p>
         <ul class="footer__social">
           {redes.map((r) => (
             <li><a href={r.href} aria-label={r.name}><svg aria-hidden="true"><use href={`#${r.icon}`} /></svg></a></li>
           ))}
         </ul>
       </div>
-      <div class="footer__col">
-        <p class="footer__h">Canais e horários</p>
-        <p class="footer__sub">Telefone e WhatsApp</p>
-        <p class="footer__txt"><a class="footer__phone" href={contato.telefoneHref}>{contato.telefone}</a></p>
-        <p class="footer__sub">Atendimento</p>
-        <p class="footer__txt">{contato.horario[0]}<br />{contato.horario[1]}</p>
-        <p class="footer__sub">E-mail</p>
-        <p class="footer__txt footer__txt--muted">A confirmar</p>
-        <!-- Selos (Avaliação de corretoras · Site seguro): fora do lançamento, espaço previsto -->
-        <div class="footer__seals" aria-hidden="true"></div>
-      </div>
     </div>
 
-    <div class="footer__bottom">
-      <p class="footer__legal">{legal}</p>
-      <ul class="footer__links">
-        <li><a href="#">Termos de uso</a></li>
-        <li><a href="#">Política de privacidade</a></li>
-        <li><a href="#">Preferências de cookies</a></li>
-      </ul>
+    <div class="footer__base">
+      <a class="footer__logo" href={import.meta.env.BASE_URL} aria-label="Pulso Seguros, página inicial">
+        <svg viewBox="0 0 300 139" aria-hidden="true"><use href="#logo" /></svg>
+      </a>
+      <div class="footer__fine">
+        <!-- Selos (Avaliação de corretoras · Site seguro): fora do lançamento, espaço previsto -->
+        <div class="footer__seals" aria-hidden="true"></div>
+        <ul class="footer__links">
+          <li><a href="#">Termos de uso</a></li>
+          <li><a href="#">Política de privacidade</a></li>
+          <li><a href="#">Preferências de cookies</a></li>
+        </ul>
+        <p class="footer__legal">{legal}</p>
+      </div>
     </div>
   </div>
 </footer>

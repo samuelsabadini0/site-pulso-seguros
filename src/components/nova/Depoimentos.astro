@@ -1,0 +1,25 @@
+---
+import { depoimentos } from '../../data/site';
+---
+<section class="n-testi n-section" aria-labelledby="testi-t" data-testi>
+  <div class="container">
+    <h2 class="n-h" id="testi-t">Quem já decidiu <span class="n-soft">com a gente</span></h2>
+    <ul class="n-tabs" role="tablist" aria-label="Clientes">
+      {depoimentos.map((d, i) => (
+        <li role="presentation">
+          <button class="n-tab" role="tab" id={`testi-tab-${i}`} aria-controls={`testi-q-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-testi-go={i}>
+            <span class="n-tab__name">{d.name}</span>
+            <span class="n-tab__meta">{d.meta}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <div class="n-quotes">
+      {depoimentos.map((d, i) => (
+        <blockquote class="testi__quote n-quote" role="tabpanel" id={`testi-q-${i}`} aria-labelledby={`testi-tab-${i}`} hidden={i !== 0}>
+          <p>“{d.quote}”</p>
+        </blockquote>
+      ))}
+    </div>
+  </div>
+</section>

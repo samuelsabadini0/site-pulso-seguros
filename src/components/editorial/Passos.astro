@@ -1,0 +1,24 @@
+---
+import FotoTag from '../FotoTag.astro';
+import { passos } from '../../data/site';
+---
+<section class="ed-steps" aria-labelledby="how-t">
+  <div class="container">
+    <div class="ed-head">
+      <h2 class="ed-h1" id="how-t">Da cotação à escolha, em três passos.</h2>
+      <p class="ed-head__sub">Comparar as opções e mostrar o que muda entre elas fica com a gente.</p>
+    </div>
+    <ol class="ed-steps__list">
+      {passos.map((p, i) => (
+        <li class="ed-step">
+          <span class="ed-step__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <p class="ed-step__text">{p}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div class="ed-steps__photo">
+    <img src={`${import.meta.env.BASE_URL}/img/foto-carro.webp`} width="1760" height="1328" alt="Mulher no banco do motorista toca na tela do painel do carro" loading="lazy" decoding="async" />
+    <FotoTag />
+  </div>
+</section>

@@ -1,0 +1,17 @@
+---
+import Btn from '../Btn.astro';
+import Orbits from '../Orbits.astro';
+import { contato } from '../../data/site';
+---
+<!-- Composição da prancha "11 Fechamento": texto à esquerda, pulso sangrando à direita. -->
+<section class="ed-final" id="fechamento" aria-labelledby="final-t">
+  <Orbits id="orb-final" class="ed-final__orbits orbits--breathe" color="#AECF5E" />
+  <div class="container ed-final__inner">
+    <h2 class="ed-final__title" id="final-t">Ninguém precisa decidir sozinho.</h2>
+    <p class="ed-final__sub">Informação sobre seguro não falta. Critério, sim.</p>
+    <div class="btn-row">
+      <Btn href="#fechamento" label="Cotar seguro" />
+      <Btn class="btn--outline-light" href={contato.whatsapp} label="Fale com o nosso time" arrow={false} />
+    </div>
+  </div>
+</section>

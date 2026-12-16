@@ -1,0 +1,47 @@
+/* Tokens da Pulso Seguros. Única fonte de cores, fonte e medidas do site.
+   Regras de uso: docs/design-system.md. Números entre parênteses = prancha do brandbook (dez 2026). */
+:root {
+  /* Neutros (3.1.2, 10.1.1) */
+  --black: #000000;       /* texto principal, fundo do pulso */
+  --graphite: #1F1E1B;    /* apoio escuro, hover do botão preto */
+  --gray-600: #6B665D;    /* texto pequeno de apoio, só sobre offwhite ou névoa */
+  --gray: #8C877D;        /* só texto grande, bordas de campo e filetes */
+  --stone: #E6DFD1;       /* pedra · fundo alternativo de seção */
+  --offwhite: #F9F3E6;    /* base */
+  --white: #FFFFFF;       /* só texto e ícone dentro do botão laranja; nunca fundo */
+
+  /* Coral vivo (3.1.4) */
+  --coral-800: #B02806;   /* link, hover do botão, foco */
+  --coral-700: #D43007;   /* laranja fechado · ação */
+  --coral: #FF4D2E;       /* expressão · campo de cor e pulso */
+  --coral-200: #FFB9A6;   /* só dentro do brilho do pulso */
+  --coral-50: #FFE9E3;    /* névoa · fundo de convite na interface */
+
+  /* Verde Fôlego (3.1.4) */
+  --green-700: #5C7526;   /* texto, ícone e linha de sucesso */
+  --green: #AECF5E;       /* expressão · campo de cor e pulso */
+  --green-200: #E1EEBE;   /* só dentro do brilho do pulso */
+  --green-50: #F2F7E4;    /* névoa · fundo de sucesso */
+
+  /* Sistema: só em estados, sempre com texto (10.1.1) */
+  --error: #B3123E;
+  --error-50: #EEDDEA;
+  --warning: #F5B400;
+  --warning-700: #8A6200;
+  --warning-50: #FDF3CF;
+
+  --whatsapp: #25D366;    /* cor de terceiro, só no botão flutuante */
+
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius: 12px;         /* máximo permitido: 20px */
+  --container: 1232px;
+  --gutter: 40px;
+  --header-h: 80px;
+
+  --ease: cubic-bezier(.22, .8, .24, 1);
+  --breath: cubic-bezier(.45, 0, .55, 1); /* curva do pulso (5.6.1) */
+}
+@media (max-width: 760px) {
+  :root { --gutter: 20px; --header-h: 68px; }
+}

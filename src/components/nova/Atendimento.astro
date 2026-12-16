@@ -1,0 +1,16 @@
+---
+import { atendimento } from '../../data/site';
+---
+<section class="n-care n-section" aria-labelledby="care-t">
+  <div class="container n-care__grid">
+    <h2 class="n-h n-care__title" id="care-t"><span class="n-soft">Por trás de cada recomendação,</span> um time que conhece seguro e conhece você.</h2>
+    <dl class="n-care__list">
+      {atendimento.map((a) => (
+        <div class="n-care__row" data-in>
+          <dt>{a.title}</dt>
+          <dd>{a.text}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

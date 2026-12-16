@@ -1,0 +1,170 @@
+---
+// Estudo: versão editorial da Home. Mesmos textos e mesma ordem de blocos da planilha.
+// V1 em /editorial e V2 em /editorial-v2. A V2 testa Seguros e Depoimentos no preto.
+import Base from '../../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Numeros from './Numeros.astro';
+import Seguros from './Seguros.astro';
+import Diferenciais from './Diferenciais.astro';
+import DiferenciaisCards from './DiferenciaisCards.astro';
+import Passos from './Passos.astro';
+import Chamada from './Chamada.astro';
+import Depoimentos from './Depoimentos.astro';
+import Atendimento from './Atendimento.astro';
+import Fechamento from './Fechamento.astro';
+import '../../styles/editorial.css'; // depois do Base, para vencer o global.css
+interface Props { versao: 1 | 2 }
+const { versao } = Astro.props;
+---
+<Base
+  title="Pulso · Corretora de seguros para você e sua empresa"
+  description="A Pulso é uma corretora de seguros para você e para a sua empresa: todos os tipos de seguro e o critério para escolher cada um."
+  noindex
+  versao={versao}
+>
+<div class={`ed-v${versao}`} data-versao-raiz>
+  <Hero />
+  <Numeros />
+  <Seguros />
+  {versao === 2 ? <DiferenciaisCards /> : <Diferenciais />}
+  <Passos />
+  <Chamada />
+  <Depoimentos />
+  <Atendimento />
+  <Fechamento />
+</div>
+</Base>
+
+<script>
+  // Seletor V1/V2: a outra versão abre no mesmo bloco, para comparar sem rolar de novo.
+  const blocos = [...document.querySelectorAll<HTMLElement>('[data-versao-raiz] > section')];
+  const topo = () => document.querySelector('.header')!.getBoundingClientRect().height;
+  document.querySelectorAll('[data-versao]').forEach((a) => a.addEventListener('click', () => {
+    const i = Math.max(0, blocos.findLastIndex((b) => b.getBoundingClientRect().top <= innerHeight / 3));
+    const b = blocos[i].getBoundingClientRect();
+    sessionStorage.setItem('pulso-versao', JSON.stringify({ i, f: Math.max(0, (topo() - b.top) / b.height) }));
+  }));
+  const volta = sessionStorage.getItem('pulso-versao');
+  if (volta) {
+    sessionStorage.removeItem('pulso-versao');
+    const { i, f } = JSON.parse(volta);
+    const ir = () => { const b = blocos[i].getBoundingClientRect(); scrollTo({ top: i || f ? b.top + scrollY + f * b.height - topo() : 0, behavior: 'instant' }); };
+    ir();
+    document.fonts.ready.then(ir);
+  }
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hover = matchMedia('(hover: hover)');
+
+  // Números: cada dígito vira uma coluna de 0 a 9 que rola até o valor.
+  const counts = [...document.querySelectorAll<HTMLElement>('[data-count]')];
+  if (!reduce) document.fonts.ready.then(() => {
+    counts.forEach((box, row) => {
+      let k = 0;
+      box.querySelectorAll<HTMLElement>('[data-roll]').forEach((word) => {
+        const node = word.firstChild as Text;
+        const size = parseFloat(getComputedStyle(word).fontSize);
+        // mede cada caractere antes de trocar, para o número final ficar com o espaçamento da fonte
+        const parts = [...node.data].map((ch, i) => {
+          const r = document.createRange(); r.setStart(node, i); r.setEnd(node, i + 1);
+          return { ch, w: r.getBoundingClientRect().width / size };
+        });
+        word.textContent = '';
+        parts.forEach(({ ch, w }) => {
+          const el = document.createElement('span');
+          if (/\d/.test(ch)) {
+            el.className = 'ed-digit';
+            el.style.width = `${w.toFixed(4)}em`;
+            el.style.setProperty('--to', String(10 + Number(ch)));
+            el.style.setProperty('--wait', `${(row % 3) * .12 + k++ * .1}s`);
+            const strip = document.createElement('span');
+            for (let d = 0; d <= 10 + Number(ch); d++) { const s = document.createElement('span'); s.textContent = String(d % 10); strip.append(s); }
+            el.append(strip);
+          } else { el.textContent = ch; el.className = 'ed-char'; }
+          word.append(el);
+        });
+      });
+    });
+    const seen = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-counted'); seen.unobserve(e.target); }
+    }), { threshold: .4 });
+    counts.forEach((c) => seen.observe(c));
+  });
+
+  // Seguros: o card sob o mouse ou o foco fica coral e ganha largura na sua fileira.
+  const cards = document.querySelector('[data-cards]');
+  cards?.querySelectorAll<HTMLElement>('.ed-card').forEach((card) => {
+    const pick = () => {
+      cards.querySelectorAll('.ed-card.is-on').forEach((c) => c.classList.remove('is-on'));
+      card.classList.add('is-on');
+      const cell = card.closest('.ed-cards__cell');
+      if (!cell) return;
+      [...cell.parentElement!.children].forEach((c) => c.classList.toggle('is-wide', c === cell));
+    };
+    card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pick(); });
+    card.addEventListener('focus', pick);
+  });
+
+  // Diferenciais: com mouse, um aberto por vez; no toque, cada um abre e fecha sozinho.
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-acc] .ed-row')];
+  const setRow = (row: HTMLElement, on: boolean) => {
+    row.classList.toggle('is-open', on);
+    row.querySelector('button')!.setAttribute('aria-expanded', String(on));
+  };
+  const only = (row: HTMLElement) => rows.forEach((r) => setRow(r, r === row));
+  rows.forEach((row) => {
+    row.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') only(row); });
+    row.querySelector('button')!.addEventListener('click', () => (hover.matches ? only(row) : setRow(row, !row.classList.contains('is-open'))));
+  });
+
+  // Depoimentos: trilho nativo. Um card por vez fica em destaque; setas e mouse escolhem, no toque é a rolagem.
+  document.querySelectorAll<HTMLElement>('[data-rail]').forEach((root) => {
+    const list = root.querySelector<HTMLElement>('[data-rail-list]')!;
+    const items = [...list.children] as HTMLElement[];
+    const arrows = [...root.querySelectorAll<HTMLButtonElement>('[data-rail-go]')];
+    const step = () => items[1].offsetLeft - items[0].offsetLeft;
+    const max = () => list.scrollWidth - list.clientWidth;
+    let on = 0;
+    const pick = (n: number) => {
+      on = n;
+      items.forEach((it, i) => it.classList.toggle('is-on', i === n));
+      arrows[0].disabled = n === 0; arrows[1].disabled = n === items.length - 1;
+    };
+    arrows.forEach((a) => a.addEventListener('click', () => {
+      const n = Math.min(items.length - 1, Math.max(0, on + Number(a.dataset.railGo)));
+      if (hover.matches) pick(n);
+      list.scrollTo({ left: Math.min(n * step(), max()), behavior: reduce ? 'auto' : 'smooth' });
+    }));
+    items.forEach((it, i) => it.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pick(i); }));
+    list.addEventListener('scroll', () => {
+      if (hover.matches) return;
+      const n = list.scrollLeft >= max() - 4 ? items.length - 1 : Math.round(list.scrollLeft / step());
+      if (n !== on) pick(n);
+    }, { passive: true });
+    pick(0);
+  });
+
+  // Atendimento: as palavras acendem em sequência conforme a rolagem, para frente e para trás.
+  const care = document.querySelector<HTMLElement>('[data-care]');
+  if (care && !reduce) {
+    const words = [...care.querySelectorAll<HTMLElement>('[data-word]')];
+    const breath = (t: number) => t * t * (3 - 2 * t); // equivale à curva do pulso
+    const SPAN = 4; // quantas palavras acendem ao mesmo tempo
+    care.classList.add('is-live');
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const view = innerHeight;
+      // começa com o título entrando na tela e termina antes de a foto chegar
+      const p = (view * .5 - care.getBoundingClientRect().top) / (view * 1.0);
+      words.forEach((w, i) => {
+        const t = Math.min(1, Math.max(0, (p * (words.length + SPAN) - i) / SPAN));
+        w.style.setProperty('--o', breath(t).toFixed(3));
+      });
+    };
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    update();
+  }
+</script>

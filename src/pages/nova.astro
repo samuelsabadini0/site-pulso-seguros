@@ -1,0 +1,43 @@
+---
+// Estudo: nova versão da Home, para comparar com a atual. Mesmos textos e mesma ordem de blocos.
+// Se for aprovada, os blocos de components/nova substituem os de components/home.
+import '../styles/nova.css';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/nova/Hero.astro';
+import Numeros from '../components/nova/Numeros.astro';
+import Seguros from '../components/nova/Seguros.astro';
+import Diferenciais from '../components/nova/Diferenciais.astro';
+import Passos from '../components/nova/Passos.astro';
+import Chamada from '../components/nova/Chamada.astro';
+import Depoimentos from '../components/nova/Depoimentos.astro';
+import Atendimento from '../components/nova/Atendimento.astro';
+import Fechamento from '../components/nova/Fechamento.astro';
+---
+<Base
+  title="Pulso · Corretora de seguros para você e sua empresa"
+  description="A Pulso é uma corretora de seguros para você e para a sua empresa: todos os tipos de seguro e o critério para escolher cada um."
+  noindex
+>
+  <Hero />
+  <Numeros />
+  <Seguros />
+  <Diferenciais />
+  <Passos />
+  <Chamada />
+  <Depoimentos />
+  <Atendimento />
+  <Fechamento />
+</Base>
+
+<script>
+  // Entrada discreta dos blocos. Sem JS ou com movimento reduzido, tudo já aparece no lugar.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const els = [...document.querySelectorAll('[data-in]')].filter((el) => el.getBoundingClientRect().top > innerHeight);
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.remove('is-waiting');
+      io.unobserve(e.target);
+    }), { rootMargin: '99999px 0px -12% 0px' });
+    els.forEach((el) => { el.classList.add('is-waiting'); io.observe(el); });
+  }
+</script>

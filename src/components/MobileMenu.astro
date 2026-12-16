@@ -1,0 +1,45 @@
+---
+// Menu do celular, em tela cheia: primeiro nível grande, um grupo aberto por vez,
+// busca atrás do ícone no topo e "Cotar seguro" fixo embaixo.
+import Btn from './Btn.astro';
+import IndexList from './IndexList.astro';
+import SearchField from './SearchField.astro';
+import SearchResults from './SearchResults.astro';
+import { segurosVoce, segurosEmpresas, todos, projetos, contato } from '../data/site';
+const home = import.meta.env.BASE_URL;
+const grupos = [
+  { nome: 'Para você', itens: todos(segurosVoce), comProjetos: false },
+  { nome: 'Para empresas', itens: todos(segurosEmpresas), comProjetos: true },
+];
+---
+<div class="mmenu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="mmenu__top">
+    <a class="header__logo" href={home} aria-label="Pulso Seguros, página inicial"><svg viewBox="0 0 300 139" aria-hidden="true"><use href="#logo" /></svg></a>
+    <button class="mmenu__btn" aria-label="Buscar seguros" aria-expanded="false" aria-controls="mmenu-busca" data-search-toggle><svg aria-hidden="true"><use href="#i-search" /></svg></button>
+    <button class="mmenu__btn" aria-label="Fechar menu" data-menu-close><svg aria-hidden="true"><use href="#i-close" /></svg></button>
+  </div>
+  <div class="mmenu__search" id="mmenu-busca" hidden><SearchField /></div>
+  <div class="mmenu__body" data-menu-scroll>
+    <SearchResults />
+    <nav aria-label="Menu" data-lists>
+      {grupos.map((g) => (
+        <details class="mmenu__group">
+          <summary>{g.nome} <svg class="chev" aria-hidden="true"><use href="#i-chev" /></svg></summary>
+          <div class="mmenu__panel">
+            <IndexList items={g.itens} />
+            {g.comProjetos && (
+              <a class="mpanel__proj" href="#">
+                <span class="mpanel__proj-title">{projetos.title}<svg aria-hidden="true"><use href="#i-right" /></svg></span>
+                <span class="mpanel__proj-text">{projetos.text}</span>
+              </a>
+            )}
+            <p class="mpanel__help">Não achou o seu seguro? <a class="link" href={contato.whatsapp} target="_blank" rel="noopener">Fale com o nosso time.</a></p>
+          </div>
+        </details>
+      ))}
+      <a class="mmenu__link" href="#">Blog</a>
+      <a class="mmenu__link" href="#">Sobre a Pulso</a>
+    </nav>
+  </div>
+  <div class="mmenu__foot"><Btn class="btn--block" href="#fechamento" label="Cotar seguro" /></div>
+</div>

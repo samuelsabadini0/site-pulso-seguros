@@ -1,8 +1,11 @@
 ---
 import Btn from './Btn.astro';
 import MenuPanel from './MenuPanel.astro';
-import IndexList from './IndexList.astro';
-import { segurosVoce, segurosEmpresas, todos, projetos } from '../data/site';
+import MobileMenu from './MobileMenu.astro';
+import VersaoSwitch from './VersaoSwitch.astro';
+import { segurosVoce, segurosEmpresas } from '../data/site';
+interface Props { versao?: 1 | 2 }
+const { versao } = Astro.props;
 const home = import.meta.env.BASE_URL;
 ---
 <header class="header" id="header">
@@ -10,6 +13,8 @@ const home = import.meta.env.BASE_URL;
     <a class="header__logo" href={home} aria-label="Pulso Seguros, página inicial">
       <svg viewBox="0 0 300 139" aria-hidden="true"><use href="#logo" /></svg>
     </a>
+
+    {versao && <VersaoSwitch atual={versao} />}
 
     <nav class="header__nav" aria-label="Principal">
       <ul class="header__menu">
@@ -32,32 +37,4 @@ const home = import.meta.env.BASE_URL;
 </header>
 <div class="scrim" data-scrim aria-hidden="true"></div>
 
-<!-- Celular: menu em tela cheia -->
-<div class="mmenu" id="mobile-menu" hidden>
-  <div class="mmenu__top">
-    <a class="header__logo" href={home} aria-label="Pulso Seguros, página inicial"><svg viewBox="0 0 300 139" aria-hidden="true"><use href="#logo" /></svg></a>
-    <button class="mmenu__close" aria-label="Fechar menu" data-menu-close><svg aria-hidden="true"><use href="#i-close" /></svg></button>
-  </div>
-  <div class="mmenu__body">
-    <label class="search">
-      <svg class="search__icon" aria-hidden="true"><use href="#i-search" /></svg>
-      <span class="sr-only">Buscar seguros</span>
-      <input type="search" placeholder="Buscar seguros" data-search autocomplete="off" />
-    </label>
-    <details class="mmenu__group" data-group="voce">
-      <summary>Para você <svg class="chev" aria-hidden="true"><use href="#i-chev" /></svg></summary>
-      <IndexList items={todos(segurosVoce)} />
-    </details>
-    <details class="mmenu__group" data-group="empresas">
-      <summary>Para empresas <svg class="chev" aria-hidden="true"><use href="#i-chev" /></svg></summary>
-      <IndexList items={todos(segurosEmpresas)} />
-      <a class="mpanel__proj" href="#">
-        <span class="mpanel__proj-title">{projetos.title}<svg aria-hidden="true"><use href="#i-right" /></svg></span>
-        <span class="mpanel__proj-text">{projetos.text}</span>
-      </a>
-    </details>
-    <a class="mmenu__link" href="#">Blog</a>
-    <a class="mmenu__link" href="#">Sobre a Pulso</a>
-    <Btn class="btn--block" href="#fechamento" label="Cotar seguro" />
-  </div>
-</div>
+<MobileMenu />

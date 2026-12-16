@@ -1,0 +1,18 @@
+---
+import Btn from '../Btn.astro';
+import Orbits from '../Orbits.astro';
+import { contato } from '../../data/site';
+---
+<section class="n-final" id="fechamento" aria-labelledby="final-t">
+  <Orbits id="orb-final" class="n-final__orbits orbits--breathe" color="#AECF5E" />
+  <div class="container n-final__inner">
+    <h2 class="n-big" id="final-t">Ninguém precisa decidir sozinho.</h2>
+    <div>
+      <p class="n-final__sub">Informação sobre seguro não falta. Critério, sim.</p>
+      <div class="btn-row">
+        <Btn href="#fechamento" label="Cotar seguro" />
+        <Btn class="btn--outline-light" href={contato.whatsapp} label="Fale com o nosso time" arrow={false} />
+      </div>
+    </div>
+  </div>
+</section>

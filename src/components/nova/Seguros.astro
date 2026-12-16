@@ -1,0 +1,25 @@
+---
+import { cardsSeguros, contato } from '../../data/site';
+---
+<section class="n-seg n-section" id="seguros" aria-labelledby="produtos-t">
+  <div class="container">
+    <div class="n-head">
+      <h2 class="n-h" id="produtos-t">O seguro certo depende <span class="n-soft">da fase da vida e do negócio.</span></h2>
+      <p class="n-head__sub">Escolha um seguro para começar.</p>
+    </div>
+    <ul class="n-cards" data-in>
+      {cardsSeguros.map((c) => (
+        <li><a class="n-card" href="#">
+          <span class="n-card__title">{c.title}</span>
+          <span class="n-card__q">{c.q}</span>
+          <span class="n-card__link">Ver <svg aria-hidden="true"><use href="#i-right" /></svg></span>
+        </a></li>
+      ))}
+      <li><a class="n-card n-card--more" href="#" data-open-menu>
+        <span class="n-card__title">Mais seguros para você ou para a sua empresa</span>
+        <span class="n-card__link">Ver todos no menu <svg aria-hidden="true"><use href="#i-right" /></svg></span>
+      </a></li>
+    </ul>
+    <p class="n-seg__help">Não achou o seu seguro? <a class="link" href={contato.whatsapp} target="_blank" rel="noopener">Fale com o nosso time.</a></p>
+  </div>
+</section>

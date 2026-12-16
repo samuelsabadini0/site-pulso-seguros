@@ -1,0 +1,23 @@
+---
+import { numeros, seguradoras } from '../../data/site';
+---
+<section class="n-nums" id="numeros" aria-label="A Pulso em números">
+  <div class="container">
+    <ul class="n-nums__grid" data-in>
+      {numeros.map((n) => (
+        <li class="n-num">
+          <p class="n-num__value">{n.num}</p>
+          <p class="n-num__label">{n.label}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="n-logos">
+      <p class="n-logos__label">Seguradoras com quem a gente trabalha</p>
+      <ul class="n-logos__grid">
+        {seguradoras.map((s) => (
+          <li><img src={`${import.meta.env.BASE_URL}/img/seguradoras/${s.id}.svg`} alt={s.name} style={`height:${s.h}px`} loading="lazy" decoding="async" /></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

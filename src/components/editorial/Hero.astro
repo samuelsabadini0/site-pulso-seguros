@@ -1,0 +1,21 @@
+---
+import Btn from '../Btn.astro';
+import FotoTag from '../FotoTag.astro';
+// Abertura: texto à esquerda e máscara da marca (5.4) sangrando no topo e à direita,
+// com as proporções da prancha "01 Hero" do retorno da Home v1.
+const src = `${import.meta.env.BASE_URL}/img/hero-faixa.webp`;
+---
+<section class="ed-open" data-hero aria-labelledby="hero-h1">
+  <div class="container ed-open__text">
+    <h1 class="sr-only" id="hero-h1">Pulso, corretora de seguros</h1>
+    <p class="ed-open__title">Seguro faz mais parte da sua vida do que você imagina.</p>
+    <p class="ed-open__sub">A Pulso é uma corretora de seguros para você e para a sua empresa: todos os tipos de seguro e o critério para escolher cada um.</p>
+    <Btn href="#fechamento" label="Cotar seguro" />
+  </div>
+  <div class="ed-open__stage">
+    <div class="ed-lens"><div class="ed-lens__level">
+      <img src={src} width="2000" height="1500" alt="Mulher atravessa a rua na faixa de pedestres com uma sacola vermelha na mão" fetchpriority="high" />
+      <FotoTag />
+    </div></div>
+  </div>
+</section>

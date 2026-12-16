@@ -1,0 +1,23 @@
+---
+import { depoimentos } from '../../data/site';
+---
+<!-- Mesma família dos cards de seguros: o escolhido se preenche de cor. -->
+<section class="ed-testi" aria-labelledby="testi-t" data-rail>
+  <div class="container ed-testi__head">
+    <h2 class="ed-h1" id="testi-t">Quem já decidiu com a gente</h2>
+    <div class="ed-arrows">
+      <button type="button" aria-label="Depoimento anterior" data-rail-go="-1"><svg aria-hidden="true"><use href="#i-right" /></svg></button>
+      <button type="button" aria-label="Próximo depoimento" data-rail-go="1"><svg aria-hidden="true"><use href="#i-right" /></svg></button>
+    </div>
+  </div>
+  <ul class="ed-rail" tabindex="0" aria-labelledby="testi-t" data-rail-list>
+    {depoimentos.map((d, i) => (
+      <li class:list={['ed-quote', { 'is-on': i === 0 }]}>
+        <figure>
+          <blockquote><p>“{d.quote}”</p></blockquote>
+          <figcaption><span class="ed-quote__name">{d.name}</span><span class="ed-quote__meta">{d.meta}</span></figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</section>

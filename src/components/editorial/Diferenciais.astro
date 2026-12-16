@@ -1,0 +1,22 @@
+---
+import { diferenciais } from '../../data/site';
+---
+<!-- Lista em corpo grande sobre preto. O mouse (ou o toque) abre o texto; o primeiro já vem aberto. -->
+<section class="ed-diff" aria-labelledby="diff-t">
+  <div class="container ed-head">
+    <h2 class="ed-h1" id="diff-t"><span>A seguradora faz o seguro.</span> <span>A corretora faz a escolha ser bem feita.</span></h2>
+  </div>
+  <ul class="ed-index" data-acc>
+    {diferenciais.map((d, i) => (
+      <li class:list={['ed-row', { 'is-open': i === 0 }]}>
+        <div class="container">
+          <h3><button class="ed-row__head" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`diff-${i}`}>
+            <span class="ed-row__name">{d.title}</span>
+            <svg aria-hidden="true"><use href="#i-right" /></svg>
+          </button></h3>
+          <div class="ed-row__panel" id={`diff-${i}`}><div><p class="ed-row__text">{d.text}</p></div></div>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
