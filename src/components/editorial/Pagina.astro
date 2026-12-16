@@ -232,16 +232,13 @@ const { versao } = Astro.props;
     const words = [...care.querySelectorAll<HTMLElement>('[data-word]')];
     const breath = (t: number) => t * t * (3 - 2 * t); // equivale à curva do pulso
     const SPAN = 4; // quantas palavras acendem ao mesmo tempo
-    const celular = matchMedia('(max-width: 860px)');
     care.classList.add('is-live');
     let queued = false;
     const update = () => {
       queued = false;
       const view = innerHeight;
-      // começa com o título entrando na tela e termina antes de a foto chegar;
-      // no celular o título não fica parado, então acende enquanto passa pela tela
-      const top = care.getBoundingClientRect().top;
-      const p = celular.matches ? (view * .9 - top) / (view * .55) : (view * .5 - top) / (view * 1.0);
+      // começa com o título entrando na tela e termina antes de a foto chegar
+      const p = (view * .5 - care.getBoundingClientRect().top) / (view * 1.0);
       words.forEach((w, i) => {
         const t = Math.min(1, Math.max(0, (p * (words.length + SPAN) - i) / SPAN));
         w.style.setProperty('--o', breath(t).toFixed(3));

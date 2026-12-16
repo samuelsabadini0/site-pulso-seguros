@@ -331,12 +331,10 @@
   .ed-final .ed-final__inner { min-height: 0; padding-bottom: 96vw; }
   .ed-final .ed-final__orbits { left: auto; top: auto; bottom: -36vw; right: -38vw; width: 150vw; transform: none; }
 }
-/* celular: as telas que sobem rolam direto, sem pausa (a chamada coral e o título do Atendimento não ficam presos) */
+/* celular: a chamada coral rola direto, sem pausa (o Atendimento mantém o título parado acendendo) */
 @media (max-width: 860px) {
   .ed-call { --pausa: 0px; }
   .ed-call__inner { position: static; min-height: 0; padding-top: 96px; padding-bottom: 96px; }
-  .ed-care__intro { position: static; min-height: 0; padding: 96px 0; }
-  .ed-care.is-live .ed-care__photo { margin-top: 0; }
   .ed-who { scroll-snap-type: x proximity; scroll-padding-left: 24px; }
   .ed-who button { scroll-snap-align: start; }
 }
