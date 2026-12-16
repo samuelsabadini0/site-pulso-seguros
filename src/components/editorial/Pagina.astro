@@ -1,6 +1,6 @@
 ---
 // Estudo: versão editorial da Home. Mesmos textos e mesma ordem de blocos da planilha.
-// V1 em /editorial e V2 em /editorial-v2. A V2 testa Seguros e Depoimentos no preto.
+// V1 na raiz do site (/) e V2 em /v2. A V2 testa Seguros e Depoimentos no preto.
 import Base from '../../layouts/Base.astro';
 import Hero from './Hero.astro';
 import Numeros from './Numeros.astro';
@@ -19,7 +19,7 @@ const { versao } = Astro.props;
 <Base
   title="Pulso · Corretora de seguros para você e sua empresa"
   description="A Pulso é uma corretora de seguros para você e para a sua empresa: todos os tipos de seguro e o critério para escolher cada um."
-  noindex
+  noindex={versao === 2}
   versao={versao}
 >
 <div class={`ed-v${versao}`} data-versao-raiz>

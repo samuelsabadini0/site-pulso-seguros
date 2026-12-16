@@ -3,7 +3,7 @@
 interface Props { atual: 1 | 2 }
 const { atual } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const versoes = [{ n: 1, href: `${base}/editorial/` }, { n: 2, href: `${base}/editorial-v2/` }];
+const versoes = [{ n: 1, href: `${base}/` }, { n: 2, href: `${base}/v2/` }];
 ---
 <nav class="versao" aria-label="Versão do layout">
   {versoes.map((v) => <a href={v.href} data-versao aria-label={`Versão ${v.n}`} aria-current={v.n === atual ? 'page' : undefined}><span>V{v.n}</span></a>)}
