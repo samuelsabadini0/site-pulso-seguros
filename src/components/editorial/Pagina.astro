@@ -114,7 +114,11 @@ const { versao } = Astro.props;
     const list = tabs[0].parentElement!;
     const go = [...root.querySelectorAll<HTMLButtonElement>('[data-tabs-go]')];
     let on = Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
-    const select = (n: number, focus = false) => {
+    const rola = () => list.scrollWidth > list.clientWidth;
+    // posição da fileira que deixa o nome n na ponta esquerda (com uma sobra do anterior)
+    const alvo = (n: number) => Math.max(0, tabs[n].offsetLeft - list.offsetLeft - (n ? 24 : 0));
+    let guiada = 0; // enquanto a fileira rola por um clique, a rolagem não escolhe outro nome
+    const select = (n: number, focus = false, rolar = true) => {
       const de = on;
       on = n;
       tabs.forEach((t, i) => {
@@ -125,9 +129,9 @@ const { versao } = Astro.props;
       });
       go.forEach((b) => { b.disabled = Number(b.dataset.tabsGo) < 0 ? n === 0 : n === tabs.length - 1; });
       // na fileira que rola de lado, traz o nome escolhido para a vista sem mexer na rolagem da página
-      if (list.scrollWidth > list.clientWidth) {
-        const t = tabs[n];
-        list.scrollTo({ left: t.offsetLeft - list.offsetLeft - (n ? 24 : 0), behavior: reduce ? 'auto' : 'smooth' });
+      if (rolar && rola()) {
+        guiada = performance.now() + 700;
+        list.scrollTo({ left: alvo(n), behavior: reduce ? 'auto' : 'smooth' });
       }
       if (focus) tabs[n].focus();
       root.dispatchEvent(new CustomEvent('abas:troca', { detail: { de, para: n } }));
@@ -143,6 +147,41 @@ const { versao } = Astro.props;
     });
     go.forEach((b) => b.addEventListener('click', () => select(Math.min(tabs.length - 1, Math.max(0, on + Number(b.dataset.tabsGo))))));
     select(on);
+
+    // Depoimentos no celular e no tablet: arrastar a fileira de nomes já troca o depoimento,
+    // e arrastar o card para o lado passa para o próximo ou volta para o anterior.
+    if (list.matches('.ed-who')) {
+      // sobra no fim da fileira, para o último nome também chegar à ponta esquerda
+      const ajusta = () => {
+        list.style.removeProperty('--folga');
+        if (rola()) list.style.setProperty('--folga', `${Math.max(0, list.clientWidth - tabs[tabs.length - 1].offsetWidth - 24)}px`);
+      };
+      const mq = matchMedia('(max-width: 1100px)');
+      ajusta();
+      mq.addEventListener('change', ajusta);
+      addEventListener('resize', ajusta);
+      list.addEventListener('scroll', () => {
+        if (!rola() || performance.now() < guiada) return;
+        let n = 0;
+        tabs.forEach((_, i) => { if (Math.abs(alvo(i) - list.scrollLeft) < Math.abs(alvo(n) - list.scrollLeft)) n = i; });
+        if (n !== on) select(n, false, false);
+      }, { passive: true });
+
+      let x0 = 0, y0 = 0, foi = true;
+      const paineis = root.querySelectorAll<HTMLElement>('[role="tabpanel"]');
+      paineis.forEach((p) => {
+        p.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; foi = false; }, { passive: true });
+        p.addEventListener('touchmove', (e) => {
+          if (foi) return;
+          const dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
+          if (Math.abs(dy) > Math.abs(dx)) { if (Math.abs(dy) > 12) foi = true; return; }
+          if (Math.abs(dx) < 48) return;
+          foi = true;
+          const n = Math.min(tabs.length - 1, Math.max(0, on + (dx < 0 ? 1 : -1)));
+          if (n !== on) select(n);
+        }, { passive: true });
+      });
+    }
   });
 
   // Diferenciais: com mouse, um aberto por vez; no toque, cada um abre e fecha sozinho.
@@ -152,10 +191,40 @@ const { versao } = Astro.props;
     row.querySelector('button')!.setAttribute('aria-expanded', String(on));
   };
   const only = (row: HTMLElement) => rows.forEach((r) => setRow(r, r === row));
+  const tocado = new Set<HTMLElement>(); // no toque, o item que a pessoa abriu ou fechou fica como ela deixou
   rows.forEach((row) => {
     row.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') only(row); });
-    row.querySelector('button')!.addEventListener('click', () => (hover.matches ? only(row) : setRow(row, !row.classList.contains('is-open'))));
+    row.querySelector('button')!.addEventListener('click', () => {
+      if (hover.matches) return only(row);
+      tocado.add(row);
+      const aberto = row.classList.contains('is-open') || row.classList.contains('is-past');
+      row.classList.remove('is-past');
+      setRow(row, !aberto);
+    });
   });
+  // No toque (sem mouse), cada item abre sozinho quando o título chega a 70% da altura da tela
+  // e fecha de novo se a pessoa voltar a rolagem para cima dele. Só o último aberto fica verde;
+  // os de cima continuam abertos no preto (is-past), para nada pular na tela.
+  if (rows.length) {
+    let fila = false;
+    const abre = () => {
+      fila = false;
+      if (hover.matches) return;
+      const linha = innerHeight * .7;
+      const livres = rows.filter((r) => !tocado.has(r));
+      const passou = livres.filter((r) => r.getBoundingClientRect().top < linha);
+      const atual = passou[passou.length - 1];
+      livres.forEach((r) => {
+        setRow(r, r === atual);
+        const antes = passou.includes(r) && r !== atual;
+        r.classList.toggle('is-past', antes);
+        if (antes) r.querySelector('button')!.setAttribute('aria-expanded', 'true');
+      });
+    };
+    const pede = () => { if (!fila) { fila = true; requestAnimationFrame(abre); } };
+    addEventListener('scroll', pede, { passive: true });
+    abre();
+  }
 
   // Atendimento: as palavras acendem em sequência conforme a rolagem, para frente e para trás.
   const care = document.querySelector<HTMLElement>('[data-care]');
@@ -163,13 +232,16 @@ const { versao } = Astro.props;
     const words = [...care.querySelectorAll<HTMLElement>('[data-word]')];
     const breath = (t: number) => t * t * (3 - 2 * t); // equivale à curva do pulso
     const SPAN = 4; // quantas palavras acendem ao mesmo tempo
+    const celular = matchMedia('(max-width: 860px)');
     care.classList.add('is-live');
     let queued = false;
     const update = () => {
       queued = false;
       const view = innerHeight;
-      // começa com o título entrando na tela e termina antes de a foto chegar
-      const p = (view * .5 - care.getBoundingClientRect().top) / (view * 1.0);
+      // começa com o título entrando na tela e termina antes de a foto chegar;
+      // no celular o título não fica parado, então acende enquanto passa pela tela
+      const top = care.getBoundingClientRect().top;
+      const p = celular.matches ? (view * .9 - top) / (view * .55) : (view * .5 - top) / (view * 1.0);
       words.forEach((w, i) => {
         const t = Math.min(1, Math.max(0, (p * (words.length + SPAN) - i) / SPAN));
         w.style.setProperty('--o', breath(t).toFixed(3));
