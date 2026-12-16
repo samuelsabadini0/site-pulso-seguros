@@ -67,6 +67,8 @@ strong, b { font-weight: 600; }
 .header { position: fixed; z-index: 60; top: 0; left: 0; right: 0; background: var(--offwhite); border-bottom: 1px solid var(--stone); }
 .header__inner { display: flex; align-items: center; gap: 32px; height: var(--header-h); }
 /* logo com descritivo: 56 px de altura no desktop, 48 px no celular (2.2.6) */
+/* o desenho vai até a borda da caixa: sem isto, o arredondamento de pixel corta o "o" */
+.header__logo svg, .footer__logo svg { overflow: visible; }
 .header__logo { flex: none; }
 .header__logo svg { width: auto; height: 56px; aspect-ratio: 300 / 139; fill: var(--black); }
 @media (max-width: 760px) { .header__logo svg { height: 48px; } }

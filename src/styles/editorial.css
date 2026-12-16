@@ -36,7 +36,7 @@
 .ed-nums { background: var(--stone); padding: var(--air) 0 0; }
 .ed-nums__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(64px, 6.4vw, 104px) clamp(32px, 5vw, 88px); }
 .ed-num { border-top: 1px solid var(--black); padding-top: clamp(20px, 2vw, 32px); }
-.ed-num__value { font-size: clamp(44px, 6.1vw, 96px); font-weight: 400; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+.ed-num__value { font-size: clamp(40px, 3.9vw, 56px); font-weight: 400; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
 .ed-num__value > span:last-child { display: flex; gap: .2em; }
 .ed-num__label { font-size: clamp(16px, 1.4vw, 20px); line-height: 1.4; margin-top: 12px; max-width: 28ch; text-wrap: balance; }
 .ed-word { display: flex; width: max-content; }
@@ -129,7 +129,7 @@
 .ed-call__inner { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: calc(100svh - var(--header-h)); padding-top: 48px; padding-bottom: 48px; }
 .ed-call::after { content: ""; display: block; height: var(--pausa); }
 @media (min-height: 600px) { .ed-call { --pausa: 60svh; } .ed-call__inner { position: sticky; top: var(--header-h); } }
-.ed-call__title { font-size: clamp(48px, min(7.8vw, 15svh), 128px); max-width: 9em; font-weight: 400; line-height: 1; letter-spacing: -0.02em; }
+.ed-call__title { font-size: clamp(48px, min(6.7vw, 15svh), 96px); max-width: 9em; font-weight: 400; line-height: 1; letter-spacing: -0.01em; }
 .ed-call__title span { display: block; text-wrap: balance; }
 .ed-call__sub { font-size: clamp(18px, 1.4vw, 20px); max-width: 46ch; margin: clamp(32px, 3.4vw, 56px) 0 32px; text-wrap: balance; }
 .ed-call .btn-row { justify-content: center; }
@@ -161,7 +161,7 @@
    ========================================================= */
 .ed-care { position: relative; --H: calc(100svh - var(--header-h)); }
 .ed-care__intro { position: sticky; top: var(--header-h); display: grid; place-items: center; min-height: var(--H); padding: 48px 0; }
-.ed-care__title { font-size: clamp(40px, 6.1vw, 104px); font-weight: 400; line-height: 1.02; letter-spacing: -0.02em; text-align: center; text-wrap: balance; }
+.ed-care__title { font-size: clamp(40px, 5.6vw, 96px); font-weight: 400; line-height: 1; letter-spacing: -0.01em; text-align: center; text-wrap: balance; }
 @media (min-width: 861px) { .ed-care__line { display: block; } }
 .ed-care__title [data-word] { display: inline-block; }
 /* --o vai de 0 a 1 em cada palavra; a curva é a mesma do pulso (5.6.1) */
@@ -224,7 +224,7 @@
 
   .ed-nums__grid { grid-template-columns: 1fr 1fr; gap: 44px 16px; }
   .ed-num { padding-top: 16px; }
-  .ed-num__value { font-size: clamp(38px, 10.8vw, 72px); }
+  .ed-num__value { font-size: 40px; }
   .ed-logos { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-left: 0; }
   .ed-logos__label { max-width: none; padding: 0 var(--gutter); }
   .ed-logos li { padding-right: 56px; }
