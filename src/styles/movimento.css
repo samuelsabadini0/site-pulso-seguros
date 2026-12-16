@@ -77,6 +77,6 @@ html.mv.lenis.lenis-stopped { overflow: clip; }
 
 /* M10 · Cards sobem meio rem no hover (só com mouse) */
 @media (hover: hover) {
-  .mv .ed-cards__row .ed-card, .mv .ed-diff2__card, .mv .ed-stat { transition: transform .4s var(--mv-btn), background-color .3s; }
-  .mv .ed-cards__row .ed-card:hover, .mv .ed-diff2__card:hover, .mv .ed-stat:hover { transform: translateY(-.5rem); }
+  .mv .ed-cards__row .ed-card, .mv .ed-stat { transition: transform .4s var(--mv-btn), background-color .3s; }
+  .mv .ed-cards__row .ed-card:hover, .mv .ed-stat:hover { transform: translateY(-.5rem); }
 }

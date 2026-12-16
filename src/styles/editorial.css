@@ -262,14 +262,10 @@
 .ed-v2 .ed-card--more { border-color: var(--offwhite); transition: color .3s var(--ease), border-color .3s var(--ease); }
 .ed-v2 .ed-card--more.is-on { color: var(--black); border-color: var(--coral); }
 .ed-v2 .ed-seg :focus-visible, .ed-v2 .ed-testi :focus-visible { outline-color: var(--offwhite); }
-.ed-diff2 { padding: var(--air) 0; }
-.ed-diff2 .ed-head .ed-h1 { max-width: none; }
-.ed-diff2__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
-.ed-diff2__card { display: flex; flex-direction: column; justify-content: space-between; gap: 56px; min-height: clamp(400px, 33vw, 560px); padding: 24px; background: var(--green); color: var(--black); border-radius: var(--radius); }
-.ed-diff2__card h3 { font-size: clamp(24px, 2.1vw, 36px); font-weight: 400; line-height: 1.12; letter-spacing: -0.005em; text-wrap: balance; }
-.ed-diff2__card p { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.5; text-wrap: pretty; }
-@media (max-width: 1100px) { .ed-diff2__grid { grid-template-columns: 1fr 1fr; } .ed-diff2__card { min-height: 340px; } }
-@media (max-width: 600px) { .ed-diff2__grid { grid-template-columns: minmax(0, 1fr); gap: 8px; } .ed-diff2__card { min-height: 0; gap: 40px; padding: 20px; } }
+/* V2: Diferenciais no mesmo layout da V1, no bege (a seção de cima, Seguros, já é preta) */
+.ed-v2 .ed-diff { background: var(--stone); color: var(--black); }
+.ed-v2 .ed-index, .ed-v2 .ed-row { border-color: var(--black); }
+.ed-v2 .ed-row.is-open { border-color: var(--green); }
 
 /* =========================================================
    TELAS MENORES

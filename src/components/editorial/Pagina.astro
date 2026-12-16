@@ -1,12 +1,11 @@
 ---
 // Estudo: versão editorial da Home. Mesmos textos e mesma ordem de blocos da planilha.
-// V1 na raiz do site (/) e V2 em /v2. A V2 testa Seguros e Depoimentos no preto.
+// V1 na raiz do site (/) e V2 em /v2. Mesmo layout; a V2 só muda as cores (Seguros e Depoimentos no preto, Diferenciais no bege).
 import Base from '../../layouts/Base.astro';
 import Hero from './Hero.astro';
 import Numeros from './Numeros.astro';
 import Seguros from './Seguros.astro';
 import Diferenciais from './Diferenciais.astro';
-import DiferenciaisCards from './DiferenciaisCards.astro';
 import Passos from './Passos.astro';
 import Chamada from './Chamada.astro';
 import Depoimentos from './Depoimentos.astro';
@@ -27,7 +26,7 @@ const { versao } = Astro.props;
   <Hero />
   <Numeros />
   <Seguros />
-  {versao === 2 ? <DiferenciaisCards /> : <Diferenciais />}
+  <Diferenciais />
   <Passos />
   <Chamada />
   <Depoimentos />

@@ -27,7 +27,7 @@ GSAP com ScrollTrigger (animações e gatilhos de rolagem), SplitType (quebra o 
 | M7 | Lista de depoimentos | Nomes com 20% de opacidade, 40% no hover e 100% no escolhido; o depoimento troca deslizando | Depoimentos: os nomes usam as opacidades da Spark e o novo depoimento entra deslizando do lado para onde a pessoa andou. |
 | M8 | Links do menu | Sublinhado que cresce da esquerda para a direita | Links do cabeçalho: "Para você", "Para empresas", "Blog" e "Sobre a Pulso". |
 | M9 | Paralaxe nas fotos | A foto anda e diminui um pouco dentro da moldura conforme a rolagem | Fotos grandes de Passos (carro) e Atendimento (telefone). |
-| M10 | Cards que sobem | O card sobe meio rem no hover (só com mouse) | Cards de Seguros, cards dos Diferenciais (V2) e os cards "Cliente desde" e "Com a Pulso há" dos Depoimentos. |
+| M10 | Cards que sobem | O card sobe meio rem no hover (só com mouse) | Cards de Seguros e os cards "Cliente desde" e "Com a Pulso há" dos Depoimentos. |
 
 ## Da Spark, mas não aplicados
 
