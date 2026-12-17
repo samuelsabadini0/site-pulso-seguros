@@ -293,7 +293,10 @@
      A abertura ocupa a tela menos uma faixa (--peek-m): as linhas e o começo dos números da seção 2 aparecem, cortados na dobra;
      a máscara usa a altura que sobra (100cqh do palco), até o tamanho de antes. */
   .ed-open { display: flex; flex-direction: column; min-height: calc(100svh - var(--header-h) - var(--peek-m)); --peek-m: 96px;
-    --a: min(63vw, 420px, 100cqh / 1.78); --H: calc(var(--a) * 1.78); --iy: calc(var(--cy) - var(--a) * .88); }
+    /* a máscara é 38% maior que o espaço do palco: sangra mais à direita e é cortada embaixo pela seção 2 */
+    --a0: min(63vw, 420px, 100cqh / 1.78); --a: calc(var(--a0) * 1.38); --H: calc(var(--a0) * 1.78);
+    --cx: calc(100vw - var(--a) * .45); --cy: calc(var(--a) * .8); --iy: calc(var(--cy) - var(--a) * .88); }
+  .ed-lens .foto-tag { top: calc(var(--a) * .2); }
   .ed-open__text { min-height: 0; padding-top: 48px; padding-bottom: 12px; }
   .ed-open__title { font-size: clamp(36px, 10.4vw, 84px); max-width: 7.6em; }
   .ed-open__l { display: inline; }
