@@ -3,13 +3,22 @@ import { depoimentosHome as depoimentos } from '../../data/site';
 // Lista de nomes à esquerda (empresa pelo nome da empresa); o escolhido abre o depoimento,
 // com a assinatura dentro da caixa. A lista mostra oito nomes e os outros ficam na rolagem dela.
 // As duas últimas palavras de cada frase ficam juntas (regra: nenhuma frase termina com palavra sozinha).
-const itens = depoimentos.map((d, i) => ({ ...d, quote: d.quote.replace(/ ([^ ]+)$/, '\u00A0$1'), id: `dep-${i}` }));
+const itens = depoimentos.map((d, i) => {
+  // assinatura em duas linhas: o nome em destaque; cargo e "Cliente desde" abaixo, mais discretos
+  const [quem, desde] = d.assina.split(' · ');
+  const v = quem.indexOf(', ');
+  const nome = v < 0 ? quem : quem.slice(0, v);
+  const info = [v < 0 ? '' : quem.slice(v + 2), desde?.replace(/ /g, '\u00A0')].filter(Boolean).join(' · ');
+  return { ...d, nome, info, quote: d.quote.replace(/ ([^ ]+)$/, '\u00A0$1'), id: `dep-${i}` };
+});
+const total = String(itens.length).padStart(2, '0');
 ---
 <section class="ed-testi" aria-labelledby="testi-t">
   <div class="container">
     <h2 class="ed-h1 ed-testi__title" id="testi-t">Quem já decidiu com a&nbsp;gente</h2>
     <div class="ed-testi__grid" data-tabs>
       <div class="ed-testi__side">
+        <div class="ed-who__wrap">
         <div class="ed-who" role="tablist" aria-label="Clientes" aria-orientation="vertical" data-lenis-prevent>
           {itens.map((d, i) => (
             <button type="button" role="tab" id={`${d.id}-tab`} aria-controls={d.id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
@@ -17,16 +26,22 @@ const itens = depoimentos.map((d, i) => ({ ...d, quote: d.quote.replace(/ ([^ ]+
             </button>
           ))}
         </div>
+        <span class="ed-who__rail" aria-hidden="true"><span data-rail></span></span>
+        </div>
+        <div class="ed-testi__nav">
+        <p class="ed-testi__count" aria-hidden="true"><span data-dep-n>01</span><span class="ed-testi__of">/ {total}</span></p>
         <div class="ed-arrows ed-arrows--round">
           <button type="button" aria-label="Depoimento anterior" data-tabs-go="-1"><svg aria-hidden="true"><use href="#i-right" /></svg></button>
           <button type="button" aria-label="Próximo depoimento" data-tabs-go="1"><svg aria-hidden="true"><use href="#i-right" /></svg></button>
+        </div>
         </div>
       </div>
       {itens.map((d, i) => (
         <div class="ed-dep" id={d.id} role="tabpanel" aria-labelledby={`${d.id}-tab`} hidden={i !== 0}>
           <figure class="ed-dep__quote">
-            <blockquote><p><span class="ed-dep__open" aria-hidden="true">“</span>{d.quote}”</p></blockquote>
-            <figcaption>{d.assina}</figcaption>
+            <span class="ed-dep__mark" aria-hidden="true">“</span>
+            <blockquote><p>{d.quote}</p></blockquote>
+            <figcaption><span class="ed-dep__name">{d.nome}</span>{d.info && <span class="ed-dep__info">{d.info}</span>}</figcaption>
           </figure>
         </div>
       ))}
