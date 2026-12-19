@@ -5,8 +5,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsFloat from '../components/WhatsFloat.astro';
 
-interface Props { title: string; description: string; noindex?: boolean; versao?: 1 | 2 }
-const { title, description, noindex = false, versao } = Astro.props;
+interface Props { title: string; description: string; noindex?: boolean }
+const { title, description, noindex = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="pt-BR" class="no-js">
@@ -16,7 +16,7 @@ const { title, description, noindex = false, versao } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#F9F3E6" />
+    <meta name="theme-color" content="#FCFAF5" />
     <link rel="icon" href={`${import.meta.env.BASE_URL}/favicon.ico`} sizes="48x48" />
     <link rel="icon" href={`${import.meta.env.BASE_URL}/favicon-32.png`} type="image/png" sizes="32x32" />
     <link rel="icon" href={`${import.meta.env.BASE_URL}/favicon-192.png`} type="image/png" sizes="192x192" />
@@ -28,7 +28,7 @@ const { title, description, noindex = false, versao } = Astro.props;
   <body>
     <Sprites />
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-    <Header versao={versao} />
+    <Header />
     <main id="conteudo">
       <slot />
     </main>

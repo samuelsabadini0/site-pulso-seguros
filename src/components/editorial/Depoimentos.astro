@@ -1,19 +1,19 @@
 ---
-import { depoimentosTodos as depoimentos } from '../../data/site';
-// Lista de nomes à esquerda; o escolhido abre o depoimento em destaque e, ao lado, há quanto tempo é cliente.
-// anos provisórios: XX até a Pulso confirmar os dados de cada cliente (o dado real segue em data/site.ts)
-const itens = depoimentos.map((d, i) => ({ ...d, meta: d.meta.replace(/\d{4}/, 'XX'), id: `dep-${i}` }));
+import { depoimentosHome as depoimentos } from '../../data/site';
+// Lista de nomes à esquerda (empresa pelo nome da empresa); o escolhido abre o depoimento,
+// com a assinatura dentro da caixa. A lista mostra oito nomes e os outros ficam na rolagem dela.
+// As duas últimas palavras de cada frase ficam juntas (regra: nenhuma frase termina com palavra sozinha).
+const itens = depoimentos.map((d, i) => ({ ...d, quote: d.quote.replace(/ ([^ ]+)$/, '\u00A0$1'), id: `dep-${i}` }));
 ---
 <section class="ed-testi" aria-labelledby="testi-t">
   <div class="container">
-    <h2 class="ed-h1 ed-testi__title" id="testi-t">Quem já decidiu com a gente</h2>
+    <h2 class="ed-h1 ed-testi__title" id="testi-t">Quem já decidiu com a&nbsp;gente</h2>
     <div class="ed-testi__grid" data-tabs>
       <div class="ed-testi__side">
-        <div class="ed-who" role="tablist" aria-label="Clientes" aria-orientation="vertical">
+        <div class="ed-who" role="tablist" aria-label="Clientes" aria-orientation="vertical" data-lenis-prevent>
           {itens.map((d, i) => (
             <button type="button" role="tab" id={`${d.id}-tab`} aria-controls={d.id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
-              <span class="ed-who__name">{d.name}</span>
-              <span class="ed-who__meta">{d.meta}</span>
+              <span class="ed-who__name">{d.lista}</span>
             </button>
           ))}
         </div>
@@ -26,13 +26,8 @@ const itens = depoimentos.map((d, i) => ({ ...d, meta: d.meta.replace(/\d{4}/, '
         <div class="ed-dep" id={d.id} role="tabpanel" aria-labelledby={`${d.id}-tab`} hidden={i !== 0}>
           <figure class="ed-dep__quote">
             <blockquote><p><span class="ed-dep__open" aria-hidden="true">“</span>{d.quote}”</p></blockquote>
-            <figcaption>{d.name}</figcaption>
+            <figcaption>{d.assina}</figcaption>
           </figure>
-          <dl class="ed-dep__stats">
-            {/* números provisórios: XX até a Pulso confirmar os dados de cada cliente */}
-            <div class="ed-stat"><dt>Cliente desde</dt><dd>XX</dd></div>
-            <div class="ed-stat"><dt>Com a Pulso há</dt><dd>XX anos</dd></div>
-          </dl>
         </div>
       ))}
     </div>

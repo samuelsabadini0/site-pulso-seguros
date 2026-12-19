@@ -1,30 +1,23 @@
 ---
 import { cardsSeguros, contato } from '../../data/site';
-// Seletor "Para você | Para a sua empresa": cada aba mostra uma fileira de cards.
-// Na fileira há sempre um card largo, que acompanha o mouse.
-const empresa = new Set(['Plano de Saúde Empresarial', 'Seguro Empresarial', 'Seguro RC Profissional E&O']);
-const abas = [
-  { id: 'voce', label: 'Para você', mais: 'Mais seguros para você', items: cardsSeguros.filter((c) => !empresa.has(c.title)) },
-  { id: 'empresa', label: 'Para a sua empresa', mais: 'Mais seguros para a sua empresa', items: cardsSeguros.filter((c) => empresa.has(c.title)) },
-];
+import { amarra } from '../../data/texto';
+// Mix dos oito seguros da Home, sem abas: a separação por público fica no menu.
+// Computador: grade 4 × 2; o card sob o mouse ou o foco cresce na fileira e fica coral (um por vez).
+// Celular: carrossel com barra de progresso; sem mouse, o card não cresce nem muda de cor.
+const fileiras = [cardsSeguros.slice(0, 4), cardsSeguros.slice(4)];
 ---
 <section class="ed-seg" id="seguros" aria-labelledby="produtos-t">
   <div class="container ed-head">
-    <h2 class="ed-h1" id="produtos-t">O seguro certo depende da fase da vida e do negócio.</h2>
+    <h2 class="ed-h1" id="produtos-t">{amarra('O seguro certo depende da fase da vida e do negócio.')}</h2>
     <p class="ed-head__sub">Escolha um seguro para começar.</p>
   </div>
-  <div class="container" data-tabs>
-    <div class="ed-switch" role="tablist" aria-label="Seguros por tipo de cliente">
-      {abas.map((a, i) => (
-        <button type="button" role="tab" id={`seg-tab-${a.id}`} aria-controls={`seg-${a.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{a.label}</button>
-      ))}
-    </div>
-    {abas.map((a, i) => (
-      <div class="ed-cards" id={`seg-${a.id}`} role="tabpanel" aria-labelledby={`seg-tab-${a.id}`} data-cards hidden={i !== 0}>
-        <ul class="ed-cards__row" style={`--n:${a.items.length}`}>
-          {a.items.map((c, k) => (
-            <li class:list={['ed-cards__cell', { 'is-wide': k === 0 }]}>
-              <a class:list={['ed-card', { 'is-on': k === 0 }]} href="#">
+  <div class="container ed-cards" data-cards>
+    <div class="ed-cards__rows" data-carrossel>
+      {fileiras.map((f) => (
+        <ul class="ed-cards__row">
+          {f.map((c) => (
+            <li class="ed-cards__cell">
+              <a class="ed-card" href="#">
                 <span class="ed-card__q">{c.q}</span>
                 <span class="ed-card__name">{c.title}</span>
                 <span class="ed-card__go">Ver <svg aria-hidden="true"><use href="#i-right" /></svg></span>
@@ -32,12 +25,13 @@ const abas = [
             </li>
           ))}
         </ul>
-        <a class="ed-card ed-card--more" href="#" data-open-menu>
-          <span class="ed-card__name">{a.mais}</span>
-          <span class="ed-card__go">Ver todos no menu <svg aria-hidden="true"><use href="#i-right" /></svg></span>
-        </a>
-      </div>
-    ))}
+      ))}
+    </div>
+    <div class="ed-cards__bar" aria-hidden="true"><span data-barra></span></div>
+    <a class="ed-more" href="#" data-open-menu>
+      <span class="ed-more__name">Mais seguros para você ou para a sua empresa</span>
+      <span class="ed-more__go"><span class="ed-more__hint">Ver todos no menu</span> <svg aria-hidden="true"><use href="#i-right" /></svg></span>
+    </a>
     <p class="ed-seg__help">Não achou o seu seguro? <a href={contato.whatsapp} target="_blank" rel="noopener">Fale com o nosso time.</a></p>
   </div>
 </section>

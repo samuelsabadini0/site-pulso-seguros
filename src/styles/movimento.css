@@ -1,5 +1,6 @@
-/* Movimento inspirado no site da Spark Advisors, só nas versões editoriais (/ e /v2).
-   Cada bloco tem o número do efeito (M1 a M10; o M3 foi retirado), igual em src/scripts/movimento.ts e docs/movimento.md.
+/* Microanimações inspiradas no site da Spark Advisors, só na Home editorial.
+   Cada bloco tem o número do efeito, igual em src/scripts/movimento.ts e docs/movimento.md.
+   Calibradas no retorno de 18/12: menos efeitos ao mesmo tempo (saíram M1, M4, M9, M10 e M11; o M3 já tinha saído).
    Tudo depende da classe .mv no <html>, que o script só põe quando o sistema não pede menos movimento. */
 
 /* Curvas da Spark (GSAP) traduzidas para CSS */
@@ -10,11 +11,6 @@
   --mv-btn: cubic-bezier(.38, .095, .25, 1);   /* botões da Spark */
 }
 
-/* M1 · Rolagem suave (Lenis): o CSS do html não pode suavizar por cima */
-html.mv.lenis, html.mv.lenis body { height: auto; }
-html.mv.lenis.lenis-smooth { scroll-behavior: auto !important; }
-html.mv.lenis.lenis-stopped { overflow: clip; }
-
 /* M2 · Abertura: texto e botão sobem e a foto assenta (o título mantém a entrada própria dele) */
 .mv .mv-hero .ed-open__sub, .mv .mv-hero .ed-lens { animation: none; }
 .mv .mv-hero .ed-open__sub, .mv .mv-hero .ed-open__text > .btn { opacity: 0; transform: translateY(50%);
@@ -24,18 +20,6 @@ html.mv.lenis.lenis-stopped { overflow: clip; }
 .mv .mv-hero.is-in .ed-open__sub, .mv .mv-hero.is-in .ed-open__text > .btn { opacity: 1; transform: none; }
 .mv .mv-hero .ed-lens img { transform: scale(1.15); transition: transform 1.25s cubic-bezier(.215, .61, .355, 1); }
 .mv .mv-hero.is-in .ed-lens img { transform: none; }
-
-/* M4 · Seletor de Seguros: pílula que desliza e painéis lado a lado */
-.mv .ed-switch { position: relative; isolation: isolate; }
-.mv .mv-pill { position: absolute; z-index: -1; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px) / var(--n)); border-radius: 8px; background: var(--black);
-  transform: translateX(calc(100% * var(--on, 0))); transition: transform 1.25s var(--mv-inout2); }
-/* a cor do nome troca quando a pílula já está chegando, para o texto nunca sumir no meio do caminho */
-.mv .ed-switch button, .mv .ed-switch button[aria-selected="true"] { background: none; transition: color .3s .45s, opacity .3s; }
-.mv .ed-switch button[aria-selected="false"]:hover { text-decoration: none; opacity: .6; }
-.mv .ed-v2 .mv-pill { background: var(--offwhite); }
-.mv .mv-view { clip-path: inset(-16px 0); } /* corta só nas laterais: o card que sobe no hover (M10) não é cortado */
-.mv .mv-track { display: flex; align-items: flex-start; gap: var(--gap); transform: translateX(calc((100% + var(--gap)) * var(--on, 0) * -1)); transition: transform 1.25s var(--mv-inout); }
-.mv .mv-track > .ed-cards, .mv .mv-track > .ed-cards[hidden] { display: grid; flex: 0 0 100%; min-width: 0; animation: none; }
 
 /* M5 · Botões: texto que rola e aperto ao clicar */
 .mv .btn { transition: background-color .25s, color .25s, border-color .25s, transform .4s var(--mv-btn); }
@@ -53,9 +37,7 @@ html.mv.lenis.lenis-stopped { overflow: clip; }
 .mv .mv-arw svg, .mv .ed-arrows button:first-child .mv-arw svg { transform: none; transition: transform .25s cubic-bezier(.645, .045, .355, 1); }
 .mv .mv-arw > span { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 999px; transition: transform .25s cubic-bezier(.645, .045, .355, 1); }
 .mv .mv-arw__b { background: var(--black); color: var(--offwhite); transform: translateX(-101%); }
-.mv .ed-v2 .mv-arw__b { background: var(--offwhite); color: var(--black); }
 .mv .ed-arrows button:not(:disabled):hover { background: var(--offwhite); outline: 0; }
-.mv .ed-v2 .ed-arrows button:not(:disabled):hover { background: var(--graphite); }
 .mv .ed-arrows button:not(:disabled):hover .mv-arw__b { transform: none; }
 .mv .ed-arrows button:not(:disabled):hover .mv-arw__a { transform: translateX(101%); }
 .mv .ed-arrows button:not(:disabled):hover .mv-arw svg { transform: scale(1.1); }
@@ -70,13 +52,3 @@ html.mv.lenis.lenis-stopped { overflow: clip; }
 .mv .header__item { text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 12px calc(100% - 2px) / 0 1px;
   transition: background-size .4s var(--mv-out); }
 .mv .header__item:hover, .mv .header__item[aria-expanded="true"] { background-size: calc(100% - 24px) 1px; }
-
-/* M9 · Paralaxe nas fotos grandes (Passos e Atendimento) */
-.mv .mv-plx { overflow: clip; }
-.mv .mv-plx img { transform: translateY(calc((var(--p, .5) * 10 - 5) * 1%)) scale(calc(1.25 - var(--p, .5) * .13)); will-change: transform; }
-
-/* M10 · Cards sobem meio rem no hover (só com mouse) */
-@media (hover: hover) {
-  .mv .ed-cards__row .ed-card, .mv .ed-stat { transition: transform .4s var(--mv-btn), background-color .3s; }
-  .mv .ed-cards__row .ed-card:hover, .mv .ed-stat:hover { transform: translateY(-.5rem); }
-}

@@ -1,24 +1,32 @@
 ---
-import FotoTag from '../FotoTag.astro';
+import Btn from '../Btn.astro';
 import { passos } from '../../data/site';
+// Como funciona: o retrato M02 parado (sem efeito de rolagem) e os três passos com os ícones da marca.
+// Computador: foto sangrando à esquerda e conteúdo à direita, numa tela só. Celular: foto quadrada em cima.
+// Ícones: Conversa e Comparar (novos) e Confirmado (brandbook), sempre em currentColor.
+const icones = [
+  '<g transform="translate(25.5 21.5) scale(0.86) translate(-24 -24)"><path d="M24.001 5.66406C33.4946 5.6642 41.1904 13.8734 41.1904 24C41.1904 34.1266 33.4946 42.3358 24.001 42.3359C14.5072 42.3359 6.81055 34.1267 6.81055 24C6.81058 13.8733 14.5072 5.66406 24.001 5.66406ZM35.5684 13.584C30.4157 7.86171 21.0597 7.88626 14.6709 13.6387C8.28198 19.3913 7.27997 28.6934 12.4326 34.416C17.5852 40.1386 26.9412 40.1148 33.3301 34.3623C39.719 28.6097 40.721 19.3066 35.5684 13.584Z"/></g><path d="M11.4 28.2L18.8 34.6L6.4 42Z"/>',
+  '<path d="M10.2 14.2H33V17.8H6.4Z"/><path d="M27.5 8.5L35 16L27.5 23.5" stroke="currentColor" stroke-width="4" fill="none" stroke-miterlimit="10"/><path d="M37.8 30.2H15V33.8H41.6Z"/><path d="M20.5 24.5L13 32L20.5 39.5" stroke="currentColor" stroke-width="4" fill="none" stroke-miterlimit="10"/>',
+  '<path d="M24.001 5.66406C33.4946 5.6642 41.1904 13.8734 41.1904 24C41.1904 34.1266 33.4946 42.3358 24.001 42.3359C14.5072 42.3359 6.81055 34.1267 6.81055 24C6.81058 13.8733 14.5072 5.66406 24.001 5.66406ZM35.5684 13.584C30.4157 7.86171 21.0597 7.88626 14.6709 13.6387C8.28198 19.3913 7.27997 28.6934 12.4326 34.416C17.5852 40.1386 26.9412 40.1148 33.3301 34.3623C39.719 28.6097 40.721 19.3066 35.5684 13.584Z"/><path d="M33.5859 18.6973L21.8477 32.0156L14.6172 24.7852L17.3047 22.0977L21.6719 26.4668L30.7363 16.1855L33.5859 18.6973Z"/>',
+];
+// "lado a lado" nunca quebra; as duas últimas palavras de cada passo ficam juntas
+const texto = (p: string) => p.replace('lado a lado', 'lado\u00A0a\u00A0lado').replace(/ ([^ ]+)$/, '\u00A0$1');
 ---
 <section class="ed-steps" aria-labelledby="how-t">
-  <div class="container">
-    <div class="ed-head">
-      <h2 class="ed-h1" id="how-t">Da cotação à escolha, em três passos.</h2>
-      <p class="ed-head__sub">Comparar as opções e mostrar o que muda entre elas fica com a gente.</p>
-    </div>
+  <div class="ed-steps__photo">
+    <img src={`${import.meta.env.BASE_URL}/img/retrato-m02.webp`} width="1600" height="2000" alt="Homem de barba e camiseta verde sorri de olhos fechados" loading="lazy" decoding="async" />
+  </div>
+  <div class="ed-steps__body">
+    <h2 class="ed-steps__title" id="how-t">Da cotação à escolha, em&nbsp;três&nbsp;passos.</h2>
+    <p class="ed-steps__sub">Comparar as opções e mostrar o que muda entre elas fica com a&nbsp;gente.</p>
     <ol class="ed-steps__list">
       {passos.map((p, i) => (
         <li class="ed-step">
-          <span class="ed-step__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          <p class="ed-step__text">{p}</p>
+          <svg class="ed-step__icon" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true" set:html={icones[i]} />
+          <p class="ed-step__text">{texto(p)}</p>
         </li>
       ))}
     </ol>
-  </div>
-  <div class="ed-steps__photo">
-    <img src={`${import.meta.env.BASE_URL}/img/foto-carro.webp`} width="1760" height="1328" alt="Mulher no banco do motorista toca na tela do painel do carro" loading="lazy" decoding="async" />
-    <FotoTag />
+    <Btn href="#fechamento" label="Cotar seguro" />
   </div>
 </section>

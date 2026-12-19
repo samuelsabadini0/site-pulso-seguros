@@ -1,19 +1,12 @@
 ---
-import FotoTag from '../FotoTag.astro';
 import { atendimento } from '../../data/site';
-// Cada linha vem separada em palavras: elas acendem com a rolagem (script da página).
-const linhas = ['Por trás de cada recomendação,', 'um time que conhece seguro', 'e conhece você.'];
+// Bloco sem foto: o título vem colado à lista. As palavras do título acendem com a rolagem,
+// a partir de um cinza claro já legível, sem segurar a página.
+const titulo = 'Por trás de cada recomendação, um time que conhece seguro e conhece\u00A0você.';
 ---
 <section class="ed-care" aria-labelledby="care-t" data-care>
-  <!-- O título acende palavra por palavra, parado na tela; depois a foto sobe por cima dele. -->
-  <div class="ed-care__intro">
-    <h2 class="container ed-care__title" id="care-t">{linhas.map((l) => <Fragment><span class="ed-care__line">{l.split(' ').map((w) => <Fragment><span data-word>{w}</span>{' '}</Fragment>)}</span>{' '}</Fragment>)}</h2>
-  </div>
-  <div class="ed-care__photo">
-    <img src={`${import.meta.env.BASE_URL}/img/foto-telefone.webp`} width="1760" height="1328" alt="Mulher de óculos escuros fala ao telefone na calçada" loading="lazy" decoding="async" />
-    <FotoTag />
-  </div>
-  <div class="ed-care__body"><div class="container">
+  <div class="container">
+    <h2 class="ed-care__title" id="care-t">{titulo.split(' ').map((w) => <Fragment><span data-word>{w}</span>{' '}</Fragment>)}</h2>
     <dl class="ed-care__list">
       {atendimento.map((a) => (
         <div class="ed-care__item">
@@ -22,5 +15,5 @@ const linhas = ['Por trás de cada recomendação,', 'um time que conhece seguro
         </div>
       ))}
     </dl>
-  </div></div>
+  </div>
 </section>

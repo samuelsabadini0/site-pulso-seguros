@@ -1,6 +1,5 @@
 ---
 import Btn from '../Btn.astro';
-import FotoTag from '../FotoTag.astro';
 // Abertura: texto à esquerda e máscara da marca (5.4) sangrando no topo e à direita,
 // com as proporções da prancha "01 Hero" do retorno da Home v1.
 const src = `${import.meta.env.BASE_URL}/img/hero-faixa.webp`;
@@ -15,7 +14,6 @@ const src = `${import.meta.env.BASE_URL}/img/hero-faixa.webp`;
   <div class="ed-open__stage">
     <div class="ed-lens"><div class="ed-lens__level">
       <img src={src} width="2000" height="1500" alt="Mulher atravessa a rua na faixa de pedestres com uma sacola vermelha na mão" fetchpriority="high" />
-      <FotoTag />
     </div></div>
   </div>
 </section>

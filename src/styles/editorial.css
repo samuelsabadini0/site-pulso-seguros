@@ -31,7 +31,6 @@
 .ed-lens { position: absolute; left: var(--cx); top: var(--cy); width: calc(var(--a) * 2); height: calc(var(--a) * 1.504); border-radius: 50%; overflow: hidden; transform: translate(-50%, -50%) rotate(-42deg); animation: edFade .6s var(--ease) both; }
 .ed-lens__level { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(42deg); }
 .ed-lens img { position: absolute; left: calc(var(--ix) - var(--cx)); top: calc(var(--iy) - var(--cy)); width: calc(var(--a) * 2.35); height: auto; max-width: none; }
-.ed-lens .foto-tag { left: calc(var(--a) * -.2); top: calc(var(--a) * .36); transform: translateX(-50%); }
 
 /* =========================================================
    02 · NÚMEROS: seis iguais, três por linha, filete em cima
@@ -40,7 +39,7 @@
 .ed-nums { background: var(--stone); padding: 48px 0 0; } /* topo curto: a primeira linha dos números entra na primeira dobra */
 .ed-nums__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(64px, 6.4vw, 104px) clamp(32px, 5vw, 88px); }
 .ed-num { border-top: 1px solid var(--black); padding-top: clamp(20px, 2vw, 32px); }
-.ed-num__value { font-size: clamp(40px, 3.9vw, 56px); font-weight: 400; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
+.ed-num__value { font-size: 56px; font-weight: 600; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
 .ed-num__value > span:last-child { display: flex; gap: .2em; }
 .ed-num__label { font-size: clamp(16px, 1.4vw, 20px); line-height: 1.4; margin-top: 12px; max-width: 28ch; text-wrap: balance; }
 .ed-word { display: flex; width: max-content; }
@@ -52,54 +51,53 @@
 
 .ed-logos { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 32px; margin-top: clamp(72px, 7vw, 112px); padding: 12px 0 clamp(48px, 4.5vw, 72px) max(var(--gutter), calc((100vw - var(--container)) / 2)); }
 .ed-logos__label { font-size: 16px; line-height: 1.4; max-width: 20ch; }
-.ed-logos .marquee__track { gap: 0; animation-duration: 60s; }
+.ed-logos .marquee__track { gap: 0; animation-duration: 130s; } /* 31 logos, uma vez cada por volta */
 .ed-logos li { flex: none; display: grid; place-items: center; height: 72px; padding-right: clamp(56px, 6vw, 104px); }
-/* todas em preto sobre a pedra, para nenhuma pesar mais que a outra */
-.ed-logos img { width: auto; max-width: none; filter: grayscale(1) brightness(.8) contrast(8); mix-blend-mode: multiply; }
+/* todas em preto sobre a pedra (PNGs já recortados em preto), para nenhuma pesar mais que a outra */
+.ed-logos img { width: auto; max-width: none; }
 
 /* Cabeçalho de seção: título e, embaixo, o apoio. Tudo na mesma margem esquerda. */
 .ed-head { margin-bottom: clamp(40px, 4vw, 64px); }
 .ed-head .ed-h1 { max-width: 20ch; }
 .ed-head #diff-t { max-width: none; }
 #diff-t span { display: block; }
-.ed-head__sub { font-size: clamp(18px, 1.4vw, 20px); margin-top: 20px; }
+.ed-head__sub { font-size: clamp(20px, 1.7vw, 24px); line-height: 1.4; margin-top: 20px; }
 
 /* =========================================================
-   03 · SEGUROS: seletor "Para você | Para a sua empresa" e cards que abrem espaço para o escolhido
+   03 · SEGUROS: mix dos oito seguros, sem abas. Grade 4 × 2 no computador, carrossel no celular.
+   Em repouso, todos em pedra e com a mesma largura; o coral vivo é só estado (mouse ou foco).
    ========================================================= */
 .ed-seg { padding: var(--air) 0; }
-.ed-switch { display: flex; width: min(100%, 720px); padding: 6px; margin-bottom: clamp(24px, 2.4vw, 40px); background: var(--stone); border-radius: var(--radius); }
-.ed-switch button { flex: 1 1 0; height: 56px; padding: 0 20px; border-radius: 8px; font-size: clamp(16px, 1.25vw, 18px); font-weight: 600; transition: background-color .3s var(--ease), color .3s var(--ease); }
-.ed-switch button[aria-selected="true"] { background: var(--black); color: var(--offwhite); }
-.ed-switch button[aria-selected="false"]:hover { text-decoration: underline; text-underline-offset: 4px; }
-.ed-cards[hidden] { display: none; }
-.ed-cards:not([hidden]) { animation: ed-in .45s var(--ease) both; }
-@keyframes ed-in { from { opacity: 0; transform: translateY(8px); } }
-.no-js .ed-switch { display: none; }
-.no-js .ed-cards[hidden] { display: grid; margin-top: var(--gap); }
-.ed-cards { container-type: inline-size; display: grid; gap: var(--gap); --wide: 1.6; --n: 4; }
-.ed-cards__row { display: flex; gap: var(--gap); --n: inherit; }
+.ed-cards { container-type: inline-size; --wide: 1.35; --n: 4; }
+.ed-cards__rows { display: grid; gap: var(--gap); }
+.ed-cards__row { display: flex; gap: var(--gap); }
 .ed-cards__cell { flex: 1 1 0; min-width: 0; transition: flex-grow .5s var(--ease); }
 .ed-cards__cell.is-wide { flex-grow: var(--wide); }
-.ed-card { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; height: clamp(300px, 25vw, 420px); padding: 24px; background: var(--stone); border-radius: var(--radius); }
+.ed-card { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; height: clamp(280px, 22vw, 360px); padding: 24px 20px; background: var(--stone); color: var(--black); border-radius: var(--radius); }
 .ed-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--coral); transform: translateY(101%); transition: transform .45s var(--ease); }
-/* largura do texto calculada pelo card estreito: abrir o card não muda a quebra das linhas */
-.ed-card__q, .ed-cards__row .ed-card__name { width: calc((100cqw - var(--gap) * (var(--n) - 1)) / (var(--n) - 1 + var(--wide)) - 48px); }
+/* largura do texto calculada pelo card mais estreito (quando outro está aberto): abrir um card não muda a quebra das linhas */
+.ed-card__q, .ed-card__name { width: calc((100cqw - var(--gap) * (var(--n) - 1)) / (var(--n) - 1 + var(--wide)) - 40px); }
 .ed-card__q { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.4; text-wrap: balance; }
-.ed-card__name { margin-top: auto; font-size: clamp(24px, 2.35vw, 40px); line-height: 1.1; letter-spacing: -0.005em; text-wrap: balance; transform-origin: 0 100%; transition: transform .5s var(--ease); }
+.ed-card__name { margin-top: auto; font-size: clamp(22px, 1.85vw, 28px); line-height: 1.1; letter-spacing: -0.005em; text-wrap: balance; transform-origin: 0 100%; transition: transform .5s var(--ease); }
 .ed-card__go { display: flex; align-items: center; gap: 10px; margin-top: 24px; font-size: 16px; font-weight: 600; white-space: nowrap; }
 .ed-card__go svg { width: 24px; height: 24px; flex: none; transition: transform .4s var(--ease); }
 .ed-card.is-on::before { transform: none; }
 .ed-card.is-on .ed-card__go svg { transform: translateX(6px); }
-.is-wide .ed-card__name { transform: scale(1.35); }
-.ed-card--more { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; height: auto; padding: 32px 24px; background: none; border: 1px solid var(--black); }
-.ed-card--more .ed-card__name, .ed-card--more .ed-card__go { margin: 0; }
+.is-wide .ed-card__name { transform: scale(1.3); }
+.ed-cards__bar { display: none; }
+.ed-more { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: var(--gap); padding: 28px 24px; border: 1px solid var(--black); border-radius: var(--radius); transition: background-color .3s var(--ease); }
+.ed-more:hover { background: var(--stone); }
+.ed-more__name { font-size: clamp(22px, 1.85vw, 28px); line-height: 1.15; letter-spacing: -0.005em; }
+.ed-more__go { display: flex; align-items: center; gap: 10px; flex: none; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.ed-more__go svg { width: 24px; height: 24px; transition: transform .4s var(--ease); }
+.ed-more:hover .ed-more__go svg { transform: translateX(6px); }
 .ed-seg__help { font-size: 18px; margin-top: 32px; }
-.ed-seg__help a { text-decoration: underline; text-underline-offset: 3px; }
+.ed-seg__help a { color: var(--coral-800); text-decoration: underline; text-underline-offset: 3px; }
 .ed-seg__help a:hover { text-decoration-thickness: 2px; }
 
 /* =========================================================
-   04 · DIFERENCIAIS: lista em corpo grande sobre preto
+   04 · DIFERENCIAIS: lista em corpo grande sobre preto. Em repouso, todos fechados;
+   o verde Fôlego é só estado, como o coral nos seguros.
    ========================================================= */
 .ed-diff { background: var(--black); color: var(--offwhite); padding: var(--air) 0 clamp(32px, 3.4vw, 56px); } /* embaixo, só um respiro curto depois da última linha */
 .ed-diff .ed-head { margin-bottom: clamp(56px, 6.6vw, 112px); }
@@ -114,53 +112,48 @@
 .ed-row__panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .45s var(--ease), visibility .45s; }
 .ed-row__panel > div { overflow: hidden; min-height: 0; }
 .ed-row.is-open .ed-row__panel, .ed-row.is-past .ed-row__panel, .no-js .ed-row__panel { grid-template-rows: 1fr; visibility: visible; }
-.ed-row.is-past .ed-row__head svg { transform: rotate(90deg); } /* no toque: aberto pela rolagem, sem o verde */
+.ed-row.is-past .ed-row__head svg { transform: rotate(90deg); } /* no celular: já lido, continua aberto no preto */
 .ed-row__text { max-width: 60ch; padding: 0 0 clamp(36px, 3.8vw, 60px); box-sizing: content-box; font-size: clamp(18px, 1.4vw, 20px); line-height: 1.5; text-wrap: pretty; }
 
 /* =========================================================
-   05 · PASSOS: três colunas lado a lado, foto de ponta a ponta embaixo
+   05 · COMO FUNCIONA: retrato parado sangrando à esquerda (cerca de 55%) e os passos à direita, numa tela só.
+   Tamanhos fora da tabela do brandbook de propósito (título 44, sub 20, passos 24) para os passos liderarem.
    ========================================================= */
-/* a foto para embaixo do cabeçalho e a chamada coral sobe por cima dela */
-.ed-steps, .ed-call { --foto: min(46vw, 84svh); }
-.ed-steps { padding-top: calc(var(--air) * 1.35); }
-.ed-steps::after { content: ""; display: block; height: var(--foto); } /* curso da rolagem com a foto presa; padding não conta para o sticky */
-.ed-steps .ed-head { margin-bottom: clamp(72px, 9vw, 152px); }
-.ed-steps .ed-head .ed-h1 { max-width: none; }
-.ed-steps__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(32px, 5vw, 88px); } /* mesmas colunas dos números */
-.ed-step { border-top: 1px solid var(--black); padding-top: 20px; }
-.ed-step__num { display: block; font-size: 16px; font-weight: 600; line-height: 1.4; }
-.ed-step__text { margin-top: clamp(16px, 1.7vw, 28px); font-size: clamp(22px, 2.2vw, 36px); line-height: 1.2; letter-spacing: -0.005em; text-wrap: pretty; max-width: 19ch; }
-.ed-steps__photo { position: sticky; top: var(--header-h); margin-top: clamp(80px, 10.7vw, 184px); }
-.ed-steps__photo .foto-tag, .ed-care__photo .foto-tag { top: clamp(20px, 2vw, 32px); left: max(var(--gutter), calc((100vw - var(--container)) / 2)); }
-.ed-steps__photo img { display: block; width: 100%; height: var(--foto); object-fit: cover; object-position: 50% 34%; }
+.ed-steps { display: grid; grid-template-columns: 55fr 45fr; min-height: calc(100svh - var(--header-h)); background: var(--offwhite); }
+.ed-steps__photo { position: relative; min-height: 100%; }
+.ed-steps__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.ed-steps__body { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(56px, 6vw, 112px) max(var(--gutter), calc((100vw - var(--container)) / 2)) clamp(56px, 6vw, 112px) clamp(40px, 5vw, 96px); }
+.ed-steps__title { font-size: clamp(36px, 3.1vw, 44px); font-weight: 400; line-height: 1.08; letter-spacing: -0.005em; max-width: 16ch; text-wrap: balance; }
+.ed-steps__sub { font-size: 20px; line-height: 1.45; margin-top: 16px; max-width: 34ch; text-wrap: pretty; }
+.ed-steps__list { align-self: stretch; margin: clamp(32px, 3.4vw, 56px) 0 clamp(32px, 3vw, 48px); border-bottom: 1px solid var(--black); }
+.ed-step { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: start; gap: clamp(20px, 2vw, 32px); padding: clamp(20px, 2vw, 32px) 0; border-top: 1px solid var(--black); }
+.ed-step__icon { width: 48px; height: 48px; }
+.ed-step__text { font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; letter-spacing: -0.005em; max-width: 24ch; text-wrap: pretty; }
 
 /* =========================================================
-   06 · CHAMADA: tudo no eixo central
+   06 · CHAMADA: campo coral só com texto preto e os dois botões, sem foto e sem pausa na rolagem
    ========================================================= */
-.ed-call { position: relative; z-index: 1; margin-top: calc(var(--foto) * -1); background: var(--coral); }
-/* quando cobre a foto inteira, a tela para por --pausa de rolagem antes de seguir */
-.ed-call { --pausa: 0px; }
-.ed-call__inner { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: calc(100svh - var(--header-h)); padding-top: 48px; padding-bottom: 48px; }
-.ed-call::after { content: ""; display: block; height: var(--pausa); }
-@media (min-height: 600px) { .ed-call { --pausa: 60svh; } .ed-call__inner { position: sticky; top: var(--header-h); } }
-.ed-call__title { font-size: clamp(48px, min(6.7vw, 15svh), 96px); max-width: 9em; font-weight: 400; line-height: 1; letter-spacing: -0.01em; }
-.ed-call__title span { display: block; text-wrap: balance; }
-.ed-call__sub { font-size: clamp(18px, 1.4vw, 20px); max-width: 46ch; margin: clamp(32px, 3.4vw, 56px) 0 32px; text-wrap: balance; }
+.ed-call { background: var(--coral); color: var(--black); }
+.ed-call__inner { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: var(--air); padding-bottom: var(--air); }
+.ed-call__title { font-size: clamp(48px, 6.4vw, 96px); max-width: none; font-weight: 400; line-height: 1; letter-spacing: -0.01em; }
+.ed-call__title > span { display: block; }
+@media (min-width: 761px) { .ed-call__title .nw { white-space: nowrap; } }
+.ed-call__sub { font-size: clamp(20px, 1.7vw, 24px); line-height: 1.4; max-width: 44ch; margin: clamp(32px, 3.4vw, 56px) 0 32px; text-wrap: balance; }
 .ed-call .btn-row { justify-content: center; }
 
 /* =========================================================
-   07 · DEPOIMENTOS: nomes à esquerda; o escolhido abre o depoimento grande e há quanto tempo é cliente
+   07 · DEPOIMENTOS: nomes à esquerda (oito à vista, os outros na rolagem da lista); o escolhido abre o depoimento,
+   com a assinatura dentro da caixa
    ========================================================= */
 .ed-testi { background: var(--stone); padding: var(--air) 0; }
 .ed-testi__title { margin-bottom: clamp(40px, 4vw, 64px); }
-.ed-testi__grid { display: grid; grid-template-columns: minmax(260px, 4fr) 11fr; gap: var(--gap) clamp(16px, 2vw, 40px); align-items: start; }
+.ed-testi__grid { display: grid; grid-template-columns: minmax(260px, 4fr) 11fr; gap: var(--gap) clamp(24px, 3vw, 56px); align-items: start; }
 .ed-testi__side { grid-row: 1; grid-column: 1; }
 .ed-who { display: flex; flex-direction: column; border-bottom: 1px solid var(--gray); }
-.ed-who button { display: block; width: 100%; padding: 20px 0 36px; text-align: left; border-top: 1px solid var(--gray); opacity: .38; transition: opacity .3s var(--ease); }
+.ed-who button { display: block; flex: none; width: 100%; text-align: left; border-top: 1px solid var(--gray); opacity: .38; transition: opacity .3s var(--ease); }
 .ed-who button[aria-selected="true"] { opacity: 1; }
 .ed-who button[aria-selected="false"]:hover { opacity: .7; }
-.ed-who__name { display: block; font-size: clamp(24px, 2.2vw, 36px); line-height: 1.1; letter-spacing: -0.005em; }
-.ed-who__meta { display: block; margin-top: 8px; font-size: 16px; line-height: 1.4; }
+.ed-who__name { display: block; font-size: 20px; line-height: 1.2; letter-spacing: -0.005em; }
 .ed-arrows { flex: none; display: flex; gap: 8px; }
 .ed-arrows button { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 999px; background: var(--offwhite); transition: opacity .25s var(--ease), background-color .25s var(--ease); }
 .ed-arrows button:not(:disabled):hover { background: var(--coral-50); }
@@ -168,28 +161,21 @@
 .ed-arrows svg { width: 24px; height: 24px; }
 .ed-arrows button:disabled { opacity: .35; cursor: default; }
 .ed-testi__side .ed-arrows { margin-top: 24px; }
-.ed-dep { grid-row: 1; grid-column: 2; display: grid; grid-template-columns: 8fr 3fr; gap: var(--gap); }
+.ed-dep { grid-row: 1; grid-column: 2; }
 .ed-dep[hidden] { display: none; }
 .ed-dep:not([hidden]) > * { animation: ed-in .5s var(--ease) both; }
-.ed-dep:not([hidden]) > .ed-dep__stats { animation-delay: .08s; }
-.ed-dep__quote { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-height: clamp(440px, 34vw, 580px); margin: 0; padding: clamp(28px, 2.6vw, 48px); background: var(--coral-50); color: var(--black); border-radius: var(--radius); }
+@keyframes ed-in { from { opacity: 0; transform: translateY(8px); } }
+.ed-dep__quote { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-height: clamp(360px, 27vw, 460px); margin: 0; padding: clamp(28px, 2.6vw, 48px); background: var(--coral-50); color: var(--black); border-radius: var(--radius); }
 .ed-dep__quote blockquote { margin: 0; }
-.ed-dep__quote blockquote p { font-size: clamp(24px, 2.1vw, 36px); line-height: 1.24; letter-spacing: -0.01em; text-wrap: pretty; }
+.ed-dep__quote blockquote p { font-size: 24px; line-height: 1.35; letter-spacing: -0.005em; max-width: 40ch; text-wrap: pretty; }
 .ed-dep__open { margin-left: -0.42em; }
-.ed-dep__quote figcaption { font-size: 16px; font-weight: 600; }
-/* com os 12 depoimentos do site atual, a lista fica compacta no computador (só o nome)
-   e o depoimento acompanha a rolagem ao lado dela */
+.ed-dep__quote figcaption { font-size: 16px; font-weight: 600; line-height: 1.4; }
 @media (min-width: 1101px) {
-  .ed-who button { padding: 14px 0 16px; }
-  .ed-who__name { font-size: clamp(20px, 1.6vw, 26px); }
-  .ed-who__meta { display: none; }
-  .ed-dep { position: sticky; top: calc(var(--header-h) + 24px); }
+  /* oito nomes à vista; os outros três aparecem rolando a própria lista */
+  .ed-who { max-height: calc(53px * 8 + 1px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--gray) transparent; }
+  .ed-who button { height: 53px; padding: 0; }
 }
-.ed-dep__stats { display: grid; grid-template-rows: 1fr 1fr; gap: var(--gap); margin: 0; }
-.ed-stat { display: flex; flex-direction: column; gap: 16px; padding: clamp(20px, 1.8vw, 28px); background: var(--offwhite); color: var(--black); border-radius: var(--radius); }
-.ed-stat dt { font-size: clamp(16px, 1.25vw, 20px); line-height: 1.3; }
-.ed-stat dd { margin: 0; font-size: clamp(44px, 3.6vw, 72px); line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
-.no-js .ed-dep[hidden] { display: grid; grid-row: auto; margin-top: var(--gap); }
+.no-js .ed-dep[hidden] { display: block; grid-row: auto; margin-top: var(--gap); }
 .no-js .ed-testi__side { display: none; }
 .no-js .ed-dep { grid-column: 1 / -1; }
 @media (max-width: 1100px) {
@@ -199,47 +185,35 @@
   .ed-who::-webkit-scrollbar { display: none; }
   .ed-who::after { content: ""; flex: none; width: var(--folga, 0px); }
   .ed-who button { flex: none; width: auto; padding: 16px 32px 8px 0; }
-  .ed-who__meta { display: none; }
   .ed-testi__side .ed-arrows { margin-top: 0; }
   .ed-dep { grid-row: 2; grid-column: 1; }
 }
 @media (max-width: 700px) {
   .ed-testi__side .ed-arrows { display: none; }
-  .ed-who__name { font-size: 22px; }
-  .ed-dep { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .ed-dep__quote { grid-column: 1 / -1; min-height: 0; gap: 32px; padding: 24px 20px; }
-  .ed-dep__quote blockquote p { font-size: 22px; }
-  .ed-dep__stats { grid-column: 1 / -1; grid-template-rows: none; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .ed-stat { padding: 16px; }
-  .ed-stat dd { font-size: 40px; }
+  .ed-dep__quote { min-height: 0; gap: 32px; padding: 24px 20px; }
+  .ed-dep__quote blockquote p { font-size: 20px; }
 }
 
 /* =========================================================
-   08 · ATENDIMENTO: o título acende com a rolagem, a foto sobe por cima, a lista fecha
+   08 · ATENDIMENTO: sem foto; o título cola na lista. As palavras acendem com a rolagem,
+   saindo de um cinza já legível, sem segurar a página.
    ========================================================= */
-.ed-care { position: relative; --H: calc(100svh - var(--header-h)); }
-.ed-care__intro { position: sticky; top: var(--header-h); display: grid; place-items: center; min-height: var(--H); padding: 48px 0; }
-.ed-care__title { font-size: clamp(40px, 5.6vw, 96px); font-weight: 400; line-height: 1; letter-spacing: -0.01em; text-align: center; text-wrap: balance; }
-@media (min-width: 861px) { .ed-care__line { display: block; } }
-.ed-care__title [data-word] { display: inline-block; }
+.ed-care { padding: var(--air) 0; }
+.ed-care__title { font-size: clamp(36px, 3.9vw, 56px); font-weight: 400; line-height: 1.05; letter-spacing: -0.005em; max-width: 22ch; text-wrap: balance; margin-bottom: clamp(40px, 4vw, 64px); }
 /* --o vai de 0 a 1 em cada palavra; a curva é a mesma do pulso (5.6.1) */
-.ed-care.is-live [data-word] { opacity: calc(.1 + .9 * var(--o, 0)); transform: translateY(calc((1 - var(--o, 0)) * .18em)); }
-.ed-care.is-live .ed-care__photo { margin-top: 75svh; } /* curso da rolagem para ler o título */
-.ed-care__photo, .ed-care__body { position: relative; z-index: 1; background: var(--offwhite); }
-.ed-care__photo img { display: block; width: 100%; height: var(--H); object-fit: cover; object-position: 50% 12%; }
-.ed-care__body { padding: clamp(56px, 7vw, 112px) 0 var(--air); }
+.ed-care.is-live [data-word] { color: color-mix(in srgb, var(--black) calc(var(--o, 0) * 100%), var(--gray)); }
 .ed-care__list { border-bottom: 1px solid var(--black); }
-.ed-care__item { display: grid; grid-template-columns: 44fr 56fr; align-items: baseline; border-top: 1px solid var(--black); padding: clamp(28px, 2.8vw, 48px) 0 clamp(36px, 3.8vw, 64px); }
-.ed-care__item dt { font-size: clamp(24px, 2.2vw, 36px); line-height: 1.2; letter-spacing: -0.005em; }
-.ed-care__item dd { font-size: clamp(16px, 1.4vw, 20px); line-height: 1.5; max-width: 52ch; text-wrap: pretty; }
+.ed-care__item { display: grid; grid-template-columns: 50fr 50fr; align-items: baseline; gap: 24px; border-top: 1px solid var(--black); padding: clamp(24px, 2.4vw, 40px) 0 clamp(32px, 3.2vw, 56px); }
+.ed-care__item dt { font-size: clamp(28px, 3.1vw, 44px); line-height: 1.1; letter-spacing: -0.005em; }
+.ed-care__item dd { font-size: clamp(16px, 1.4vw, 20px); line-height: 1.5; max-width: 46ch; text-wrap: pretty; }
 
 /* =========================================================
    11 · FECHAMENTO: medidas da prancha, em relação à largura
    ========================================================= */
 .ed-final { position: relative; overflow: hidden; background: var(--black); color: var(--offwhite); }
 .ed-final__inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: max(39vw, 440px); padding-top: 64px; padding-bottom: 64px; }
-.ed-final__title { font-size: clamp(36px, 4.45vw, 80px); font-weight: 400; line-height: 1.02; letter-spacing: -0.01em; max-width: 8.4em; }
-.ed-final__sub { font-size: clamp(18px, 1.4vw, 20px); margin: clamp(20px, 2vw, 32px) 0 clamp(28px, 2.8vw, 44px); }
+.ed-final__title { font-size: clamp(36px, 3.9vw, 56px); font-weight: 400; line-height: 1.05; letter-spacing: -0.005em; max-width: 9em; }
+.ed-final__sub { font-size: clamp(20px, 1.7vw, 24px); line-height: 1.4; margin: clamp(20px, 2vw, 32px) 0 clamp(28px, 2.8vw, 44px); }
 .ed-final .ed-final__orbits { left: 40.2vw; right: auto; top: 50%; width: 80.7vw; height: auto; transform: translateY(-50%); }
 
 /* telas médias: os botões empilham para não encostar no anel quando ele cresce */
@@ -249,59 +223,26 @@
 }
 
 /* =========================================================
-   V2: Seguros e Depoimentos no preto. Entre eles, os Diferenciais em cards abertos sobre offwhite,
-   para nunca haver duas seções pretas seguidas.
-   ========================================================= */
-.ed-v2 .ed-seg, .ed-v2 .ed-testi { background: var(--black); color: var(--offwhite); }
-.ed-v2 .ed-cards__row .ed-card { background: var(--offwhite); color: var(--black); }
-.ed-v2 .ed-switch { background: var(--graphite); }
-.ed-v2 .ed-switch button[aria-selected="true"] { background: var(--offwhite); color: var(--black); }
-.ed-v2 .ed-who, .ed-v2 .ed-who button { border-color: var(--gray-600); }
-.ed-v2 .ed-stat, .ed-v2 .ed-arrows button { background: var(--graphite); color: var(--offwhite); }
-.ed-v2 .ed-arrows button:not(:disabled):hover { background: var(--black); outline: 1px solid var(--gray-600); }
-.ed-v2 .ed-card--more { border-color: var(--offwhite); transition: color .3s var(--ease), border-color .3s var(--ease); }
-.ed-v2 .ed-card--more.is-on { color: var(--black); border-color: var(--coral); }
-.ed-v2 .ed-seg :focus-visible, .ed-v2 .ed-testi :focus-visible { outline-color: var(--offwhite); }
-/* V2: Diferenciais no mesmo layout da V1, no bege (a seção de cima, Seguros, já é preta) */
-.ed-v2 .ed-diff { background: var(--stone); color: var(--black); }
-.ed-v2 .ed-index, .ed-v2 .ed-row { border-color: var(--black); }
-.ed-v2 .ed-row.is-open { border-color: var(--green); }
-/* V2: as fotos grandes começam numa elipse (metade da foto) e abrem até a tela cheia com a rolagem.
-   --m vai de 0 a 1 (script da página). Passos: elipse presa à direita; Atendimento: à esquerda.
-   Sem script, ou com movimento reduzido, --m fica em 1 e a foto aparece inteira. */
-.ed-v2 .ed-steps__photo img, .ed-v2 .ed-care__photo img { --m: 1; clip-path: ellipse(calc(48% + 74% * var(--m)) calc(110% + 12% * var(--m)) at var(--mx) 55%); }
-.ed-v2 .ed-steps__photo img { --mx: 100%; }
-.ed-v2 .ed-care__photo img { --mx: 0%; }
-
-/* V2: Passos no preto */
-.ed-v2 .ed-steps { background: var(--black); color: var(--offwhite); }
-.ed-v2 .ed-step { border-top-color: var(--offwhite); }
-.ed-v2 .ed-steps :focus-visible { outline-color: var(--offwhite); }
-
-/* =========================================================
    TELAS MENORES
    ========================================================= */
-@media (max-width: 1100px) {
-  .ed-cards__row .ed-card { height: 360px; }
-}
 @media (min-width: 861px) and (max-width: 1180px) {
   .ed-open__title { font-size: min(4.6vw, calc((var(--H) - 230px) / 3)); }
   .ed-open__sub { max-width: calc(46vw - var(--gutter)); }
 }
+@media (min-width: 861px) and (max-width: 1100px) {
+  .ed-steps { grid-template-columns: 1fr 1fr; }
+}
 @media (max-width: 860px) {
-  /* texto primeiro; a máscara vem logo abaixo, inteira na altura e sangrando à direita.
-     A abertura ocupa a tela menos uma faixa (--peek-m): as linhas e o começo dos números da seção 2 aparecem, cortados na dobra;
-     a máscara usa a altura que sobra (100cqh do palco), até o tamanho de antes. */
+  /* texto primeiro; a máscara vem logo abaixo, na largura toda e sangrando pelas duas bordas e por baixo
+     (regra da marca: máscara grande sempre sangra). A abertura ocupa a tela menos uma faixa (--peek-m):
+     as linhas e o começo dos números da seção 2 aparecem, cortados na dobra. */
   .ed-open { display: flex; flex-direction: column; min-height: calc(100svh - var(--header-h) - var(--peek-m)); --peek-m: 96px;
-    /* a máscara é 38% maior que o espaço do palco: sangra mais à direita e é cortada embaixo pela seção 2 */
-    --a0: min(63vw, 420px, 100cqh / 1.78); --a: calc(var(--a0) * 1.38); --H: calc(var(--a0) * 1.78);
-    --cx: calc(100vw - var(--a) * .45); --cy: calc(var(--a) * .8); --iy: calc(var(--cy) - var(--a) * .88); }
-  .ed-lens .foto-tag { top: calc(var(--a) * .2); }
+    --a: calc(100vw * .74); --cx: calc(100vw * .54); --cy: calc(var(--a) * .74 + 4px); --iy: calc(var(--cy) - var(--a) * .88); }
   .ed-open__text { min-height: 0; padding-top: 48px; padding-bottom: 12px; }
-  .ed-open__title { font-size: clamp(36px, 10.4vw, 84px); max-width: 7.6em; }
+  .ed-open__title { font-size: clamp(40px, 12.3vw, 56px); max-width: 7.6em; }
   .ed-open__l { display: inline; }
   .ed-open__sub { max-width: 42ch; font-size: 16px; margin: 16px 0 20px; }
-  .ed-open__stage { position: relative; flex: 1 0 0; min-height: 200px; max-height: calc(min(63vw, 420px) * 1.78); container-type: size; margin-bottom: 12px; }
+  .ed-open__stage { position: relative; flex: 1 0 0; min-height: 220px; }
 
   .ed-nums__grid { grid-template-columns: 1fr 1fr; gap: 44px 16px; }
   .ed-num { padding-top: 16px; }
@@ -311,51 +252,62 @@
   .ed-logos li { padding-right: 56px; }
   .ed-logos img { zoom: .8; }
 
-  .ed-cards, .ed-cards__row { gap: 8px; }
-  .ed-cards__row { display: grid; grid-template-columns: 1fr 1fr; }
-  .ed-cards__row .ed-card { height: 100%; min-height: 220px; padding: 16px; }
-  .ed-card__q, .ed-cards__row .ed-card__name { width: auto; }
-  .ed-card__q { font-size: 16px; margin-bottom: 40px; }
-  .ed-card__name { font-size: clamp(21px, 5.6vw, 32px); }
-  .ed-card__go { margin-top: 16px; }
+  .ed-head__sub { font-size: 20px; }
+
+  /* Seguros: carrossel de cards menores, dois à vista e um pedaço do terceiro; sem mouse, nada cresce nem muda de cor */
+  .ed-cards__rows { display: flex; gap: 8px; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .ed-cards__rows::-webkit-scrollbar { display: none; }
+  .ed-cards__row { display: contents; }
+  .ed-cards__cell { flex: 0 0 min(164px, calc((100vw - var(--gutter) * 2 - 8px) / 2.15)); scroll-snap-align: start; }
+  .ed-cards__cell.is-wide { flex-grow: 0; }
+  .ed-card { height: 216px; padding: 16px; }
+  .ed-card__q, .ed-card__name { width: auto; }
+  .ed-card__q { font-size: 14px; }
+  .ed-card__name { font-size: 20px; }
   .is-wide .ed-card__name { transform: none; }
-  .ed-card--more { flex-direction: column; align-items: flex-start; padding: 20px 16px; }
-  .ed-cards__cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .ed-cards__cell:last-child:nth-child(odd) .ed-card { min-height: 180px; }
-  .ed-switch button { height: 48px; padding: 0 8px; font-size: 15px; white-space: nowrap; }
+  .ed-card__go { margin-top: 12px; }
+  .ed-cards__bar { display: block; position: relative; height: 3px; margin-top: 20px; background: var(--stone); border-radius: 999px; overflow: hidden; }
+  .ed-cards__bar span { position: absolute; inset: 0 auto 0 0; width: calc(var(--vis, .4) * 100%); background: var(--black); border-radius: 999px; transform: translateX(calc(var(--pos, 0) * (1 / var(--vis, .4) - 1) * 100%)); }
+  .ed-more { margin-top: 24px; padding: 20px 0; border-width: 1px 0; border-radius: 0; }
+  .ed-more:hover { background: none; }
+  .ed-more__name { font-size: 18px; font-weight: 600; line-height: 1.35; }
+  .ed-more__hint { display: none; }
 
   .ed-row__head { padding: 20px 0; }
+  .ed-row__name { font-size: 28px; }
   .ed-row__head svg { width: 24px; height: 24px; }
-  .ed-row__text { padding-bottom: 28px; }
+  .ed-row__text { padding-bottom: 28px; font-size: 18px; }
 
-  .ed-steps__list { grid-template-columns: 1fr; }
-  .ed-step { display: grid; grid-template-columns: 48px 1fr; padding: 20px 0 36px; }
-  .ed-step__num { line-height: 1.65; }
-  .ed-step__text { margin-top: 0; max-width: 24ch; }
-  .ed-steps__photo { margin-top: 28px; }
-  .ed-steps, .ed-call { --foto: min(92vw, 76svh); }
-  .ed-steps__photo img { object-position: 36% 40%; }
+  /* Como funciona: foto quadrada em cima, enquadrada no rosto, colada ao título; rola junto com a página */
+  .ed-steps { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .ed-steps__photo { aspect-ratio: 1; min-height: 0; }
+  .ed-steps__photo img { object-position: 50% 22%; }
+  .ed-steps__body { padding: 40px var(--gutter) var(--air); }
+  .ed-steps__title { font-size: 36px; }
+  .ed-steps__sub { font-size: 18px; }
+  .ed-step { grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 20px 0; }
+  .ed-step__icon { width: 40px; height: 40px; }
+  .ed-step__text { font-size: 20px; }
 
-  .ed-care__photo img { object-position: 56% 0; }
-
-  .ed-final .ed-final__inner { min-height: 0; padding-bottom: 96vw; }
-  .ed-final .ed-final__orbits { left: auto; top: auto; bottom: -36vw; right: -38vw; width: 150vw; transform: none; }
-}
-/* celular: a chamada coral rola direto, sem pausa (o Atendimento mantém o título parado acendendo) */
-@media (max-width: 860px) {
-  .ed-call { --pausa: 0px; }
-  .ed-call__inner { position: static; min-height: 0; padding-top: 96px; padding-bottom: 96px; }
+  .ed-call__title { font-size: clamp(40px, 11vw, 56px); }
+  .ed-call__sub { font-size: 20px; }
   .ed-who { scroll-snap-type: x proximity; scroll-padding-left: 24px; }
   .ed-who button { scroll-snap-align: start; }
+
+  .ed-care__title { font-size: 36px; }
+  .ed-care__item dt { font-size: 28px; }
+  .ed-care__item dd { font-size: 16px; }
+
+  .ed-final__title { font-size: 36px; }
+  .ed-final__sub { font-size: 20px; }
+  .ed-final .ed-final__inner { min-height: 0; padding-bottom: 96vw; }
+  .ed-final .ed-final__orbits { left: auto; top: auto; bottom: -36vw; right: -38vw; width: 150vw; transform: none; }
 }
 @media (max-width: 600px) {
   .ed-care__item { grid-template-columns: 1fr; gap: 10px; padding: 24px 0 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ed-steps::after { content: none; }
-  .ed-steps__photo { position: relative; top: 0; }
-  .ed-call { margin-top: 0; --pausa: 0px; }
   .ed-open__title, .ed-open__sub, .ed-lens { animation: none; }
-  .ed-cards__cell, .ed-card::before, .ed-card__name, .ed-card__go svg, .ed-row__panel, .ed-row__head svg, .ed-who button, .ed-switch button { transition: none; }
-  .ed-cards:not([hidden]), .ed-dep:not([hidden]) > * { animation: none; }
+  .ed-cards__cell, .ed-card::before, .ed-card__name, .ed-card__go svg, .ed-row__panel, .ed-row__head svg, .ed-who button, .ed-more__go svg { transition: none; }
+  .ed-dep:not([hidden]) > * { animation: none; }
 }

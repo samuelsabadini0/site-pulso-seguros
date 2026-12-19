@@ -1,6 +1,5 @@
 ---
-// Estudo: versão editorial da Home. Mesmos textos e mesma ordem de blocos da planilha.
-// V1 na raiz do site (/) e V2 em /v2. Mesmo layout; a V2 só muda as cores (Seguros, Passos e Depoimentos no preto, Diferenciais no bege).
+// Home editorial (única versão desde o retorno de 18/12: segue a V1 de cores).
 import Base from '../../layouts/Base.astro';
 import Hero from './Hero.astro';
 import Numeros from './Numeros.astro';
@@ -12,17 +11,13 @@ import Depoimentos from './Depoimentos.astro';
 import Atendimento from './Atendimento.astro';
 import Fechamento from './Fechamento.astro';
 import '../../styles/editorial.css'; // depois do Base, para vencer o global.css
-import '../../styles/movimento.css'; // animações inspiradas na Spark (docs/movimento.md)
-interface Props { versao: 1 | 2 }
-const { versao } = Astro.props;
+import '../../styles/movimento.css'; // microanimações (docs/movimento.md)
 ---
 <Base
   title="Pulso · Corretora de seguros para você e sua empresa"
   description="A Pulso é uma corretora de seguros para você e para a sua empresa: todos os tipos de seguro e o critério para escolher cada um."
-  noindex={versao === 2}
-  versao={versao}
 >
-<div class={`ed-v${versao}`} data-versao-raiz>
+<div class="ed-home">
   <Hero />
   <Numeros />
   <Seguros />
@@ -37,23 +32,6 @@ const { versao } = Astro.props;
 
 <script>
   import '../../scripts/movimento'; // animações inspiradas na Spark (docs/movimento.md)
-  // Seletor V1/V2: a outra versão abre no mesmo bloco, para comparar sem rolar de novo.
-  const blocos = [...document.querySelectorAll<HTMLElement>('[data-versao-raiz] > section')];
-  const topo = () => document.querySelector('.header')!.getBoundingClientRect().height;
-  document.querySelectorAll('[data-versao]').forEach((a) => a.addEventListener('click', () => {
-    const i = Math.max(0, blocos.findLastIndex((b) => b.getBoundingClientRect().top <= innerHeight / 3));
-    const b = blocos[i].getBoundingClientRect();
-    sessionStorage.setItem('pulso-versao', JSON.stringify({ i, f: Math.max(0, (topo() - b.top) / b.height) }));
-  }));
-  const volta = sessionStorage.getItem('pulso-versao');
-  if (volta) {
-    sessionStorage.removeItem('pulso-versao');
-    const { i, f } = JSON.parse(volta);
-    const ir = () => { const b = blocos[i].getBoundingClientRect(); scrollTo({ top: i || f ? b.top + scrollY + f * b.height - topo() : 0, behavior: 'instant' }); };
-    ir();
-    document.fonts.ready.then(ir);
-  }
-
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hover = matchMedia('(hover: hover)');
 
@@ -92,22 +70,34 @@ const { versao } = Astro.props;
     counts.forEach((c) => seen.observe(c));
   });
 
-  // Seguros: o card sob o mouse ou o foco fica coral e ganha largura na sua fileira.
-  document.querySelectorAll<HTMLElement>('[data-cards]').forEach((cards) => {
-    cards.querySelectorAll<HTMLElement>('.ed-card').forEach((card) => {
-      const pick = () => {
-        cards.querySelectorAll('.ed-card.is-on').forEach((c) => c.classList.remove('is-on'));
-        card.classList.add('is-on');
-        const cell = card.closest('.ed-cards__cell');
-        if (!cell) return;
-        [...cell.parentElement!.children].forEach((c) => c.classList.toggle('is-wide', c === cell));
-      };
-      card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pick(); });
-      card.addEventListener('focus', pick);
+  // Seguros: com mouse ou foco, o card cresce na fileira e fica coral, um por vez na grade inteira.
+  // Fora da grade, todos voltam ao repouso (pedra e mesma largura). No toque nada muda de cor.
+  document.querySelectorAll<HTMLElement>('[data-cards]').forEach((root) => {
+    const cards = [...root.querySelectorAll<HTMLElement>('.ed-card')];
+    const pick = (card: HTMLElement | null) => cards.forEach((c) => {
+      c.classList.toggle('is-on', c === card);
+      c.closest('.ed-cards__cell')!.classList.toggle('is-wide', c === card);
     });
+    cards.forEach((card) => {
+      card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pick(card); });
+      card.addEventListener('focus', () => pick(card));
+    });
+    const rows = root.querySelector<HTMLElement>('[data-carrossel]')!;
+    rows.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') pick(null); });
+    rows.addEventListener('focusout', (e) => { if (!rows.contains(e.relatedTarget as Node)) pick(null); });
+    // celular: barra de progresso do carrossel
+    const barra = root.querySelector<HTMLElement>('[data-barra]')!.parentElement!;
+    const mede = () => {
+      const max = rows.scrollWidth - rows.clientWidth;
+      barra.style.setProperty('--vis', String(Math.min(1, rows.clientWidth / rows.scrollWidth)));
+      barra.style.setProperty('--pos', String(max > 0 ? rows.scrollLeft / max : 0));
+    };
+    rows.addEventListener('scroll', mede, { passive: true });
+    addEventListener('resize', mede);
+    mede();
   });
 
-  // Abas (seletor de Seguros e nomes dos Depoimentos): clique, setas do teclado e botões anterior/próximo.
+  // Abas (nomes dos Depoimentos): clique, setas do teclado e botões anterior/próximo.
   document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
     const list = tabs[0].parentElement!;
@@ -131,6 +121,12 @@ const { versao } = Astro.props;
       if (rolar && rola()) {
         guiada = performance.now() + 700;
         list.scrollTo({ left: alvo(n), behavior: reduce ? 'auto' : 'smooth' });
+      }
+      // no computador a lista rola na vertical (oito nomes à vista): traz o escolhido para dentro dela
+      if (rolar && list.scrollHeight > list.clientHeight + 1) {
+        const t = tabs[n], top = t.offsetTop - list.offsetTop;
+        if (top < list.scrollTop) list.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+        else if (top + t.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTo({ top: top + t.offsetHeight - list.clientHeight, behavior: reduce ? 'auto' : 'smooth' });
       }
       if (focus) tabs[n].focus();
       root.dispatchEvent(new CustomEvent('abas:troca', { detail: { de, para: n } }));
@@ -183,7 +179,9 @@ const { versao } = Astro.props;
     }
   });
 
-  // Diferenciais: com mouse, um aberto por vez; no toque, cada um abre e fecha sozinho.
+  // Diferenciais: em repouso, todos fechados. Com mouse, um aberto por vez, e só quando o mouse se move de fato:
+  // se a linha passa sob o cursor parado durante a rolagem, nada abre. Há uma espera de intenção de 150 ms.
+  // Clique e teclado abrem normalmente. No toque, cada um abre e fecha sozinho com a rolagem.
   const rows = [...document.querySelectorAll<HTMLElement>('[data-acc] .ed-row')];
   const setRow = (row: HTMLElement, on: boolean) => {
     row.classList.toggle('is-open', on);
@@ -191,8 +189,17 @@ const { versao } = Astro.props;
   };
   const only = (row: HTMLElement) => rows.forEach((r) => setRow(r, r === row));
   const tocado = new Set<HTMLElement>(); // no toque, o item que a pessoa abriu ou fechou fica como ela deixou
+  let mx = -1, my = -1, espera = 0;
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const mexeu = e.screenX !== mx || e.screenY !== my; // a rolagem gera eventos com o mouse no mesmo lugar
+    mx = e.screenX; my = e.screenY;
+    if (!mexeu) return;
+    const row = (e.target as Element).closest?.('[data-acc] .ed-row') as HTMLElement | null;
+    clearTimeout(espera);
+    if (row && !row.classList.contains('is-open')) espera = window.setTimeout(() => { if (row.matches(':hover')) only(row); }, 150);
+  }, { passive: true });
   rows.forEach((row) => {
-    row.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') only(row); });
     row.querySelector('button')!.addEventListener('click', () => {
       if (hover.matches) return only(row);
       tocado.add(row);
@@ -201,15 +208,14 @@ const { versao } = Astro.props;
       setRow(row, !aberto);
     });
   });
-  // No toque (sem mouse), cada item abre sozinho quando o título chega a 70% da altura da tela
-  // e fecha de novo se a pessoa voltar a rolagem para cima dele. Só o último aberto fica verde;
-  // os de cima continuam abertos no preto (is-past), para nada pular na tela.
+  // No toque (sem mouse), cada item abre quando o título chega ao meio da tela e fecha de novo
+  // se a pessoa voltar a rolagem para cima dele. Só o atual fica verde; os já lidos continuam abertos no preto (is-past).
   if (rows.length) {
     let fila = false;
     const abre = () => {
       fila = false;
       if (hover.matches) return;
-      const linha = innerHeight * .7;
+      const linha = innerHeight * .5;
       const livres = rows.filter((r) => !tocado.has(r));
       const passou = livres.filter((r) => r.getBoundingClientRect().top < linha);
       const atual = passou[passou.length - 1];
@@ -225,29 +231,7 @@ const { versao } = Astro.props;
     abre();
   }
 
-  // V2: a elipse das fotos grandes abre conforme a foto sobe, até a tela cheia quando o topo dela encosta no menu.
-  const elipses = [...document.querySelectorAll<HTMLElement>('.ed-v2 .ed-steps__photo img, .ed-v2 .ed-care__photo img')];
-  if (elipses.length && !reduce) {
-    let fila = false;
-    const abre = () => {
-      fila = false;
-      const vh = innerHeight;
-      const topo = document.querySelector('.header')!.getBoundingClientRect().height;
-      elipses.forEach((img) => {
-        const top = img.parentElement!.getBoundingClientRect().top;
-        // fica na metade até a foto subir a 3/4 da tela; abre por completo quando encosta no menu
-        const ini = vh * .75;
-        const t = Math.min(1, Math.max(0, (ini - top) / (ini - topo)));
-        img.style.setProperty('--m', (t * t * (3 - 2 * t)).toFixed(4));
-      });
-    };
-    const pede = () => { if (!fila) { fila = true; requestAnimationFrame(abre); } };
-    addEventListener('scroll', pede, { passive: true });
-    addEventListener('resize', pede);
-    abre();
-  }
-
-  // Atendimento: as palavras acendem em sequência conforme a rolagem, para frente e para trás.
+  // Atendimento: as palavras saem do cinza e acendem em sequência conforme a rolagem, para frente e para trás.
   const care = document.querySelector<HTMLElement>('[data-care]');
   if (care && !reduce) {
     const words = [...care.querySelectorAll<HTMLElement>('[data-word]')];
@@ -258,8 +242,9 @@ const { versao } = Astro.props;
     const update = () => {
       queued = false;
       const view = innerHeight;
-      // começa com o título entrando na tela e termina antes de a foto chegar
-      const p = (view * .5 - care.getBoundingClientRect().top) / (view * 1.0);
+      // começa com o título a 85% da altura da tela e termina quando ele chega a 30%; a página nunca para
+      const top = care.querySelector('.ed-care__title')!.getBoundingClientRect().top;
+      const p = (view * .85 - top) / (view * .55);
       words.forEach((w, i) => {
         const t = Math.min(1, Math.max(0, (p * (words.length + SPAN) - i) / SPAN));
         w.style.setProperty('--o', breath(t).toFixed(3));

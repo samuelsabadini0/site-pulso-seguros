@@ -7,7 +7,7 @@
   --gray-600: #6B665D;    /* texto pequeno de apoio, só sobre offwhite ou névoa */
   --gray: #8C877D;        /* só texto grande, bordas de campo e filetes */
   --stone: #E6DFD1;       /* pedra · fundo alternativo de seção */
-  --offwhite: #F9F3E6;    /* base */
+  --offwhite: #FCFAF5;    /* base (novo em 18/12: menos amarelo; antes #F9F3E6) */
   --white: #FFFFFF;       /* só texto e ícone dentro do botão laranja; nunca fundo */
 
   /* Coral vivo (3.1.4) */
