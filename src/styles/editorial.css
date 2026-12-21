@@ -93,7 +93,7 @@
 .ed-more__go svg { width: 24px; height: 24px; transition: transform .4s var(--ease); }
 .ed-more:hover .ed-more__go svg { transform: translateX(6px); }
 .ed-seg__help { font-size: 18px; margin-top: 32px; }
-.ed-seg__help a { color: var(--coral-800); text-decoration: underline; text-underline-offset: 3px; }
+.ed-seg__help a { white-space: nowrap; color: var(--coral-800); text-decoration: underline; text-underline-offset: 3px; }
 .ed-seg__help a:hover { text-decoration-thickness: 2px; }
 
 /* =========================================================
