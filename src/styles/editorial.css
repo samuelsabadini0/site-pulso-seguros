@@ -256,20 +256,21 @@
   .ed-steps { grid-template-columns: 1fr 1fr; }
 }
 /* Seguros abaixo de 1100 px: a grade 4 × 2 fica estreita demais para os nomes caberem sem palavra sozinha,
-   então vira carrossel: um card inteiro e um pedaço do próximo no celular, dois no tablet, três até 1100 px.
-   Cards em pé (4:5), perto da proporção do card de 164 × 216 do retorno da Luiza. */
+   então vira carrossel, sempre com cards inteiros e um pedaço do próximo. Cada faixa de tela tem a sua medida:
+   celular até 439 px: um card (até 260 px) em pé, 6:7, com os tamanhos do retorno (pergunta 14, nome 20, "Ver" 16);
+   de 440 px em diante (celular grande, tablet e notebook pequeno): um, dois ou três cards, quase quadrados, com pergunta 16 e nome que cresce com o card até 26. */
 @media (max-width: 1100px) {
-  /* Seguros: carrossel; sem mouse, nada cresce nem muda de cor */
+  /* sem mouse, nada cresce nem muda de cor */
   .ed-cards__rows { display: flex; gap: 8px; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
   .ed-cards__rows::-webkit-scrollbar { display: none; }
   .ed-cards__row { display: contents; }
-  /* --ver cards inteiros à vista e sempre um pedaço (30%) do próximo. A largura resultante (234 px ou mais)
-     deixa "Seguro Residencial" e "Seguro Empresarial" numa linha só, com o nome em 20. */
+  /* --ver cards inteiros à vista e um pedaço do próximo. Com 234 px ou mais, "Seguro Residencial"
+     e "Seguro Empresarial" cabem numa linha só com o nome em 20. */
   .ed-cards { --ver: 1; }
-  .ed-cards__cell { flex: 0 0 calc((100cqw - 8px * var(--ver)) / (var(--ver) + .3)); scroll-snap-align: start; }
+  .ed-cards__cell { flex: 0 0 min(260px, calc((100cqw - 8px * var(--ver)) / (var(--ver) + .3))); scroll-snap-align: start; container-type: inline-size; }
   .ed-card__end { white-space: nowrap; }
   .ed-cards__cell.is-wide { flex-grow: 0; }
-  .ed-card { height: auto; aspect-ratio: 4 / 5; padding: 20px; }
+  .ed-card { height: auto; aspect-ratio: 6 / 7; padding: 20px; }
   .ed-card__q, .ed-card__name { width: auto; }
   .ed-card__q { font-size: 14px; }
   .ed-card__name { font-size: 20px; }
@@ -278,11 +279,15 @@
   .ed-cards__bar { display: block; position: relative; height: 3px; margin-top: 20px; background: var(--stone); border-radius: 999px; overflow: hidden; }
   .ed-cards__bar span { position: absolute; inset: 0 auto 0 0; width: calc(var(--vis, .4) * 100%); background: var(--black); border-radius: 999px; transform: translateX(calc(var(--pos, 0) * (1 / var(--vis, .4) - 1) * 100%)); }
 }
-@media (min-width: 600px) and (max-width: 1100px) { .ed-cards { --ver: 2; } }
-@media (min-width: 861px) and (max-width: 1100px) {
-  .ed-cards { --ver: 3; }
+@media (min-width: 440px) and (max-width: 1100px) {
+  .ed-cards__cell { flex-basis: calc((100cqw - 8px * var(--ver)) / (var(--ver) + .3)); }
+  .ed-card { aspect-ratio: 20 / 21; }
   .ed-card__q { font-size: 16px; }
+  /* o nome mais longo de duas palavras ocupa cerca de 9,3 vezes o corpo: cabe sempre numa linha */
+  .ed-card__name { font-size: clamp(20px, (100cqw - 40px) / 9.6, 26px); }
 }
+@media (min-width: 600px) and (max-width: 1100px) { .ed-cards { --ver: 2; } }
+@media (min-width: 861px) and (max-width: 1100px) { .ed-cards { --ver: 3; } }
 @media (max-width: 860px) {
   /* texto primeiro; a máscara vem logo abaixo, na largura toda e sangrando pelas duas bordas e por baixo
      (regra da marca: máscara grande sempre sangra). A abertura ocupa a tela menos uma faixa (--peek-m):
