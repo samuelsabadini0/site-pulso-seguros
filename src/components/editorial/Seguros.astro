@@ -1,14 +1,15 @@
 ---
 import { cardsSeguros, contato } from '../../data/site';
-import { amarra } from '../../data/texto';
 // Mix dos oito seguros da Home, sem abas: a separação por público fica no menu.
 // Computador: grade 4 × 2; o card sob o mouse ou o foco cresce na fileira e fica coral (um por vez).
 // Celular: carrossel com barra de progresso; sem mouse, o card não cresce nem muda de cor.
+// as duas últimas palavras do nome ficam juntas no computador (regra: nenhum nome termina com palavra sozinha)
+const fim = (t: string) => { const w = t.split(' '); return { ini: w.slice(0, -2).join(' '), fim: w.slice(-2).join(' ') }; };
 const fileiras = [cardsSeguros.slice(0, 4), cardsSeguros.slice(4)];
 ---
 <section class="ed-seg" id="seguros" aria-labelledby="produtos-t">
   <div class="container ed-head">
-    <h2 class="ed-h1" id="produtos-t">{amarra('O seguro certo depende da fase da vida e do negócio.')}</h2>
+    <h2 class="ed-h1" id="produtos-t">O seguro certo <span class="ed-nw-m">depende da&nbsp;fase</span> da&nbsp;vida e do&nbsp;negócio.</h2>
     <p class="ed-head__sub">Escolha um seguro para começar.</p>
   </div>
   <div class="container ed-cards" data-cards>
@@ -19,7 +20,7 @@ const fileiras = [cardsSeguros.slice(0, 4), cardsSeguros.slice(4)];
             <li class="ed-cards__cell">
               <a class="ed-card" href="#">
                 <span class="ed-card__q">{c.q}</span>
-                <span class="ed-card__name">{c.title}</span>
+                <span class="ed-card__name">{fim(c.title).ini && `${fim(c.title).ini} `}<span class="ed-card__end">{fim(c.title).fim}</span></span>
                 <span class="ed-card__go">Ver <svg aria-hidden="true"><use href="#i-right" /></svg></span>
               </a>
             </li>
@@ -29,9 +30,9 @@ const fileiras = [cardsSeguros.slice(0, 4), cardsSeguros.slice(4)];
     </div>
     <div class="ed-cards__bar" aria-hidden="true"><span data-barra></span></div>
     <a class="ed-more" href="#" data-open-menu>
-      <span class="ed-more__name">Mais seguros para você ou para a sua empresa</span>
+      <span class="ed-more__name">Mais seguros para você ou para a sua&nbsp;empresa</span>
       <span class="ed-more__go"><span class="ed-more__hint">Ver todos no menu</span> <svg aria-hidden="true"><use href="#i-right" /></svg></span>
     </a>
-    <p class="ed-seg__help">Não achou o seu seguro? <a href={contato.whatsapp} target="_blank" rel="noopener">Fale com o nosso time.</a></p>
+    <p class="ed-seg__help">Não achou o seu seguro? <a href={contato.whatsapp} target="_blank" rel="noopener">Fale com o nosso&nbsp;time.</a></p>
   </div>
 </section>

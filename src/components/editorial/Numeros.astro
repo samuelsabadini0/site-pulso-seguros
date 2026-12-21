@@ -1,5 +1,6 @@
 ---
 import { numeros, seguradorasTodas as seguradoras } from '../../data/site';
+import { amarra } from '../../data/texto';
 const base = import.meta.env.BASE_URL;
 ---
 <section class="ed-nums" id="numeros" aria-label="A Pulso em números">
@@ -8,7 +9,7 @@ const base = import.meta.env.BASE_URL;
       {numeros.map((n) => (
         <li class="ed-num" data-count>
           <p class="ed-num__value"><span class="sr-only">{n.num}</span><span aria-hidden="true">{n.num.split(' ').map((w) => <span class="ed-word" data-roll>{w}</span>)}</span></p>
-          <p class="ed-num__label">{n.label}</p>
+          <p class="ed-num__label">{amarra(n.label)}</p>
         </li>
       ))}
     </ul>
