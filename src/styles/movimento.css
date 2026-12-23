@@ -42,10 +42,7 @@
 .mv .ed-arrows button:not(:disabled):hover .mv-arw__a { transform: translateX(101%); }
 .mv .ed-arrows button:not(:disabled):hover .mv-arw svg { transform: scale(1.1); }
 
-/* M7 · Depoimentos: nomes com a opacidade da Spark (20% · 40% no hover · 100% escolhido) e troca deslizando */
-.mv .ed-who button { opacity: .2; }
-.mv .ed-who button[aria-selected="false"]:hover { opacity: .4; }
-.mv .ed-who button[aria-selected="true"] { opacity: 1; }
+/* M7 · Depoimentos: troca deslizando (a opacidade dos nomes fica em editorial.css, pelo contraste) */
 .mv .ed-dep:not([hidden]) > * { animation: none; }
 
 /* M8 · Links do cabeçalho: sublinhado que cresce da esquerda */

@@ -400,11 +400,17 @@ strong, b { font-weight: 600; }
 .footer__links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .footer__links a { display: inline-block; padding: 4px 0; font-size: 14px; }
 .footer__legal { margin-top: 12px; font-size: 14px; line-height: 1.6; color: var(--gray-600); }
-.footer__legal span { display: block; text-wrap: balance; }
+.footer__legal > span { display: block; text-wrap: balance; }
+.footer__legal > span > span { white-space: nowrap; }
 @media (min-width: 1101px) {
   .footer__base { grid-template-columns: 1fr auto; }
   .footer__logo { grid-column: 1; }
-  .footer__legal span { white-space: nowrap; } /* três linhas, sem quebra interna */
+  .footer__legal > span { white-space: nowrap; } /* três linhas, sem quebra interna */
+}
+/* CNPJ e SUSEP: cada um na sua linha, sem o ponto entre eles */
+@media (max-width: 1100px) {
+  .footer__legal i { display: none; }
+  .footer__legal .is-linhas > span { display: block; }
 }
 .footer__seals:empty { display: none; }
 @media (min-width: 761px) and (max-width: 1100px) {

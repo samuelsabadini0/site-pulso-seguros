@@ -32,6 +32,14 @@ import '../../styles/movimento.css'; // microanimações (docs/movimento.md)
 
 <script>
   import '../../scripts/movimento'; // animações inspiradas na Spark (docs/movimento.md)
+  // Área que a pessoa vê no celular: do cabeçalho até o topo da barra "Cotar seguro".
+  // visualViewport acompanha a barra do Safari, aberta ou recolhida.
+  const barraCotar = document.getElementById('sticky-cta');
+  const areaVisivel = () => {
+    const topo = document.querySelector('.header')!.getBoundingClientRect().height;
+    const tela = visualViewport && visualViewport.scale === 1 ? visualViewport.height : innerHeight;
+    return { topo, base: tela - (barraCotar?.classList.contains('is-visible') ? barraCotar.offsetHeight : 0) };
+  };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hover = matchMedia('(hover: hover)');
 
@@ -71,17 +79,32 @@ import '../../styles/movimento.css'; // microanimações (docs/movimento.md)
   });
 
   // Seguros: com mouse ou foco, o card cresce na fileira e fica coral, um por vez na grade inteira.
-  // Fora da grade, todos voltam ao repouso (pedra e mesma largura). No toque nada muda de cor.
+  // Fora da grade, todos voltam ao repouso (pedra e mesma largura).
+  // No toque, o card fica coral só enquanto o dedo o pressiona: soltar, arrastar ou abrir a página devolve a pedra.
   document.querySelectorAll<HTMLElement>('[data-cards]').forEach((root) => {
     const cards = [...root.querySelectorAll<HTMLElement>('.ed-card')];
     const pick = (card: HTMLElement | null) => cards.forEach((c) => {
       c.classList.toggle('is-on', c === card);
       c.closest('.ed-cards__cell')!.classList.toggle('is-wide', c === card);
     });
+    let dedo = false, espera = 0;
     cards.forEach((card) => {
       card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pick(card); });
-      card.addEventListener('focus', () => pick(card));
+      // só o foco do teclado; o toque também dá foco ao card, e esse não conta
+      card.addEventListener('focus', () => { if (card.matches(':focus-visible') && !dedo) pick(card); });
+      card.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse') return;
+        dedo = true;
+        clearTimeout(espera);
+        // a espera curta separa o toque do começo de um arrasto, que cancela o toque
+        espera = window.setTimeout(() => { solta(); card.classList.add('is-on'); }, 70);
+      });
     });
+    const solta = () => { clearTimeout(espera); pick(null); };
+    const fim = (e: PointerEvent) => { if (e.pointerType !== 'mouse' && dedo) { solta(); setTimeout(() => { dedo = false; }, 400); } };
+    addEventListener('pointerup', fim);
+    addEventListener('pointercancel', fim);
+    addEventListener('pagehide', solta);
     const rows = root.querySelector<HTMLElement>('[data-carrossel]')!;
     rows.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') pick(null); });
     rows.addEventListener('focusout', (e) => { if (!rows.contains(e.relatedTarget as Node)) pick(null); });
@@ -95,6 +118,18 @@ import '../../styles/movimento.css'; // microanimações (docs/movimento.md)
     rows.addEventListener('scroll', mede, { passive: true });
     addEventListener('resize', mede);
     mede();
+    // O carrossel sempre abre no Seguro Auto. No iPhone, o encaixe da rolagem podia parar no segundo card enquanto
+    // a página ainda se montava: até a pessoa ver ou tocar o carrossel, qualquer desvio volta para o começo.
+    let livre = false;
+    const libera = () => { livre = true; };
+    const inicio = () => { if (!livre && rows.scrollLeft) rows.scrollTo({ left: 0, behavior: 'instant' }); };
+    ['pointerdown', 'touchstart', 'wheel', 'keydown', 'focusin'].forEach((ev) => rows.addEventListener(ev, libera, { passive: true }));
+    rows.addEventListener('scroll', inicio, { passive: true });
+    document.fonts.ready.then(inicio);
+    addEventListener('load', inicio);
+    addEventListener('pageshow', inicio);
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { inicio(); o.disconnect(); setTimeout(libera, 600); } }, { threshold: .5 }).observe(rows);
+    inicio();
   });
 
   // Abas (nomes dos Depoimentos): clique, setas do teclado e botões anterior/próximo.
@@ -226,16 +261,17 @@ import '../../styles/movimento.css'; // microanimações (docs/movimento.md)
       setRow(row, !aberto);
     });
   });
-  // No toque (sem mouse), cada item abre quando o título chega ao meio da tela e fecha de novo
+  // No toque (sem mouse), cada item abre quando o título chega a 40% da área visível, contando de cima, e fecha de novo
   // se a pessoa voltar a rolagem para cima dele. Só o atual fica verde; os já lidos continuam abertos no preto (is-past).
   if (rows.length) {
     let fila = false;
     const abre = () => {
       fila = false;
       if (hover.matches) return;
-      const linha = innerHeight * .5;
+      const { topo, base } = areaVisivel();
+      const linha = topo + (base - topo) * .4;
       const livres = rows.filter((r) => !tocado.has(r));
-      const passou = livres.filter((r) => r.getBoundingClientRect().top < linha);
+      const passou = livres.filter((r) => r.querySelector('.ed-row__name')!.getBoundingClientRect().top < linha);
       const atual = passou[passou.length - 1];
       livres.forEach((r) => {
         setRow(r, r === atual);
@@ -246,6 +282,7 @@ import '../../styles/movimento.css'; // microanimações (docs/movimento.md)
     };
     const pede = () => { if (!fila) { fila = true; requestAnimationFrame(abre); } };
     addEventListener('scroll', pede, { passive: true });
+    visualViewport?.addEventListener('resize', pede);
     abre();
   }
 
@@ -254,15 +291,23 @@ import '../../styles/movimento.css'; // microanimações (docs/movimento.md)
   if (care && !reduce) {
     const words = [...care.querySelectorAll<HTMLElement>('[data-word]')];
     const breath = (t: number) => t * t * (3 - 2 * t); // equivale à curva do pulso
-    const SPAN = 4; // quantas palavras acendem ao mesmo tempo
+    const celular = matchMedia('(max-width: 860px)');
     care.classList.add('is-live');
     let queued = false;
     const update = () => {
       queued = false;
-      const view = innerHeight;
-      // começa com o título a 85% da altura da tela e termina quando ele chega a 30%; a página nunca para
+      const SPAN = celular.matches ? 2 : 4; // quantas palavras acendem ao mesmo tempo
       const top = care.querySelector('.ed-care__title')!.getBoundingClientRect().top;
-      const p = (view * .85 - top) / (view * .55);
+      let p: number;
+      if (celular.matches) {
+        // celular: começa quando o título entra na área visível, acima da barra "Cotar seguro", e termina perto do topo
+        const { topo, base } = areaVisivel();
+        const fim = topo + (base - topo) * .12;
+        p = (base - top) / (base - fim);
+      } else {
+        // computador: começa com o título a 85% da altura da tela e termina quando ele chega a 30%; a página nunca para
+        p = (innerHeight * .85 - top) / (innerHeight * .55);
+      }
       words.forEach((w, i) => {
         const t = Math.min(1, Math.max(0, (p * (words.length + SPAN) - i) / SPAN));
         w.style.setProperty('--o', breath(t).toFixed(3));
@@ -271,6 +316,7 @@ import '../../styles/movimento.css'; // microanimações (docs/movimento.md)
     const ask = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     addEventListener('scroll', ask, { passive: true });
     addEventListener('resize', ask);
+    visualViewport?.addEventListener('resize', ask);
     update();
   }
 </script>

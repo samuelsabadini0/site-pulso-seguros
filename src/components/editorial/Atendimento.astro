@@ -3,16 +3,19 @@ import { atendimento } from '../../data/site';
 import { amarra } from '../../data/texto';
 // Bloco sem foto: o título vem colado à lista. As palavras do título acendem com a rolagem,
 // a partir de um cinza claro já legível, sem segurar a página.
-const titulo = 'Por trás de cada recomendação, um time que conhece seguro e conhece\u00A0você.';
+// Computador: sempre nestas três linhas. No celular elas correm juntas e quebram pela largura.
+const linhas = ['Por trás de cada recomendação,', 'um time que conhece seguro', 'e conhece\u00A0você.'];
+// "em vez de só renovar no automático" não se separa: quando não cabe, a frase quebra na vírgula
+const partes = (t: string) => t.split(/ (?=em vez de )/);
 ---
 <section class="ed-care" aria-labelledby="care-t" data-care>
   <div class="container">
-    <h2 class="ed-care__title" id="care-t">{titulo.split(' ').map((w) => <Fragment><span data-word>{w}</span>{' '}</Fragment>)}</h2>
+    <h2 class="ed-care__title" id="care-t">{linhas.map((l) => <Fragment><span class="ed-care__l">{l.split(' ').map((w, i) => <Fragment>{i > 0 && ' '}<span data-word>{w}</span></Fragment>)}</span>{' '}</Fragment>)}</h2>
     <dl class="ed-care__list">
       {atendimento.map((a) => (
         <div class="ed-care__item">
           <dt>{amarra(a.title)}</dt>
-          <dd>{amarra(a.text)}</dd>
+          <dd>{partes(a.text).length > 1 ? partes(a.text).map((p) => <Fragment><span class="ed-care__junto">{p}</span>{' '}</Fragment>) : amarra(a.text)}</dd>
         </div>
       ))}
     </dl>

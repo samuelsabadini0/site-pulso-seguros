@@ -86,8 +86,17 @@
 .is-wide .ed-card__name { transform: scale(1.3); }
 @media (min-width: 1101px) { .ed-card__end { white-space: nowrap; } }
 .ed-cards__bar { display: none; }
-.ed-more { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: var(--gap); padding: 28px 24px; border: 1px solid var(--black); border-radius: var(--radius); transition: background-color .3s var(--ease); }
-.ed-more:hover { background: var(--stone); }
+.ed-more { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: var(--gap); padding: 28px 24px; border: 1px solid var(--black); border-radius: var(--radius); transition: border-color .3s var(--ease); }
+/* no computador a faixa responde como os cards: preenche de coral vivo com o mouse ou o foco do teclado */
+@media (min-width: 861px) {
+  .ed-more::before { content: ""; position: absolute; inset: -1px; z-index: -1; background: var(--coral); transform: translateY(101%); transition: transform .45s var(--ease); }
+  .ed-more:focus-visible { border-color: var(--coral); }
+  .ed-more:focus-visible::before { transform: none; }
+}
+@media (min-width: 861px) and (hover: hover) {
+  .ed-more:hover { border-color: var(--coral); }
+  .ed-more:hover::before { transform: none; }
+}
 .ed-more__name { font-size: clamp(22px, 1.85vw, 28px); line-height: 1.15; letter-spacing: -0.005em; }
 .ed-more__go { display: flex; align-items: center; gap: 10px; flex: none; font-size: 16px; font-weight: 600; white-space: nowrap; }
 .ed-more__go svg { width: 24px; height: 24px; transition: transform .4s var(--ease); }
@@ -152,11 +161,12 @@
 .ed-testi__side { grid-row: 1; grid-column: 1; display: flex; flex-direction: column; }
 .ed-who__wrap { position: relative; }
 .ed-who { display: flex; flex-direction: column; }
-.ed-who button { display: block; flex: none; width: 100%; text-align: left; border-top: 1px solid var(--gray); opacity: .38; transition: opacity .3s var(--ease); }
+.ed-who button { display: block; flex: none; width: 100%; text-align: left; border-top: 1px solid color-mix(in srgb, var(--gray) 40%, transparent); }
 .ed-who button:first-child { border-top: 0; }
-.ed-who button[aria-selected="true"] { opacity: 1; }
-.ed-who button[aria-selected="false"]:hover { opacity: .7; }
-.ed-who__name { display: block; font-size: 20px; line-height: 1.2; letter-spacing: -0.005em; }
+/* não selecionados em preto a 60% (contraste 5,3 : 1 sobre a pedra): são botões, a pessoa precisa conseguir ler */
+.ed-who__name { display: block; font-size: 20px; line-height: 1.2; letter-spacing: -0.005em; opacity: .6; transition: opacity .3s var(--ease); }
+.ed-who button[aria-selected="false"]:hover .ed-who__name { opacity: .8; }
+.ed-who button[aria-selected="true"] .ed-who__name { opacity: 1; }
 .ed-who__rail { display: none; }
 .ed-testi__nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: auto; padding-top: 24px; }
 .ed-testi__count { display: flex; align-items: baseline; gap: 6px; font-size: 20px; line-height: 1; }
@@ -177,7 +187,11 @@
 .ed-dep__quote blockquote p { font-size: 24px; line-height: 1.4; letter-spacing: -0.005em; max-width: 42ch; text-wrap: pretty; }
 .ed-dep__quote figcaption { display: flex; flex-direction: column; gap: 4px; margin-top: auto; padding-top: 24px; border-top: 1px solid var(--black); }
 .ed-dep__name { font-size: 20px; line-height: 1.3; }
-.ed-dep__info { font-size: 16px; line-height: 1.4; color: var(--gray-600); }
+.ed-dep__info { overflow: hidden; font-size: 16px; line-height: 1.4; color: var(--gray-600); }
+/* o "·" fica no recuo de cada parte: no começo da linha ele cai para fora da caixa e some, então nunca abre nem fecha linha */
+.ed-dep__info > span { display: flex; flex-wrap: wrap; margin-left: -.9em; }
+.ed-dep__info > span > span { position: relative; padding-left: .9em; }
+.ed-dep__info > span > span::before { content: "·"; position: absolute; left: 0; width: .9em; text-align: center; }
 @media (min-width: 1101px) {
   /* oito nomes à vista; os outros três aparecem rolando a própria lista,
      com um trilho fino no lugar da barra de rolagem do navegador */
@@ -221,14 +235,17 @@
    08 · ATENDIMENTO: sem foto; o título cola na lista. As palavras acendem com a rolagem,
    saindo de um cinza já legível, sem segurar a página.
    ========================================================= */
-.ed-care { padding: var(--air) 0; }
-.ed-care__title { font-size: clamp(36px, 3.9vw, 56px); font-weight: 400; line-height: 1.05; letter-spacing: -0.005em; max-width: 22ch; text-wrap: balance; margin-bottom: clamp(40px, 4vw, 64px); }
+.ed-care { padding: 96px 0 var(--air); }
+/* 76 fixo a partir de 1216 px, o maior tamanho em que a primeira linha cabe; abaixo disso, o que couber. Sempre três linhas. */
+.ed-care__title { font-size: min(76px, calc((100vw - 64px) / 15.15)); font-weight: 400; line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 88px; }
+.ed-care__l { display: block; white-space: nowrap; }
 /* --o vai de 0 a 1 em cada palavra; a curva é a mesma do pulso (5.6.1) */
 .ed-care.is-live [data-word] { color: color-mix(in srgb, var(--black) calc(var(--o, 0) * 100%), var(--gray)); }
 .ed-care__list { border-bottom: 1px solid var(--black); }
 .ed-care__item { display: grid; grid-template-columns: 50fr 50fr; align-items: baseline; gap: 24px; border-top: 1px solid var(--black); padding: clamp(24px, 2.4vw, 40px) 0 clamp(32px, 3.2vw, 56px); }
-.ed-care__item dt { font-size: clamp(28px, 3.1vw, 44px); line-height: 1.1; letter-spacing: -0.005em; }
-.ed-care__item dd { font-size: clamp(16px, 1.4vw, 20px); line-height: 1.5; max-width: 46ch; text-wrap: pretty; }
+.ed-care__item dt { font-size: clamp(28px, 3.3vw, 40px); line-height: 1.1; letter-spacing: -0.005em; }
+.ed-care__item dd { font-size: clamp(16px, 1.65vw, 20px); line-height: 1.5; max-width: 56ch; text-wrap: pretty; }
+.ed-care__junto { display: inline-block; }
 
 /* =========================================================
    11 · FECHAMENTO: medidas da prancha, em relação à largura
@@ -257,10 +274,10 @@
 }
 /* Seguros abaixo de 1100 px: a grade 4 × 2 fica estreita demais para os nomes caberem sem palavra sozinha,
    então vira carrossel, sempre com cards inteiros e um pedaço do próximo. Cada faixa de tela tem a sua medida:
-   celular até 439 px: um card (até 260 px) em pé, 6:7, com os tamanhos do retorno (pergunta 14, nome 20, "Ver" 16);
+   celular até 439 px: um card (até 260 px) quadrado, cerca de 260 × 260, com os tamanhos do retorno (pergunta 14, nome 20, "Ver" 16);
    de 440 px em diante (celular grande, tablet e notebook pequeno): um, dois ou três cards, quase quadrados, com pergunta 16 e nome que cresce com o card até 26. */
 @media (max-width: 1100px) {
-  /* sem mouse, nada cresce nem muda de cor */
+  /* sem mouse, nada cresce; o card só fica coral enquanto o dedo o pressiona (script da página) */
   .ed-cards__rows { display: flex; gap: 8px; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
   .ed-cards__rows::-webkit-scrollbar { display: none; }
   .ed-cards__row { display: contents; }
@@ -270,7 +287,7 @@
   .ed-cards__cell { flex: 0 0 min(260px, calc((100cqw - 8px * var(--ver)) / (var(--ver) + .3))); scroll-snap-align: start; container-type: inline-size; }
   .ed-card__end { white-space: nowrap; }
   .ed-cards__cell.is-wide { flex-grow: 0; }
-  .ed-card { height: auto; aspect-ratio: 6 / 7; padding: 20px; }
+  .ed-card { height: auto; aspect-ratio: 1; padding: 20px; -webkit-tap-highlight-color: transparent; }
   .ed-card__q, .ed-card__name { width: auto; }
   .ed-card__q { font-size: 14px; }
   .ed-card__name { font-size: 20px; }
@@ -289,21 +306,20 @@
 @media (min-width: 600px) and (max-width: 1100px) { .ed-cards { --ver: 2; } }
 @media (min-width: 861px) and (max-width: 1100px) { .ed-cards { --ver: 3; } }
 @media (max-width: 860px) {
-  /* texto primeiro; a máscara vem logo abaixo, na largura toda e sangrando pelas duas bordas e por baixo
-     (regra da marca: máscara grande sempre sangra). A abertura ocupa a tela menos uma faixa (--peek-m):
-     as linhas e o começo dos números da seção 2 aparecem, cortados na dobra. */
-  .ed-open { display: flex; flex-direction: column; min-height: calc(100svh - var(--header-h) - var(--peek-m)); --peek-m: 96px;
-    --a: calc(100vw * .74); --cx: calc(100vw * .54); --cy: calc(var(--a) * .74 + 4px); --iy: calc(var(--cy) - var(--a) * .88); }
-  .ed-open__text { min-height: 0; padding-top: 48px; padding-bottom: 48px; } /* respiro entre o botão e a curva da máscara */
+  /* Texto primeiro; a máscara vem abaixo e sangra pela direita e por baixo, duas bordas vizinhas (5.4.1).
+     A curva aparece à esquerda, a partir de --esq, com o fundo à mostra no canto de baixo. A abertura ocupa a tela toda
+     e os Números começam logo depois dela. */
+  .ed-open { display: flex; flex-direction: column; min-height: calc(100svh - var(--header-h)); --esq: var(--gutter); --foto: 2.05; --alt: 82vw; }
+  .ed-open__text { min-height: 0; padding-top: 48px; padding-bottom: 32px; } /* respiro entre o botão e a curva da máscara */
   .ed-open__title { font-size: clamp(40px, 12.3vw, 56px); max-width: 7.6em; }
   .ed-open__l { display: inline; }
   .ed-open__sub { max-width: 42ch; font-size: 16px; margin: 16px 0 20px; }
-  .ed-open__stage { position: relative; flex: 1 0 0; min-height: 220px; container-type: size; }
-  /* A máscara mede pela área da foto, não só pela largura: a faixa visível mostra sempre a mesma parte da cena
-     (rosto e sacola), como no celular de 390. Antes, no tablet em pé a área era baixa para a largura e a foto
-     ficava grande e aproximada. Piso de 62% da largura: a máscara sempre sangra pelas duas bordas. */
-  .ed-lens { --a: max(62cqw, min(74cqw, 108cqh)); --cx: 54cqw; --cy: calc(var(--a) * .74 + 4px);
-    --ix: calc(var(--cx) - var(--a) * 1.093); --iy: calc(var(--cy) - var(--a) * .88); }
+  .ed-open__stage { position: relative; flex: 1 0 var(--alt); container-type: size; } /* --alt: altura mínima em que a sacola cabe inteira */
+  /* Meia-largura da elipse a 42° = 0,8975 a; meia-altura = 0,872 a. --a cresce com a largura e com a altura da área
+     na medida exata para o canto de baixo à direita ficar sempre coberto. A foto tem --foto × a de largura. */
+  .ed-lens { --a: calc((100cqw - var(--esq)) * .345 + 100cqh * .385); --cx: calc(var(--esq) + var(--a) * .8975); --cy: calc(var(--a) * .872 + 4px);
+    --ix: calc(var(--cx) - var(--a) * .96); --iy: calc(var(--cy) - var(--a) * .876); }
+  .ed-lens img { width: calc(var(--a) * var(--foto)); }
 
   .ed-nums__grid { grid-template-columns: 1fr 1fr; gap: 44px 16px; }
   .ed-num { padding-top: 16px; }
@@ -314,10 +330,9 @@
   .ed-logos img { zoom: .8; }
 
   .ed-head__sub { font-size: 20px; }
-  .ed-nw-m { white-space: nowrap; } /* título de Seguros: "depende da fase" não se separa no celular */
+  .ed-nw-m { white-space: nowrap; } /* título de Seguros: "da fase da vida" não se separa no celular */
 
   .ed-more { margin-top: 24px; padding: 20px 0; border-width: 1px 0; border-radius: 0; }
-  .ed-more:hover { background: none; }
   .ed-more__name { font-size: 18px; font-weight: 600; line-height: 1.35; }
   .ed-more__hint { display: none; }
 
@@ -342,7 +357,9 @@
   .ed-who { scroll-snap-type: x proximity; scroll-padding-left: 24px; }
   .ed-who button { scroll-snap-align: start; }
 
-  .ed-care__title { font-size: 36px; }
+  .ed-care { padding-top: var(--air); }
+  .ed-care__title { font-size: 36px; letter-spacing: -0.005em; max-width: 22ch; text-wrap: balance; margin-bottom: 40px; }
+  .ed-care__l { display: inline; white-space: normal; }
   .ed-care__item dt { font-size: 28px; }
   .ed-care__item dd { font-size: 16px; }
 
@@ -351,18 +368,18 @@
   .ed-final .ed-final__inner { min-height: 0; padding-bottom: 96vw; }
   .ed-final .ed-final__orbits { left: auto; top: auto; bottom: -36vw; right: -38vw; width: 150vw; transform: none; }
 }
-/* Tablet em pé: título em 3 linhas, como no computador (sobra altura para a foto), e máscara centrada,
-   um pouco menor, para a cena inteira (rosto e sacola) caber na faixa da foto. Ainda sangra pelas duas bordas. */
+/* Tablet em pé: a curva começa mais para dentro e a foto abre um pouco, para a cena caber na primeira tela */
+@media (min-width: 600px) and (max-width: 860px) { .ed-open { --esq: 12vw; --foto: 2; --alt: 68vw; } }
+/* e o título fica em 3 linhas, como no computador (sobra altura para a foto) */
 @media (min-width: 700px) and (max-width: 860px) {
   .ed-open__title { max-width: none; }
   .ed-open__l { display: block; }
-  .ed-lens { --a: max(58cqw, min(74cqw, 108cqh)); --cx: 50cqw; }
 }
 @media (max-width: 600px) {
   .ed-care__item { grid-template-columns: 1fr; gap: 10px; padding: 24px 0 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ed-open__title, .ed-open__sub, .ed-lens { animation: none; }
-  .ed-cards__cell, .ed-card::before, .ed-card__name, .ed-card__go svg, .ed-row__panel, .ed-row__head svg, .ed-who button, .ed-more__go svg { transition: none; }
+  .ed-cards__cell, .ed-card::before, .ed-card__name, .ed-card__go svg, .ed-row__panel, .ed-row__head svg, .ed-who__name, .ed-more, .ed-more::before, .ed-more__go svg { transition: none; }
   .ed-dep:not([hidden]) > * { animation: none; }
 }

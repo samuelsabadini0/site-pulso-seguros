@@ -8,7 +8,7 @@ const itens = depoimentos.map((d, i) => {
   const [quem, desde] = d.assina.split(' · ');
   const v = quem.indexOf(', ');
   const nome = v < 0 ? quem : quem.slice(0, v);
-  const info = [v < 0 ? '' : quem.slice(v + 2), desde?.replace(/ /g, '\u00A0')].filter(Boolean).join(' · ');
+  const info = [v < 0 ? '' : quem.slice(v + 2), desde?.replace(/ /g, '\u00A0')].filter(Boolean);
   return { ...d, nome, info, quote: d.quote.replace(/ ([^ ]+)$/, '\u00A0$1'), id: `dep-${i}` };
 });
 const total = String(itens.length).padStart(2, '0');
@@ -41,7 +41,7 @@ const total = String(itens.length).padStart(2, '0');
           <figure class="ed-dep__quote">
             <span class="ed-dep__mark" aria-hidden="true">“</span>
             <blockquote><p>{d.quote}</p></blockquote>
-            <figcaption><span class="ed-dep__name">{d.nome}</span>{d.info && <span class="ed-dep__info">{d.info}</span>}</figcaption>
+            <figcaption><span class="ed-dep__name">{d.nome}</span>{d.info.length > 0 && <span class="ed-dep__info"><span>{d.info.map((x) => <span>{x}</span>)}</span></span>}</figcaption>
           </figure>
         </div>
       ))}

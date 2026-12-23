@@ -160,9 +160,9 @@ export const redes = [
 // "Itaim Bibi, São Paulo, SP, 04530-001" nunca quebram por dentro; o endereço só pode quebrar depois de "11º andar,".
 const nb = (t: string) => t.replace(/ /g, '\u00A0');
 export const legalLinhas = [
-  'Pulso Corretora de Seguros e Serviços de Internet Ltda.',
-  `${nb('CNPJ 11.862.220/0001-40')} · ${nb('Registro SUSEP nº 202037915')}`,
-  `${nb('R. Dr. Renato Paes de Barros, 750, 11º andar,')} ${nb('Itaim Bibi, São Paulo, SP, 04530-001')}`,
+  ['Pulso Corretora de Seguros', 'e Serviços de Internet Ltda.'],
+  ['CNPJ 11.862.220/0001-40', 'Registro SUSEP nº 202037915'],
+  ['R. Dr. Renato Paes de Barros, 750, 11º andar,', 'Itaim Bibi, São Paulo, SP, 04530-001'],
 ];
 export const legal =
   'Pulso Corretora de Seguros e Serviços de Internet Ltda. · CNPJ 11.862.220/0001-40 · Registro SUSEP nº 202037915 · R. Dr. Renato Paes de Barros, 750, 11º andar, Itaim Bibi, São Paulo, SP, 04530-001';

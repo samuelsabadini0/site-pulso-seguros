@@ -2,14 +2,14 @@
 import { cardsSeguros, contato } from '../../data/site';
 // Mix dos oito seguros da Home, sem abas: a separação por público fica no menu.
 // Computador: grade 4 × 2; o card sob o mouse ou o foco cresce na fileira e fica coral (um por vez).
-// Celular: carrossel com barra de progresso; sem mouse, o card não cresce nem muda de cor.
+// Celular: carrossel com barra de progresso; o card não cresce e só fica coral enquanto o dedo o pressiona.
 // as duas últimas palavras do nome ficam juntas no computador (regra: nenhum nome termina com palavra sozinha)
 const fim = (t: string) => { const w = t.split(' '); return { ini: w.slice(0, -2).join(' '), fim: w.slice(-2).join(' ') }; };
 const fileiras = [cardsSeguros.slice(0, 4), cardsSeguros.slice(4)];
 ---
 <section class="ed-seg" id="seguros" aria-labelledby="produtos-t">
   <div class="container ed-head">
-    <h2 class="ed-h1" id="produtos-t">O seguro certo <span class="ed-nw-m">depende da&nbsp;fase</span> da&nbsp;vida e do&nbsp;negócio.</h2>
+    <h2 class="ed-h1" id="produtos-t">O seguro certo depende <span class="ed-nw-m">da&nbsp;fase da&nbsp;vida</span> e&nbsp;do&nbsp;negócio.</h2>
     <p class="ed-head__sub">Escolha um seguro para começar.</p>
   </div>
   <div class="container ed-cards" data-cards>
